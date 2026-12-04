@@ -219,161 +219,89 @@
           </div>
         </section>
 
-        <!-- Card 2: Daftar 11 Variabel & Tingkat I - V Bertingkat -->
-        <section class="space-y-3" id="variabel-accordion-container">
-          <!-- Di-render otomatis via JavaScript -->
+        <!-- Card 2: Tabel Ringkas 11 Variabel (Klik Variabel untuk Modal Floating) -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-xs flex items-center justify-center">2</span>
+              <div>
+                <h3 class="font-display font-bold text-slate-800 text-sm sm:text-base">Data Variabel Penilaian KOD (11 Variabel)</h3>
+                <p class="text-[11px] text-slate-500">Klik tombol <strong>Variabel 1 – 11</strong> untuk membuka form pengisian bukti dukung bertingkat.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <button type="button" onclick="setVarLayout('table')" id="btn-layout-table" title="Tampilan Tabel"
+                class="p-1.5 rounded-lg bg-white text-blue-700 shadow-2xs transition">
+                <i data-lucide="list" class="w-4 h-4"></i>
+              </button>
+              <button type="button" onclick="setVarLayout('grid')" id="btn-layout-grid" title="Tampilan Grid"
+                class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">
+                <i data-lucide="layout-grid" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="variabel-list-container">
+            <!-- Di-render otomatis via JavaScript -->
+          </div>
         </section>
       </main>
 
       <!-- ===================================================================== -->
       <!-- VIEW 2: MONITORING PUBLIK (PROGRES 40 OPD)                            -->
       <!-- ===================================================================== -->
-      <main id="view-monitoring" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h2 class="text-lg font-display font-bold text-slate-900">Monitoring Kelengkapan Bukti Dukung KOD 2026</h2>
-            <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi real-time pengisian 11 variabel oleh 40 Perangkat Daerah Kabupaten Rembang.</p>
-          </div>
-          <div class="flex items-center gap-2">
-            <input type="text" id="search-monitoring" oninput="renderMonitoringTable()" placeholder="Cari nama OPD / Kecamatan..."
-              class="px-3.5 py-2 border border-slate-300 rounded-xl text-xs w-full sm:w-64 focus:ring-2 focus:ring-blue-600 outline-none" />
-          </div>
+  <!-- MODAL FLOATING PENGISIAN VARIABEL BERTINGKAT (OPD)                    -->
+  <!-- ===================================================================== -->
+  <div id="opd-variabel-modal" onclick="if(event.target===this) closeOpdVariabelModal()"
+    class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <!-- Header Modal -->
+      <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-indigo-950 to-blue-900 text-white flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <span id="opd-modal-kode" class="text-[10px] font-bold uppercase tracking-widest text-amber-300">VARIABEL I</span>
+          <h3 id="opd-modal-judul" class="text-sm sm:text-base font-display font-bold truncate mt-0.5">Judul Variabel</h3>
         </div>
+        <button type="button" onclick="closeOpdVariabelModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white shrink-0">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
 
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-              <thead>
-                <tr class="bg-slate-900 text-white uppercase tracking-wider text-[10px]">
-                  <th class="py-3 px-4 w-12 text-center">No</th>
-                  <th class="py-3 px-4">Perangkat Daerah</th>
-                  <th class="py-3 px-4">PIC Operator</th>
-                  <th class="py-3 px-4 text-center">Variabel Terisi</th>
-                  <th class="py-3 px-4 text-center">Total Eviden</th>
-                  <th class="py-3 px-4 text-center">Status</th>
-                </tr>
-              </thead>
-              <tbody id="monitoring-tbody" class="divide-y divide-slate-100">
-              </tbody>
-            </table>
-          </div>
+      <!-- Info Metadata Variabel & Toggle Penjelasan Variabel -->
+      <div class="px-5 sm:px-6 py-3.5 bg-white border-b border-slate-200 space-y-2.5 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-2 pb-2 border-b border-slate-100">
+          <span class="sm:col-span-3 font-semibold text-slate-500">Perangkat Daerah</span>
+          <span id="opd-modal-nama-opd" class="sm:col-span-9 font-bold text-slate-800">: -</span>
         </div>
-      </main>
-
-      <!-- ===================================================================== -->
-      <!-- VIEW 3: PANEL VERIFIKASI ADMIN & EXPORT EXCEL TEMPLATE RESMI          -->
-      <!-- ===================================================================== -->
-      <main id="view-admin" class="hidden w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-        <!-- Gate PIN Admin Bagian Organisasi -->
-        <div id="admin-lock-box" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-md text-center space-y-4">
-          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-800 flex items-center justify-center mx-auto">
-            <i data-lucide="lock" class="w-6 h-6"></i>
-          </div>
-          <div>
-            <h2 class="text-base font-display font-bold text-slate-900">Akses Tim Penilai Bagian Organisasi</h2>
-            <p class="text-xs text-slate-500 mt-1">Masukkan PIN Verifikator untuk memeriksa bukti dukung dan mengunduh rekap Excel resmi.</p>
-          </div>
-          <div class="flex gap-2">
-            <input type="password" id="admin-pin-input" placeholder="Masukkan PIN (Demo: 1234)"
-              class="flex-1 px-3.5 py-2 border border-slate-300 rounded-xl text-sm text-center font-mono tracking-widest focus:ring-2 focus:ring-blue-600 outline-none" />
-            <button type="button" onclick="unlockAdmin()"
-              class="px-5 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-xl transition">
-              Masuk
-            </button>
-          </div>
-          <button type="button" onclick="document.getElementById('admin-pin-input').value='1234'; unlockAdmin();"
-            class="text-[11px] text-blue-600 hover:underline font-medium">
-            Klik di sini untuk isi PIN demo (1234) otomatis
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-2 pb-2 border-b border-slate-100">
+          <span class="sm:col-span-3 font-semibold text-slate-500">Variabel Penilaian</span>
+          <span id="opd-modal-var-full" class="sm:col-span-9 font-semibold text-blue-900">: -</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <button type="button" onclick="togglePenjelasanVariabelBox()"
+            class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-2xs inline-flex items-center gap-1.5 transition">
+            <i data-lucide="info" class="w-3.5 h-3.5"></i>
+            <span>Penjelasan Variabel</span>
           </button>
+          <span id="opd-modal-capaian-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+            Capaian Saat Ini: Tingkat I
+          </span>
         </div>
-
-        <!-- Konten Admin Terbuka -->
-        <div id="admin-dashboard-content" class="hidden space-y-6">
-          <!-- Header & Tombol Export Template Excel -->
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div>
-              <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
-                Mode Verifikator Bagian Organisasi Aktif
-              </span>
-              <h2 class="text-lg font-display font-bold text-slate-900 mt-1">
-                Matriks Penilaian & Rekapitulasi KOD Kabupaten Rembang 2026
-              </h2>
-              <p class="text-xs text-slate-500">
-                Klik nama Perangkat Daerah untuk memeriksa dokumen bukti dukung bertingkat (I–V) dan menetapkan skor terverifikasi.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-2.5">
-              <button type="button" onclick="exportTemplateExcel()"
-                class="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl shadow-sm flex items-center gap-2 transition">
-                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-                <span>Export Rekap Excel (.xlsx) Template Resmi</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Kartu Statistik Kabupaten Rembang (Sesuai Rumus Baris 47-55 Template) -->
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
-              <span class="text-[11px] font-semibold text-slate-500">Jumlah Perangkat Daerah</span>
-              <div class="text-2xl font-display font-extrabold text-slate-900 mt-1">40 OPD</div>
-              <span class="text-[10px] text-slate-400">Dinas, Badan, Setda, RSUD & Kecamatan</span>
-            </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
-              <span class="text-[11px] font-semibold text-slate-500">Total Akumulasi Skor (N47)</span>
-              <div id="stat-total-n47" class="text-2xl font-display font-extrabold text-blue-700 mt-1">0</div>
-              <span class="text-[10px] text-slate-400">Penjumlahan skor 40 OPD</span>
-            </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
-              <span class="text-[11px] font-semibold text-slate-500">Nilai KOD Kab. Rembang (N47/40)</span>
-              <div id="stat-nilai-kod" class="text-2xl font-display font-extrabold text-emerald-700 mt-1">0.00</div>
-              <span id="stat-predikat-kod" class="inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">-</span>
-            </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
-              <span class="text-[11px] font-semibold text-slate-500">Skala Predikat Resmi</span>
-              <div class="text-[10px] text-slate-600 mt-1 space-y-0.5 leading-tight">
-                <div>10–19: Sangat Rendah | 19,1–28: Rendah</div>
-                <div>28,1–37: Sedang | 37,1–46: <strong>Tinggi</strong></div>
-                <div>46,1–55: <strong>Sangat Tinggi</strong></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Tabel Matriks 40 OPD x 11 Variabel -->
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="bg-navy-950 text-white text-[10px] uppercase">
-                    <th rowspan="2" class="py-2.5 px-3 border-r border-blue-900 text-center w-10">No</th>
-                    <th rowspan="2" class="py-2.5 px-3 border-r border-blue-900 min-w-[240px]">Perangkat Daerah</th>
-                    <th colspan="11" class="py-1.5 px-2 border-b border-blue-900 text-center">Skor Variabel (1 s.d. 11)</th>
-                    <th rowspan="2" class="py-2.5 px-3 border-l border-blue-900 text-center">Jumlah</th>
-                    <th rowspan="2" class="py-2.5 px-3 border-l border-blue-900 text-center">Keterangan</th>
-                    <th rowspan="2" class="py-2.5 px-3 border-l border-blue-900 text-center">Aksi</th>
-                  </tr>
-                  <tr class="bg-blue-950 text-blue-200 text-[10px] text-center">
-                    <th class="py-1.5 px-2 border-r border-blue-900">1</th>
-                    <th class="py-1.5 px-2 border-r border-blue-900">2</th>
-                    <th class="py-1.5 px-2 border-r border-blue-900">3</th>
-                    <th class="py-1.5 px-2 border-r border-blue-900">4</th>
-                    <th class="py-1.5 px-2 border-r border-blue-900">5</th>
-                    <th class="py-1.5 px-2 border-r border-blue-900">6</th>
-                    <th class="py-1.5 px-2 border-r border-blue-900">7</th>
-                    <th class="py-1.5 px-2 border-r border-blue-900">8</th>
-                    <th class="py-1.5 px-2 border-r border-blue-900">9</th>
-                    <th class="py-1.5 px-2 border-r border-blue-900">10</th>
-                    <th class="py-1.5 px-2">11</th>
-                  </tr>
-                </thead>
-                <tbody id="admin-matrix-tbody" class="divide-y divide-slate-100">
-                </tbody>
-                <tfoot id="admin-matrix-tfoot" class="bg-slate-100 font-bold text-slate-900 border-t-2 border-slate-300">
-                </tfoot>
-              </table>
-            </div>
-          </div>
+        <div id="opd-modal-penjelasan-box" class="hidden p-3 rounded-xl bg-blue-50/80 border border-blue-200 text-xs text-blue-950 leading-relaxed">
         </div>
-      </main>
+      </div>
+
+      <!-- Body Modal: Narasi OPD + Kartu Tingkat I - V Bertingkat -->
+      <div id="opd-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1 bg-slate-50">
+      </div>
+
+      <!-- Footer Modal -->
+      <div class="px-5 sm:px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between gap-3">
+        <span id="opd-modal-footer-info" class="text-xs text-slate-600 font-medium">0 Dokumen Terunggah</span>
+        <button type="button" onclick="closeOpdVariabelModal()"
+          class="px-5 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-xl transition">
+          Simpan & Tutup
+        </button>
+      </div>
     </div>
   </div>
 
@@ -589,7 +517,8 @@
     // State Aplikasi
     let appState = {
       selectedOpdId: "opd-01",
-      openVarNo: 1,
+      activeVarModalNo: null,
+      varLayout: "table",
       adminUnlocked: false,
       activeModalOpdId: null,
       sidebarCollapsed: false,
@@ -699,7 +628,7 @@
       document.getElementById("pic-nama").value = rec.picNama || "";
       document.getElementById("pic-wa").value = rec.picWa || "";
 
-      renderVariabelAccordion();
+      renderVariabelList();
       updateOpdSummary();
     }
 
@@ -764,186 +693,290 @@
       return "Sangat Tinggi";
     }
 
-    // Render Accordion 11 Variabel (Progressive Unlock + Akumulasi SDA)
-    function renderVariabelAccordion() {
-      const container = document.getElementById("variabel-accordion-container");
+    // Ubah Mode Tampilan Tabel / Grid untuk 11 Variabel
+    function setVarLayout(mode) {
+      appState.varLayout = mode;
+      const btnTable = document.getElementById("btn-layout-table");
+      const btnGrid = document.getElementById("btn-layout-grid");
+      if (mode === "table") {
+        btnTable.className = "p-1.5 rounded-lg bg-white text-blue-700 shadow-2xs transition";
+        btnGrid.className = "p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition";
+      } else {
+        btnGrid.className = "p-1.5 rounded-lg bg-white text-blue-700 shadow-2xs transition";
+        btnTable.className = "p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition";
+      }
+      renderVariabelList();
+    }
+
+    // Render Tabel / Grid Ringkas 11 Variabel (Klik Tombol Variabel X untuk Modal Floating)
+    function renderVariabelList() {
+      const container = document.getElementById("variabel-list-container");
       const rec = appState.records[appState.selectedOpdId];
 
-      container.innerHTML = INSTRUMEN_KOD.map((v) => {
-        const isOpen = appState.openVarNo === v.no;
-        const highestLvl = getHighestSequentialLevel(rec, v);
+      if (appState.varLayout === "grid") {
+        container.innerHTML = `
+          <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 bg-slate-50/50">
+            ${INSTRUMEN_KOD.map((v) => {
+              const highestLvl = getHighestSequentialLevel(rec, v);
+              let totalDocsVar = 0;
+              v.tingkatan.forEach((t) => {
+                totalDocsVar += (rec.files[`${v.no}-${t.romawi}`] || []).length;
+              });
 
-        // Hitung total dokumen langsung di variabel ini
-        let totalDocsVar = 0;
-        v.tingkatan.forEach((t) => {
-          totalDocsVar += (rec.files[`${v.no}-${t.romawi}`] || []).length;
-        });
-
-        const tingkatanHtml = v.tingkatan.map((t, idx) => {
-          const key = `${v.no}-${t.romawi}`;
-          const unlocked = isTingkatTerbuka(rec, v, idx);
-          const fulfilled = isTingkatTerpenuhi(rec, v, t);
-          const ownFiles = rec.files[key] || [];
-          const prevSdaFiles = getAccumulatedPrevFiles(rec, v, idx);
-
-          // Jika Tingkat Terkunci
-          if (!unlocked) {
-            const prevTingkatName = v.tingkatan[idx - 1].tingkat;
-            return `
-              <div class="rounded-xl border border-slate-200 bg-slate-100/80 p-4 opacity-75">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-200 text-slate-500">
-                      <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-                    </span>
-                    <span class="font-display font-bold text-sm text-slate-600">${t.tingkat}</span>
-                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-semibold">
-                      Terkunci — Lengkapi ${prevTingkatName} Terlebih Dahulu
-                    </span>
-                  </div>
-                  <span class="text-xs text-slate-400 italic">${t.penjelasan}</span>
-                </div>
-                <p class="text-xs text-slate-500 mt-2"><strong>Indikator:</strong> ${t.indikator}</p>
-              </div>
-            `;
-          }
-
-          // Tingkat Terbuka
-          return `
-            <div class="rounded-xl border ${fulfilled ? "border-emerald-300 bg-white" : "border-blue-300 bg-white ring-2 ring-blue-500/10"} p-4 shadow-2xs space-y-3">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-                <div class="flex items-center gap-2">
-                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg ${fulfilled ? "bg-emerald-100 text-emerald-700" : "bg-blue-100 text-blue-700"}">
-                    <i data-lucide="${fulfilled ? "check-circle-2" : "unlock"}" class="w-3.5 h-3.5"></i>
-                  </span>
-                  <span class="font-display font-bold text-sm text-slate-900">${t.tingkat}</span>
-                  <span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${fulfilled ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800"}">
-                    ${t.tanpaDokumen ? "Baseline Otomatis Terpenuhi" : fulfilled ? "Terpenuhi (" + (ownFiles.length + prevSdaFiles.length) + " Total Eviden)" : "Terbuka — Wajib Unggah Bukti Dukung"}
-                  </span>
-                </div>
-                <span class="text-xs text-slate-500 italic">${t.penjelasan}</span>
-              </div>
-
-              <p class="text-xs text-slate-700 leading-relaxed">
-                <strong>Indikator:</strong> ${t.indikator}
-              </p>
-
-              <div class="p-2.5 rounded-lg bg-amber-50/90 border border-amber-200 text-xs text-amber-950">
-                <strong>Data Dukung Dipersyaratkan:</strong> ${t.dataDukung}
-              </div>
-
-              ${prevSdaFiles.length > 0 ? `
-                <div class="p-3 rounded-lg bg-indigo-50/70 border border-indigo-200 space-y-1.5">
-                  <div class="flex items-center justify-between text-[11px] font-bold text-indigo-900">
-                    <span class="flex items-center gap-1.5">
-                      <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-600"></i>
-                      Eviden Terakumulasi dari Tingkat Sebelumnya (SDA — ${prevSdaFiles.length} File)
-                    </span>
-                    <span class="text-[10px] font-normal text-indigo-600">Otomatis terbawa sebagai bukti dukung ${t.tingkat}</span>
-                  </div>
-                  <div class="flex flex-wrap gap-1.5 pt-1">
-                    ${prevSdaFiles.map((sf) => `
-                      <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white border border-indigo-200 text-[11px] text-slate-700">
-                        <span class="px-1.5 py-0.2 bg-indigo-100 text-indigo-800 rounded text-[10px] font-bold">${sf.fromTingkat}</span>
-                        <span class="truncate max-w-[200px]">${sf.name}</span>
+              return `
+                <div class="bg-white rounded-xl border border-slate-200 p-4 flex flex-col justify-between gap-3 hover:border-blue-300 shadow-2xs transition">
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="text-[11px] font-bold text-slate-400">#${v.no}</span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${totalDocsVar > 0 ? "bg-emerald-100 text-emerald-800" : "bg-slate-100 text-slate-600"}">
+                        Tingkat ${["I","II","III","IV","V"][highestLvl - 1]} • ${totalDocsVar} File
                       </span>
-                    `).join("")}
-                  </div>
-                </div>
-              ` : ""}
-
-              ${t.tanpaDokumen ? `
-                <div class="text-xs text-slate-500 italic flex items-center gap-1.5 pt-1">
-                  <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400"></i>
-                  <span>Tingkat I tidak mempersyaratkan unggahan file sehingga <strong>Tingkat II</strong> di bawah ini langsung terbuka.</span>
-                </div>
-              ` : `
-                <div class="pt-1 space-y-2.5">
-                  <div class="flex flex-col sm:flex-row gap-2">
-                    <input type="text" id="label-${key}" placeholder="Keterangan/Label dokumen tambahan ${t.tingkat}..."
-                      class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none" />
-                    <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-lg shadow-2xs transition shrink-0">
-                      <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
-                      <span>+ Unggah File ${t.tingkat} (Multi-File)</span>
-                      <input type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
-                        onchange="handleUploadFiles(${v.no}, '${t.romawi}', this.files)" class="hidden" />
-                    </label>
-                  </div>
-
-                  ${ownFiles.length > 0 ? `
-                    <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
-                      <div class="px-3 py-1.5 bg-slate-100 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-600">
-                        Dokumen Khusus ${t.tingkat} (${ownFiles.length} File)
-                      </div>
-                      <ul class="divide-y divide-slate-200">
-                        ${ownFiles.map((f) => `
-                          <li class="px-3 py-2 flex items-center justify-between gap-2 text-xs bg-white">
-                            <div class="flex items-center gap-2 min-w-0">
-                              <i data-lucide="file-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
-                              <span class="font-semibold text-slate-800 truncate">${f.name}</span>
-                              ${f.label ? `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-medium shrink-0">${f.label}</span>` : ""}
-                              <span class="text-[10px] text-slate-400 shrink-0">(${f.time})</span>
-                            </div>
-                            <div class="flex items-center gap-3 shrink-0">
-                              <button type="button" onclick="showToast('Membuka pratinjau Drive: ${f.name}')" class="text-blue-600 hover:underline font-semibold">Lihat Drive</button>
-                              <button type="button" onclick="deleteFile(${v.no}, '${t.romawi}', '${f.id}')" class="text-red-600 hover:underline font-medium">Hapus</button>
-                            </div>
-                          </li>
-                        `).join("")}
-                      </ul>
                     </div>
-                  ` : ""}
+                    <h4 class="font-display font-bold text-xs text-slate-900 leading-snug">${v.judul}</h4>
+                    <p class="text-[11px] text-slate-500 line-clamp-2">${v.deskripsi}</p>
+                  </div>
+                  <button type="button" onclick="openOpdVariabelModal(${v.no})"
+                    class="w-full py-2 px-3 rounded-lg bg-gradient-to-r from-indigo-700 to-purple-800 hover:from-indigo-800 hover:to-purple-900 text-white text-xs font-semibold shadow-2xs transition">
+                    Variabel ${v.no}
+                  </button>
                 </div>
-              `}
-            </div>
-          `;
-        }).join("");
-
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-            <button type="button" onclick="toggleVariabel(${v.no})"
-              class="w-full p-4 sm:px-6 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
-              <div class="space-y-1 min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-900 text-white">${v.kode}</span>
-                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                    Capaian Bertingkat: Tingkat ${["I","II","III","IV","V"][highestLvl - 1]} (Skor ${highestLvl})
-                  </span>
-                  <span class="text-[11px] text-slate-500 font-medium">• ${totalDocsVar} Dokumen Terunggah</span>
-                </div>
-                <h4 class="font-display font-bold text-sm sm:text-base text-slate-900">${v.judul}</h4>
-                <p class="text-xs text-slate-500 line-clamp-1">${v.deskripsi}</p>
-              </div>
-              <div class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 shrink-0">
-                <i data-lucide="${isOpen ? "chevron-up" : "chevron-down"}" class="w-4 h-4"></i>
-              </div>
-            </button>
-
-            ${isOpen ? `
-              <div class="p-4 sm:p-6 border-t border-slate-200 bg-slate-50/70 space-y-4">
-                <div class="bg-white p-4 rounded-xl border border-slate-200">
-                  <label class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
-                    Penjelasan Fakta / Pelaksanaan Perangkat Daerah (${v.kode})
-                  </label>
-                  <textarea rows="2" oninput="savePenjelasan(${v.no}, this.value)"
-                    placeholder="Deskripsikan pelaksanaan riil di Perangkat Daerah sesuai pedoman pengisian instrumen..."
-                    class="w-full p-2.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none">${rec.penjelasan[v.no] || ""}</textarea>
-                </div>
-                <div class="space-y-3">
-                  ${tingkatanHtml}
-                </div>
-              </div>
-            ` : ""}
+              `;
+            }).join("")}
           </div>
         `;
-      }).join("");
+      } else {
+        container.innerHTML = `
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-500 font-semibold">
+                  <th class="py-3 px-5 w-14">No.</th>
+                  <th class="py-3 px-4">Nama Variabel Penilaian</th>
+                  <th class="py-3 px-4 w-44 text-center">Capaian & Eviden</th>
+                  <th class="py-3 px-5 w-36 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${INSTRUMEN_KOD.map((v) => {
+                  const highestLvl = getHighestSequentialLevel(rec, v);
+                  let totalDocsVar = 0;
+                  v.tingkatan.forEach((t) => {
+                    totalDocsVar += (rec.files[`${v.no}-${t.romawi}`] || []).length;
+                  });
+
+                  return `
+                    <tr class="hover:bg-slate-50/90 transition">
+                      <td class="py-3.5 px-5 font-semibold text-slate-600">${v.no}</td>
+                      <td class="py-3.5 px-4">
+                        <div class="font-semibold text-slate-800">${v.judul}</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5 line-clamp-1">${v.deskripsi}</div>
+                      </td>
+                      <td class="py-3.5 px-4 text-center">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold ${totalDocsVar > 0 ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-slate-100 text-slate-600"}">
+                          Tingkat ${["I","II","III","IV","V"][highestLvl - 1]} (${totalDocsVar} File)
+                        </span>
+                      </td>
+                      <td class="py-3.5 px-5 text-right">
+                        <button type="button" onclick="openOpdVariabelModal(${v.no})"
+                          class="px-4 py-2 rounded-lg bg-gradient-to-r from-indigo-700 to-purple-800 hover:from-indigo-800 hover:to-purple-900 text-white text-xs font-semibold shadow-sm transition">
+                          Variabel ${v.no}
+                        </button>
+                      </td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
 
       lucide.createIcons();
     }
 
-    function toggleVariabel(varNo) {
-      appState.openVarNo = appState.openVarNo === varNo ? 0 : varNo;
-      renderVariabelAccordion();
+    // Buka Modal Floating Detail Variabel & Pengisian Tingkat I - V
+    function openOpdVariabelModal(varNo) {
+      appState.activeVarModalNo = varNo;
+      const opdMeta = DAFTAR_OPD_REMBANG.find((o) => o.id === appState.selectedOpdId);
+      const v = INSTRUMEN_KOD.find((item) => item.no === varNo);
+
+      document.getElementById("opd-modal-kode").textContent = `${v.kode} (${v.no} dari 11)`;
+      document.getElementById("opd-modal-judul").textContent = v.judul;
+      document.getElementById("opd-modal-nama-opd").textContent = `: ${opdMeta.no}. ${opdMeta.nama}`;
+      document.getElementById("opd-modal-var-full").textContent = `: ${v.kode} — ${v.judul}`;
+
+      const penjelasanBox = document.getElementById("opd-modal-penjelasan-box");
+      penjelasanBox.textContent = v.deskripsi;
+      penjelasanBox.classList.add("hidden");
+
+      renderOpdModalBody();
+      document.getElementById("opd-variabel-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function togglePenjelasanVariabelBox() {
+      const box = document.getElementById("opd-modal-penjelasan-box");
+      box.classList.toggle("hidden");
+    }
+
+    function closeOpdVariabelModal() {
+      appState.activeVarModalNo = null;
+      document.getElementById("opd-variabel-modal").classList.add("hidden");
+      renderVariabelList();
+    }
+
+    // Render Isi Modal Floating (Mirip Tampilan Kartu Tingkat I - V Sebelumnya)
+    function renderOpdModalBody() {
+      const varNo = appState.activeVarModalNo;
+      if (!varNo) return;
+
+      const v = INSTRUMEN_KOD.find((item) => item.no === varNo);
+      const rec = appState.records[appState.selectedOpdId];
+      const highestLvl = getHighestSequentialLevel(rec, v);
+
+      let totalDocsVar = 0;
+      v.tingkatan.forEach((t) => {
+        totalDocsVar += (rec.files[`${v.no}-${t.romawi}`] || []).length;
+      });
+
+      document.getElementById("opd-modal-capaian-badge").textContent =
+        `Capaian Bertingkat: Tingkat ${["I","II","III","IV","V"][highestLvl - 1]} (Skor ${highestLvl})`;
+      document.getElementById("opd-modal-footer-info").textContent =
+        `${totalDocsVar} Dokumen Terunggah pada ${v.kode}`;
+
+      const tingkatanHtml = v.tingkatan.map((t, idx) => {
+        const key = `${v.no}-${t.romawi}`;
+        const unlocked = isTingkatTerbuka(rec, v, idx);
+        const fulfilled = isTingkatTerpenuhi(rec, v, t);
+        const ownFiles = rec.files[key] || [];
+        const prevSdaFiles = getAccumulatedPrevFiles(rec, v, idx);
+
+        if (!unlocked) {
+          const prevTingkatName = v.tingkatan[idx - 1].tingkat;
+          return `
+            <div class="rounded-xl border border-slate-200 bg-slate-100/80 p-4 opacity-75">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-200 text-slate-500">
+                    <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span class="font-display font-bold text-sm text-slate-600">${t.tingkat}</span>
+                  <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-semibold">
+                    Terkunci — Lengkapi ${prevTingkatName} Terlebih Dahulu
+                  </span>
+                </div>
+                <span class="text-xs text-slate-400 italic">${t.penjelasan}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-2"><strong>Indikator:</strong> ${t.indikator}</p>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="rounded-xl border ${fulfilled ? "border-emerald-300 bg-white" : "border-blue-300 bg-white ring-2 ring-blue-500/10"} p-4 shadow-2xs space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg ${fulfilled ? "bg-emerald-100 text-emerald-700" : "bg-blue-100 text-blue-700"}">
+                  <i data-lucide="${fulfilled ? "check-circle-2" : "unlock"}" class="w-3.5 h-3.5"></i>
+                </span>
+                <span class="font-display font-bold text-sm text-slate-900">${t.tingkat}</span>
+                <span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${fulfilled ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800"}">
+                  ${t.tanpaDokumen ? "Baseline Otomatis Terpenuhi" : fulfilled ? "Terpenuhi (" + (ownFiles.length + prevSdaFiles.length) + " Total Eviden)" : "Terbuka — Wajib Unggah Bukti Dukung"}
+                </span>
+              </div>
+              <span class="text-xs text-slate-500 italic">${t.penjelasan}</span>
+            </div>
+
+            <p class="text-xs text-slate-700 leading-relaxed">
+              <strong>Indikator:</strong> ${t.indikator}
+            </p>
+
+            <div class="p-2.5 rounded-lg bg-amber-50/90 border border-amber-200 text-xs text-amber-950">
+              <strong>Data Dukung Dipersyaratkan:</strong> ${t.dataDukung}
+            </div>
+
+            ${prevSdaFiles.length > 0 ? `
+              <div class="p-3 rounded-lg bg-indigo-50/70 border border-indigo-200 space-y-1.5">
+                <div class="flex items-center justify-between text-[11px] font-bold text-indigo-900">
+                  <span class="flex items-center gap-1.5">
+                    <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-600"></i>
+                    Eviden Terakumulasi dari Tingkat Sebelumnya (SDA — ${prevSdaFiles.length} File)
+                  </span>
+                  <span class="text-[10px] font-normal text-indigo-600">Otomatis terbawa sebagai bukti dukung ${t.tingkat}</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${prevSdaFiles.map((sf) => `
+                    <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white border border-indigo-200 text-[11px] text-slate-700">
+                      <span class="px-1.5 py-0.2 bg-indigo-100 text-indigo-800 rounded text-[10px] font-bold">${sf.fromTingkat}</span>
+                      <span class="truncate max-w-[200px]">${sf.name}</span>
+                    </span>
+                  `).join("")}
+                </div>
+              </div>
+            ` : ""}
+
+            ${t.tanpaDokumen ? `
+              <div class="text-xs text-slate-500 italic flex items-center gap-1.5 pt-1">
+                <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400"></i>
+                <span>Tingkat I tidak mempersyaratkan unggahan file sehingga <strong>Tingkat II</strong> di bawah ini langsung terbuka.</span>
+              </div>
+            ` : `
+              <div class="pt-1 space-y-2.5">
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="label-${key}" placeholder="Keterangan/Label dokumen tambahan ${t.tingkat}..."
+                    class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none" />
+                  <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-lg shadow-2xs transition shrink-0">
+                    <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+                    <span>+ Unggah File ${t.tingkat} (Multi-File)</span>
+                    <input type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
+                      onchange="handleUploadFiles(${v.no}, '${t.romawi}', this.files)" class="hidden" />
+                  </label>
+                </div>
+
+                ${ownFiles.length > 0 ? `
+                  <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
+                    <div class="px-3 py-1.5 bg-slate-100 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                      Dokumen Khusus ${t.tingkat} (${ownFiles.length} File)
+                    </div>
+                    <ul class="divide-y divide-slate-200">
+                      ${ownFiles.map((f) => `
+                        <li class="px-3 py-2 flex items-center justify-between gap-2 text-xs bg-white">
+                          <div class="flex items-center gap-2 min-w-0">
+                            <i data-lucide="file-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                            <span class="font-semibold text-slate-800 truncate">${f.name}</span>
+                            ${f.label ? `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-medium shrink-0">${f.label}</span>` : ""}
+                            <span class="text-[10px] text-slate-400 shrink-0">(${f.time})</span>
+                          </div>
+                          <div class="flex items-center gap-3 shrink-0">
+                            <button type="button" onclick="showToast('Membuka pratinjau Drive: ${f.name}')" class="text-blue-600 hover:underline font-semibold">Lihat Drive</button>
+                            <button type="button" onclick="deleteFile(${v.no}, '${t.romawi}', '${f.id}')" class="text-red-600 hover:underline font-medium">Hapus</button>
+                          </div>
+                        </li>
+                      `).join("")}
+                    </ul>
+                  </div>
+                ` : ""}
+              </div>
+            `}
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("opd-modal-body").innerHTML = `
+        <div class="bg-white p-4 rounded-xl border border-slate-200">
+          <label class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+            Penjelasan Fakta / Pelaksanaan Perangkat Daerah (${v.kode})
+          </label>
+          <textarea rows="2" oninput="savePenjelasan(${v.no}, this.value)"
+            placeholder="Deskripsikan pelaksanaan riil di Perangkat Daerah sesuai pedoman pengisian instrumen..."
+            class="w-full p-2.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none">${rec.penjelasan[v.no] || ""}</textarea>
+        </div>
+        <div class="space-y-3">
+          ${tingkatanHtml}
+        </div>
+      `;
+
+      lucide.createIcons();
     }
 
     function savePenjelasan(varNo, val) {
@@ -972,7 +1005,8 @@
       rec.updatedAt = "Baru saja";
       if (labelInput) labelInput.value = "";
 
-      renderVariabelAccordion();
+      renderOpdModalBody();
+      renderVariabelList();
       updateOpdSummary();
       showToast(`${fileList.length} file berhasil diunggah ke folder Tingkat ${romawi} & membuka tingkat berikutnya!`);
     }
@@ -981,7 +1015,8 @@
       const rec = appState.records[appState.selectedOpdId];
       const key = `${varNo}-${romawi}`;
       rec.files[key] = (rec.files[key] || []).filter((f) => f.id !== fileId);
-      renderVariabelAccordion();
+      renderOpdModalBody();
+      renderVariabelList();
       updateOpdSummary();
       showToast("File dihapus dari folder Drive. Status kematangan bertingkat diperbarui.");
     }
