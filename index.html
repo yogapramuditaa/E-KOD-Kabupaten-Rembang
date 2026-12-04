@@ -107,10 +107,10 @@
     </aside>
 
     <!-- RIGHT CONTENT AREA -->
-    <div class="flex-1 min-w-0 flex flex-col">
-      <!-- COMPACT TOP HEADER -->
-      <header class="bg-white sticky top-0 z-30 border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shadow-2xs">
-        <div class="flex items-center gap-3 min-w-0">
+    <div class="flex-1 min-w-0 min-h-screen flex flex-col justify-between">
+      <div>
+        <!-- COMPACT TOP HEADER -->
+        <header class="bg-white sticky top-0 z-30 border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shadow-2xs">
           <button type="button" onclick="toggleSidebar()" aria-label="Buka/Tutup Menu"
             class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition shrink-0">
             <i data-lucide="panel-left" class="w-4 h-4"></i>
@@ -123,18 +123,17 @@
               Penilaian Kematangan Organisasi Daerah (KOD) 2026
             </h1>
           </div>
-        </div>
 
-        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
-          <i data-lucide="cloud-check" class="w-3.5 h-3.5"></i>
-          <span>Google Drive Terhubung</span>
-        </span>
-      </header>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0 ml-auto">
+            <i data-lucide="cloud-check" class="w-3.5 h-3.5"></i>
+            <span>Google Drive Terhubung</span>
+          </span>
+        </header>
 
       <!-- ===================================================================== -->
       <!-- VIEW 1: PORTAL UNGGAH EVIDEN OPD (TANPA LOGIN)                        -->
       <!-- ===================================================================== -->
-      <main id="view-opd" class="max-w-5xl w-full mx-auto px-4 sm:px-6 mt-6 space-y-6 pb-16">
+      <main id="view-opd" class="max-w-5xl w-full mx-auto px-4 sm:px-6 mt-6 space-y-6 pb-10">
         <!-- Kartu Identitas OPD -->
         <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
@@ -228,7 +227,7 @@
       <!-- ===================================================================== -->
       <!-- VIEW 2: MONITORING KEPATUHAN PUBLIK (40 OPD)                          -->
       <!-- ===================================================================== -->
-      <main id="view-monitoring" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 mt-6 space-y-4 pb-16">
+      <main id="view-monitoring" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 mt-6 space-y-4 pb-10">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
             <div>
@@ -260,7 +259,7 @@
       <!-- ===================================================================== -->
       <!-- VIEW 3: PANEL VERIFIKASI BAGIAN ORGANISASI & EXPORT EXCEL             -->
       <!-- ===================================================================== -->
-      <main id="view-admin" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 mt-6 space-y-5 pb-16">
+      <main id="view-admin" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 mt-6 space-y-5 pb-10">
         <!-- Lock Screen PIN Admin -->
         <div id="admin-lock-box" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 text-center space-y-4">
           <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mx-auto">
@@ -354,6 +353,20 @@
           </div>
         </div>
       </main>
+      </div>
+
+      <!-- STICKY / LOCKED FOOTER -->
+      <footer class="bg-white border-t border-slate-200 px-4 sm:px-6 py-4 mt-auto shrink-0">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+            <span class="font-semibold text-slate-700">Sistem Penilaian Kematangan Organisasi Daerah (KOD) 2026</span>
+          </div>
+          <div class="text-center sm:text-right text-[11px] text-slate-400">
+            &copy; 2026 Bagian Organisasi Sekretariat Daerah Kabupaten Rembang &bull; Terintegrasi Google Drive
+          </div>
+        </div>
+      </footer>
     </div>
   </div>
 
