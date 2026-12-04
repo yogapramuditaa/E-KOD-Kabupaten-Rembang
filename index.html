@@ -14,6 +14,7 @@
     html, body {
       margin: 0;
       padding: 0;
+      height: 100%;
       font-family: 'Inter', sans-serif;
       background-color: #f1f5f9;
       color: #0f172a;
@@ -28,15 +29,15 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="h-screen overflow-hidden flex flex-col">
 
-  <div class="flex flex-1 relative min-h-screen">
+  <div class="flex flex-1 min-h-0 overflow-hidden relative">
     <!-- Backdrop Mobile Sidebar -->
     <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden"></div>
 
     <!-- SIDEBAR SAMPING COLLAPSIBLE -->
-    <aside id="app-sidebar" class="fixed inset-y-0 left-0 lg:static lg:inset-auto z-40 w-64 bg-slate-950 text-white shrink-0 transition-all duration-300 transform -translate-x-full lg:translate-x-0 border-r border-slate-800 shadow-xl">
-     <div class="flex flex-col h-full lg:h-screen lg:sticky lg:top-0">
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 lg:static lg:inset-auto z-40 w-64 h-full bg-slate-950 text-white shrink-0 transition-all duration-300 transform -translate-x-full lg:translate-x-0 border-r border-slate-800 shadow-xl">
+     <div class="flex flex-col h-full">
       <div class="h-16 px-4 flex items-center justify-between border-b border-slate-800/90 shrink-0">
         <div class="flex items-center gap-3 overflow-hidden">
           <div class="w-9 h-9 rounded-xl bg-amber-400 text-slate-950 font-extrabold flex items-center justify-center text-sm shrink-0 shadow-xs">
@@ -105,9 +106,9 @@
     </aside>
 
     <!-- AREA KONTEN KANAN -->
-    <div class="flex-1 flex flex-col min-w-0">
+    <div class="flex-1 flex flex-col min-w-0 h-full overflow-hidden">
       <!-- TOP HEADER -->
-      <header class="bg-white border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shrink-0 shadow-2xs sticky top-0 z-20">
+      <header class="bg-white border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shrink-0 shadow-2xs z-20">
         <div class="flex items-center gap-3 min-w-0">
           <button type="button" onclick="toggleSidebar()" class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition shrink-0" title="Buka / Tutup Menu Samping">
             <i data-lucide="panel-left" class="w-5 h-5"></i>
@@ -123,8 +124,8 @@
         </div>
       </header>
 
-      <!-- AREA KONTEN (scroll mengikuti halaman) -->
-      <div class="flex-1">
+      <!-- AREA KONTEN SCROLLABLE -->
+      <div id="main-scroll-container" class="flex-1 min-h-0 overflow-y-auto custom-scroll">
         <!-- =============================================================== -->
         <!-- HALAMAN 1: PORTAL PENGISIAN & UPLOAD OPD                        -->
         <!-- =============================================================== -->
@@ -475,7 +476,7 @@
       </div>
 
       <!-- FOOTER -->
-      <footer class="bg-white border-t border-slate-200 px-4 sm:px-6 py-3 shrink-0 sticky bottom-0 z-20">
+      <footer class="bg-white border-t border-slate-200 px-4 sm:px-6 py-3 shrink-0 z-20">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-blue-700"></span>
@@ -885,6 +886,9 @@
       if (window.innerWidth < 1024 && appState.mobileSidebarOpen) {
         toggleSidebar(false);
       }
+
+      const scrollContainer = document.getElementById("main-scroll-container");
+      if (scrollContainer) scrollContainer.scrollTop = 0;
 
       if (tabName === "monitoring") renderMonitoringTable();
       if (tabName === "admin") {
