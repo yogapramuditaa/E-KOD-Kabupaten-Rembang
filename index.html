@@ -442,81 +442,20 @@
                   <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
                     <div class="flex items-center gap-2 font-bold text-emerald-950 text-sm">
                       <i data-lucide="cloud-upload" class="w-4 h-4 text-emerald-700"></i>
-                      <span>Kirim / Push Master & Verifikasi ke Cloud</span>
+                      <span>Sinkronkan & Buat Struktur Folder Drive</span>
                     </div>
                     <p class="text-xs text-emerald-900 leading-relaxed">
-                      Mengirim perubahan nama variabel, penjelasan, dan hasil verifikasi skor ke Google Sheets agar langsung tampil di layar seluruh OPD.
+                      Otomatis membuat struktur folder bertingkat (<strong>40 OPD &rarr; Variabel 1–11 &rarr; Tingkat I–V</strong>) di Google Drive sekaligus mengirim data penilaian ke Google Sheets.
                     </p>
-                    <button type="button" onclick="manualPushToGdrive()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
-                      <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                      <span>Push Sinkronisasi Sekarang</span>
-                    </button>
-                  </div>
-
-                  <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5">
-                    <div class="flex items-center gap-2 font-bold text-blue-950 text-sm">
-                      <i data-lucide="cloud-download" class="w-4 h-4 text-blue-700"></i>
-                      <span>Tarik / Pull Data Terbaru dari Cloud</span>
-                    </div>
-                    <p class="text-xs text-blue-900 leading-relaxed">
-                      Memuat ulang daftar eviden terbaru yang diunggah oleh operator 40 OPD (selain otomatis ter-update tiap 15 detik).
-                    </p>
-                    <button type="button" onclick="manualPullFromGdrive()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold transition">
-                      <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                      <span>Pull Data dari Drive</span>
-                    </button>
-                  </div>
-                </div>
-
-                <!-- PANDUAN LENGKAP SINKRONISASI GOOGLE DRIVE -->
-                <div class="pt-4 border-t border-slate-200 space-y-4">
-                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div class="flex items-center gap-2">
-                      <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
-                        <i data-lucide="book-open-check" class="w-4 h-4"></i>
-                      </div>
-                      <div>
-                        <h3 class="text-sm font-extrabold text-slate-900">Tutorial Menghubungkan Portal ke Google Drive (Multi-User)</h3>
-                        <p class="text-[11px] text-slate-500">Ikuti 4 langkah singkat berikut agar semua OPD & Admin terhubung ke satu database Drive yang sama.</p>
-                      </div>
-                    </div>
-                    <button type="button" onclick="copyGasTemplateCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition shrink-0">
-                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                      <span>Salin Kode Apps Script</span>
-                    </button>
-                  </div>
-
-                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                      <span class="inline-block px-2 py-0.5 rounded bg-blue-900 text-white text-[10px] font-bold">LANGKAH 1</span>
-                      <p class="font-bold text-slate-800">Siapkan Folder Induk Drive</p>
-                      <p class="text-slate-600 leading-relaxed">
-                        Buka Google Drive, buat folder <strong>PENILAIAN KOD KAB. REMBANG 2026</strong>, lalu salin <strong>Folder ID</strong> dari URL browser (kode setelah <code>/folders/</code>).
-                      </p>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                      <span class="inline-block px-2 py-0.5 rounded bg-blue-900 text-white text-[10px] font-bold">LANGKAH 2</span>
-                      <p class="font-bold text-slate-800">Buka Google Apps Script</p>
-                      <p class="text-slate-600 leading-relaxed">
-                        Buat <strong>Google Sheets</strong> baru sebagai database, klik menu <strong>Ekstensi &rarr; Apps Script</strong>, tempel kode script di bawah & isi <code>ROOT_FOLDER_ID</code>.
-                      </p>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                      <span class="inline-block px-2 py-0.5 rounded bg-blue-900 text-white text-[10px] font-bold">LANGKAH 3</span>
-                      <p class="font-bold text-slate-800">Deploy sebagai Web App</p>
-                      <p class="text-slate-600 leading-relaxed">
-                        Klik <strong>Deploy &rarr; New deployment &rarr; Web app</strong>. Atur <em>Execute as:</em> <strong>Me</strong> dan <em>Who has access:</em> <strong>Anyone</strong>, lalu klik Deploy.
-                      </p>
-                    </div>
-
-                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                      <span class="inline-block px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-bold">LANGKAH 4</span>
-                      <p class="font-bold text-slate-800">Pasang URL di index.html</p>
-                      <p class="text-slate-600 leading-relaxed">
-                        Salin URL <code>/exec</code>, isi ke konstanta <code>DEFAULT_GAS_WEB_APP_URL</code> di bagian atas <code>&lt;script&gt;</code> file <code>index.html</code>, lalu push ke GitHub/Vercel agar aktif untuk semua user.
-                      </p>
+                    <div class="flex flex-wrap gap-2">
+                      <button type="button" onclick="manualPushToGdrive()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <span>Push & Buat Folder Drive</span>
+                      </button>
+                      <button type="button" onclick="initAllDriveFolders()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
+                        <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
+                        <span>Inisialisasi 40 Folder OPD</span>
+                      </button>
                     </div>
                   </div>
 
@@ -563,7 +502,7 @@ function doGet(e) {
 
 function doPost(e) {
   const lock = LockService.getScriptLock();
-  lock.waitLock(15000);
+  lock.waitLock(30000);
   try {
     const payload = JSON.parse(e.postData.contents);
     const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -571,7 +510,21 @@ function doPost(e) {
     if (payload.action === "saveOpdRecord") {
       const opdSheet = ss.getSheetByName(SHEET_OPD) || ss.insertSheet(SHEET_OPD);
       upsertOpdRow(opdSheet, payload.opdId, JSON.stringify(payload.record));
+      if (payload.opdFolderName && Array.isArray(payload.variabelList)) {
+        const root = DriveApp.getFolderById(ROOT_FOLDER_ID);
+        ensureOpdTree(root, payload.opdFolderName, payload.variabelList);
+      }
       return jsonOut({ status: "success" });
+    }
+
+    if (payload.action === "initFolders") {
+      const root = DriveApp.getFolderById(ROOT_FOLDER_ID);
+      const listOpd = payload.opdFolders || [];
+      const listVar = payload.variabelList || [];
+      listOpd.forEach((opdFolderName) => {
+        ensureOpdTree(root, opdFolderName, listVar);
+      });
+      return jsonOut({ status: "success", totalOpd: listOpd.length });
     }
 
     if (payload.action === "saveMaster") {
@@ -592,13 +545,20 @@ function doPost(e) {
         adminPenjelasanVariabel: payload.state.adminPenjelasanVariabel,
         instrumenCustom: payload.state.instrumenCustom
       }));
+      if (Array.isArray(payload.opdFolders) && Array.isArray(payload.variabelList)) {
+        const root = DriveApp.getFolderById(ROOT_FOLDER_ID);
+        payload.opdFolders.forEach((opdFolderName) => {
+          ensureOpdTree(root, opdFolderName, payload.variabelList);
+        });
+      }
       return jsonOut({ status: "success" });
     }
 
     if (payload.action === "upload") {
       const root = DriveApp.getFolderById(ROOT_FOLDER_ID);
       const opdFolder = getOrCreateFolder(root, payload.opdFolderName);
-      const varFolder = getOrCreateFolder(opdFolder, "VARIABEL " + payload.variabelNo);
+      const varFolderName = payload.variabelFolderName || ("VARIABEL " + payload.variabelNo);
+      const varFolder = getOrCreateFolder(opdFolder, varFolderName);
       const tingkatFolder = getOrCreateFolder(varFolder, "Tingkat " + payload.tingkatRomawi);
       const bytes = Utilities.base64Decode(payload.base64Data);
       const blob = Utilities.newBlob(bytes, payload.mimeType || "application/octet-stream", payload.originalName);
@@ -627,6 +587,16 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function ensureOpdTree(root, opdFolderName, variabelList) {
+  const opdFolder = getOrCreateFolder(root, opdFolderName);
+  variabelList.forEach((vItem) => {
+    const varFolder = getOrCreateFolder(opdFolder, vItem.folderName);
+    ["I", "II", "III", "IV", "V"].forEach((romawi) => {
+      getOrCreateFolder(varFolder, "Tingkat " + romawi);
+    });
+  });
 }
 
 function upsertOpdRow(sheet, opdId, jsonStr) {
@@ -1547,9 +1517,11 @@ function jsonOut(obj) {
         for (const file of Array.from(fileList)) {
           const safeLabel = label ? label.replace(/[^a-zA-Z0-9 _-]/g, "").trim().replace(/\s+/g, "_") + "_" : "";
           const finalName = `[Tingkat_${romawi}]_${safeLabel}${file.name}`;
+          const varObj = INSTRUMEN_KOD.find((x) => x.no === varNo);
+          const variabelFolderName = varObj ? `VARIABEL ${varObj.no} - ${varObj.judul}` : `VARIABEL ${varNo}`;
 
           if (isCloudConnected()) {
-            showToast(`Mengunggah "${file.name}" ke Google Drive...`);
+            showToast(`Mengunggah "${file.name}" ke folder ${opd.folder} / ${variabelFolderName} / Tingkat ${romawi}...`);
             try {
               const base64Data = await new Promise((resolve, reject) => {
                 const reader = new FileReader();
@@ -1564,6 +1536,7 @@ function jsonOut(obj) {
                   action: "upload",
                   opdFolderName: opd.folder,
                   variabelNo: varNo,
+                  variabelFolderName,
                   tingkatRomawi: romawi,
                   labelDokumen: label,
                   originalName: file.name,
@@ -1952,42 +1925,34 @@ function jsonOut(obj) {
         showToast("Masukkan & simpan URL Google Apps Script (/exec) terlebih dahulu.", true);
         return;
       }
-      await syncStateToCloud();
-      showToast("Seluruh data penilaian, master variabel & tautan eviden berhasil dikirim ke Google Drive/Sheets.");
+      showToast("Menyinkronkan data & memastikan struktur folder OPD/Variabel/Tingkat di Google Drive...");
+      await syncStateToCloud(true);
+      showToast("Data penilaian & struktur folder bertingkat di Google Drive berhasil disinkronkan.");
     }
 
-    async function manualPullFromGdrive(silent = false) {
+    async function initAllDriveFolders() {
       if (!isCloudConnected()) {
-        if (!silent) showToast("Masukkan & simpan URL Google Apps Script (/exec) terlebih dahulu.", true);
+        showToast("Masukkan & simpan URL Google Apps Script (/exec) terlebih dahulu.", true);
         return;
       }
-      if (appState.isSyncing) return;
-      appState.isSyncing = true;
+      showToast("Sedang membuat folder bertingkat 40 OPD x 11 Variabel x 5 Tingkat di Google Drive (mohon tunggu)...");
       try {
-        await loadStateFromCloud();
-        const currentOpd = appState.records[appState.selectedOpdId];
-        if (currentOpd) {
-          const picNamaEl = document.getElementById("pic-nama");
-          const picWaEl = document.getElementById("pic-wa");
-          if (picNamaEl && document.activeElement !== picNamaEl) picNamaEl.value = currentOpd.picNama || "";
-          if (picWaEl && document.activeElement !== picWaEl) picWaEl.value = currentOpd.picWa || "";
+        const res = await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "initFolders",
+            opdFolders: DAFTAR_OPD_REMBANG.map((o) => o.folder),
+            variabelList: getVariabelFolderPayload()
+          })
+        });
+        const json = await res.json();
+        if (json.status === "success") {
+          showToast(`Berhasil membuat struktur folder lengkap untuk ${json.totalOpd} OPD di Google Drive!`);
+        } else {
+          showToast(`Gagal membuat folder: ${json.message}`, true);
         }
-        renderVariabelList();
-        updateOpdSummary();
-        renderMonitoringTable();
-        if (!document.getElementById("opd-variabel-modal").classList.contains("hidden")) {
-          renderOpdModalBody();
-        }
-        if (appState.adminUnlocked) {
-          renderAdminMatrix();
-          renderAdminMasterCards();
-        }
-        const now = new Date();
-        const jam = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
-        updateDriveSyncBadge(`Tersinkron pukul ${jam}`);
-        if (!silent) showToast("Data terbaru berhasil dimuat dari Google Drive / Google Sheets.");
-      } finally {
-        appState.isSyncing = false;
+      } catch (err) {
+        showToast("Koneksi ke Google Apps Script gagal saat inisialisasi folder.", true);
       }
     }
 
@@ -2272,14 +2237,24 @@ function jsonOut(obj) {
     // =========================================================================
     // SINKRONISASI CLOUD PER-OPD & MASTER (MULTI-USER REAL-TIME)
     // =========================================================================
+    function getVariabelFolderPayload() {
+      return INSTRUMEN_KOD.map((v) => ({
+        no: v.no,
+        folderName: `VARIABEL ${v.no} - ${v.judul}`
+      }));
+    }
+
     async function syncSingleOpdToCloud(opdId) {
       if (!isCloudConnected() || !appState.records[opdId]) return;
+      const opd = DAFTAR_OPD_REMBANG.find((x) => x.id === opdId);
       try {
         await fetch(GAS_WEB_APP_URL, {
           method: "POST",
           body: JSON.stringify({
             action: "saveOpdRecord",
             opdId,
+            opdFolderName: opd ? opd.folder : null,
+            variabelList: getVariabelFolderPayload(),
             record: appState.records[opdId]
           })
         });
@@ -2314,13 +2289,15 @@ function jsonOut(obj) {
       }
     }
 
-    async function syncStateToCloud() {
+    async function syncStateToCloud(createFolders = false) {
       if (!isCloudConnected()) return;
       try {
         await fetch(GAS_WEB_APP_URL, {
           method: "POST",
           body: JSON.stringify({
             action: "saveState",
+            opdFolders: createFolders ? DAFTAR_OPD_REMBANG.map((o) => o.folder) : null,
+            variabelList: createFolders ? getVariabelFolderPayload() : null,
             state: {
               records: appState.records,
               adminPenjelasanVariabel: appState.adminPenjelasanVariabel,
