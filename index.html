@@ -461,8 +461,10 @@
 
                   <details class="rounded-xl border border-slate-200 bg-slate-950 text-slate-200 overflow-hidden">
                     <summary class="px-4 py-2.5 text-xs font-bold cursor-pointer bg-slate-900 hover:bg-slate-800 flex items-center justify-between select-none">
-                      <span>Lihat Kode Template Google Apps Script (Code.gs — Anti-Bentrok Multi-OPD)</span>
-                      <span class="text-[11px] font-normal text-amber-400">Klik untuk buka/tutup kode</span>
+                      <span>Lihat Kode Template Google Apps Script (Code.gs — Wajib Update!)</span>
+                      <button type="button" onclick="event.preventDefault(); copyGasTemplateCode();" class="px-2.5 py-1 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-extrabold transition">
+                        Salin Kode Code.gs
+                      </button>
                     </summary>
                     <pre id="gas-template-code" class="p-4 text-[11px] font-mono overflow-x-auto custom-scroll leading-relaxed text-emerald-300">const ROOT_FOLDER_ID = "TEMPEL_ID_FOLDER_GOOGLE_DRIVE_DISINI";
 const SHEET_OPD = "DB_PER_OPD";
@@ -805,7 +807,7 @@ function jsonOut(obj) {
     // Tempel URL Web App (/exec) Anda di bawah ini sebelum deploy ke Vercel
     // agar seluruh 40 OPD & Admin langsung terhubung ke Google Drive yang sama.
     // =========================================================================
-    const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyPv5RW8anuDADB1mquinScX0YS-HUVDbzJuxntlqLVrcjYDx0NkPuYkUn_hbl0AeQ-/exec";
+    const DEFAULT_GAS_WEB_APP_URL = "";
     let GAS_WEB_APP_URL = DEFAULT_GAS_WEB_APP_URL || localStorage.getItem("KOD_REMBANG_GAS_URL") || "";
 
     function isCloudConnected() {
@@ -1900,6 +1902,29 @@ function jsonOut(obj) {
         gdriveStatusText.textContent = connected
           ? "Terhubung ke Google Apps Script Web App (/exec)"
           : "Belum dikonfigurasi (menggunakan penyimpanan lokal browser)";
+      }
+    }
+
+    async function manualPullFromGdrive(silent = false) {
+      if (!isCloudConnected() || appState.isSyncing) return;
+      try {
+        await loadStateFromCloud();
+        selectOpd(appState.selectedOpdId);
+        renderMonitoringTable();
+        if (appState.adminUnlocked) {
+          renderAdminMatrix();
+          renderAdminMasterCards();
+        }
+        const now = new Date();
+        const jam = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        updateDriveSyncBadge(`Tersinkron pukul ${jam}`);
+        if (!silent) {
+          showToast("Data berhasil ditarik dari Google Drive & Google Sheets.");
+        }
+      } catch (err) {
+        if (!silent) {
+          showToast("Gagal menarik data dari Google Apps Script.", true);
+        }
       }
     }
 
