@@ -134,172 +134,294 @@
       <!-- ===================================================================== -->
       <!-- VIEW 1: PORTAL UNGGAH EVIDEN OPD (TANPA LOGIN)                        -->
       <!-- ===================================================================== -->
-      <main id="view-opd" class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-        <!-- Info Banner Alur Bertingkat -->
-        <div class="bg-gradient-to-r from-blue-900 to-indigo-950 text-white rounded-2xl p-5 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-semibold border border-amber-400/30">
-              <i data-lucide="layers" class="w-3.5 h-3.5"></i>
-              <span>Pengisian Bertingkat (Tingkat I → V) & Akumulasi Eviden SDA</span>
-            </div>
-            <h2 class="text-lg font-display font-bold">Unggah Bukti Dukung Tanpa Login</h2>
-            <p class="text-xs text-blue-100 leading-relaxed max-w-2xl">
-              Tingkat berikutnya otomatis <strong>terbuka setelah tingkat di bawahnya terpenuhi</strong>. Dokumen pada Tingkat I s.d. IV otomatis ikut terakumulasi sebagai bagian bukti dukung (<em>SDA</em>) hingga <strong>Tingkat V</strong>.
-            </p>
-          </div>
-          <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-xs shrink-0">
-            <div class="text-blue-200 text-[10px] uppercase font-semibold">Folder Induk Drive:</div>
-            <div class="font-mono font-semibold text-amber-300 mt-0.5 flex items-center gap-1.5">
-              <i data-lucide="folder-tree" class="w-4 h-4"></i>
-              <span>PENILAIAN KOD KAB. REMBANG 2026</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Card 1: Identitas Perangkat Daerah -->
+      <main id="view-opd" class="max-w-5xl w-full mx-auto px-4 sm:px-6 mt-6 space-y-6 pb-16">
+        <!-- Kartu Identitas OPD -->
         <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
             <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-xs flex items-center justify-center">1</span>
-              <h3 class="font-display font-bold text-slate-800">Identitas Perangkat Daerah (40 OPD Kab. Rembang)</h3>
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center">1</span>
+              <h2 class="font-display font-bold text-slate-900 text-base">Identitas Perangkat Daerah</h2>
             </div>
-            <span id="opd-drive-path" class="text-xs font-mono bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg border border-slate-200">
+            <span id="opd-drive-path" class="text-[11px] font-mono bg-slate-100 text-slate-600 px-2.5 py-1 rounded-md border border-slate-200">
               Drive: /1. DINDIKPORA KAB REMBANG
             </span>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
             <div class="md:col-span-6">
-              <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                Pilih Perangkat Daerah / Kecamatan *
-              </label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Pilih Perangkat Daerah / Kecamatan *</label>
               <select id="opd-select" onchange="handleOpdChange()"
-                class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:ring-2 focus:ring-blue-600 outline-none">
+                class="w-full px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800 bg-slate-50 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none">
               </select>
             </div>
             <div class="md:col-span-3">
-              <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                Nama PIC / Operator *
-              </label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">Nama PIC Operator *</label>
               <input type="text" id="pic-nama" oninput="savePicInfo()" placeholder="Nama lengkap operator"
-                class="w-full p-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 outline-none" />
+                class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none" />
             </div>
             <div class="md:col-span-3">
-              <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
-                Nomor WhatsApp PIC *
-              </label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1.5">No. WhatsApp PIC *</label>
               <input type="tel" id="pic-wa" oninput="savePicInfo()" placeholder="0812xxxxxxxx"
-                class="w-full p-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 outline-none" />
+                class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none" />
             </div>
           </div>
 
-          <!-- Ringkasan Progres OPD Aktif -->
-          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex items-center gap-6">
+          <!-- Ringkasan Progres OPD -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+            <div class="p-3 rounded-xl bg-blue-50/70 border border-blue-100 flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-600">Variabel Berdokumen</span>
+              <span id="summary-var-count" class="text-sm font-extrabold text-blue-800">0 / 11 Variabel</span>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/70 border border-emerald-100 flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-600">Total Bukti Dukung</span>
+              <span id="summary-doc-count" class="text-sm font-extrabold text-emerald-800">0 File</span>
+            </div>
+            <div class="p-3 rounded-xl bg-amber-50/70 border border-amber-100 flex items-center justify-between">
+              <span class="text-xs font-medium text-slate-600">Estimasi Skor Mandiri</span>
+              <span id="summary-self-score" class="text-sm font-extrabold text-amber-800">11 / 55 (Sangat Rendah)</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Daftar Ringkas 11 Variabel (Klik Variabel X untuk Modal Floating) -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="px-5 py-4 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 font-bold text-xs flex items-center justify-center">2</span>
               <div>
-                <span class="block text-[11px] text-slate-500">Variabel Terisi</span>
-                <span id="summary-var-count" class="text-base font-bold text-blue-700">0 / 11 Variabel</span>
-              </div>
-              <div class="h-8 w-px bg-slate-200"></div>
-              <div>
-                <span class="block text-[11px] text-slate-500">Total Dokumen Drive</span>
-                <span id="summary-doc-count" class="text-base font-bold text-emerald-700">0 File</span>
-              </div>
-              <div class="h-8 w-px bg-slate-200"></div>
-              <div>
-                <span class="block text-[11px] text-slate-500">Estimasi Skor Mandiri</span>
-                <span id="summary-self-score" class="text-base font-bold text-slate-800">11 / 55</span>
+                <h2 class="font-display font-bold text-slate-900 text-sm sm:text-base">Data Variabel Penilaian KOD (11 Variabel)</h2>
+                <p class="text-[11px] text-slate-500">Klik tombol <strong>Variabel 1 – 11</strong> untuk membaca penjelasan resmi & mengunggah bukti dukung bertingkat (Tingkat I → V).</p>
               </div>
             </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="switchTab('monitoring')"
+                class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-2xs transition">
+                Lihat Skor Indeks
+              </button>
+              <div class="flex items-center bg-slate-100 p-1 rounded-xl border border-slate-200">
+                <button type="button" id="btn-layout-table" onclick="setVarLayout('table')" title="Tampilan Tabel"
+                  class="p-1.5 rounded-lg bg-white text-blue-700 shadow-2xs transition">
+                  <i data-lucide="list" class="w-3.5 h-3.5"></i>
+                </button>
+                <button type="button" id="btn-layout-grid" onclick="setVarLayout('grid')" title="Tampilan Grid"
+                  class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">
+                  <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="variabel-list-container"></div>
+
+          <div class="px-5 py-4 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-slate-500">Semua unggahan otomatis tersimpan ke pohon folder Google Drive OPD terkait.</span>
             <button type="button" onclick="simpanRekapOPD()"
-              class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs flex items-center gap-2 transition">
+              class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs flex items-center gap-2 transition">
               <i data-lucide="save" class="w-4 h-4"></i>
               <span>Simpan & Sinkronkan Data OPD</span>
             </button>
           </div>
         </section>
-
-        <!-- Card 2: Tabel Ringkas 11 Variabel (Klik Variabel untuk Modal Floating) -->
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-          <div class="px-5 py-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-2.5">
-              <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-xs flex items-center justify-center">2</span>
-              <div>
-                <h3 class="font-display font-bold text-slate-800 text-sm sm:text-base">Data Variabel Penilaian KOD (11 Variabel)</h3>
-                <p class="text-[11px] text-slate-500">Klik tombol <strong>Variabel 1 – 11</strong> untuk membuka form pengisian bukti dukung bertingkat.</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl border border-slate-200">
-              <button type="button" onclick="setVarLayout('table')" id="btn-layout-table" title="Tampilan Tabel"
-                class="p-1.5 rounded-lg bg-white text-blue-700 shadow-2xs transition">
-                <i data-lucide="list" class="w-4 h-4"></i>
-              </button>
-              <button type="button" onclick="setVarLayout('grid')" id="btn-layout-grid" title="Tampilan Grid"
-                class="p-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">
-                <i data-lucide="layout-grid" class="w-4 h-4"></i>
-              </button>
-            </div>
-          </div>
-
-          <div id="variabel-list-container">
-            <!-- Di-render otomatis via JavaScript -->
-          </div>
-        </section>
       </main>
 
       <!-- ===================================================================== -->
-      <!-- VIEW 2: MONITORING PUBLIK (PROGRES 40 OPD)                            -->
+      <!-- VIEW 2: MONITORING KEPATUHAN PUBLIK (40 OPD)                          -->
       <!-- ===================================================================== -->
-  <!-- MODAL FLOATING PENGISIAN VARIABEL BERTINGKAT (OPD)                    -->
+      <main id="view-monitoring" class="hidden max-w-6xl w-full mx-auto px-4 sm:px-6 mt-6 space-y-4 pb-16">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="font-display font-bold text-slate-900 text-base">Monitoring Kelengkapan Bukti Dukung 40 OPD Kab. Rembang</h2>
+              <p class="text-xs text-slate-500">Pemantauan progres pengisian 11 variabel kematangan organisasi secara langsung.</p>
+            </div>
+            <input type="text" id="search-monitoring" oninput="renderMonitoringTable()" placeholder="Cari nama perangkat daerah..."
+              class="w-full sm:w-64 px-3.5 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-600 outline-none" />
+          </div>
+
+          <div class="overflow-x-auto border border-slate-200 rounded-xl">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold">
+                  <th class="py-3 px-4 w-12 text-center">No</th>
+                  <th class="py-3 px-4">Perangkat Daerah</th>
+                  <th class="py-3 px-4">PIC Operator</th>
+                  <th class="py-3 px-4 text-center">Variabel Terisi</th>
+                  <th class="py-3 px-4 text-center">Total Dokumen</th>
+                  <th class="py-3 px-4 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="monitoring-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 3: PANEL VERIFIKASI BAGIAN ORGANISASI & EXPORT EXCEL             -->
+      <!-- ===================================================================== -->
+      <main id="view-admin" class="hidden max-w-7xl w-full mx-auto px-4 sm:px-6 mt-6 space-y-5 pb-16">
+        <!-- Lock Screen PIN Admin -->
+        <div id="admin-lock-box" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-6 text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mx-auto">
+            <i data-lucide="lock" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-slate-900 text-base">Panel Verifikasi Bagian Organisasi</h2>
+            <p class="text-xs text-slate-500 mt-1">Masukkan PIN Verifikator untuk memeriksa bukti dukung, mengatur master 11 variabel, dan mengunduh rekap Excel resmi. (PIN Demo: <strong>1234</strong>)</p>
+          </div>
+          <div class="flex gap-2">
+            <input type="password" id="admin-pin-input" placeholder="Masukkan PIN (1234)"
+              onkeydown="if(event.key==='Enter') unlockAdmin()"
+              class="flex-1 px-3.5 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-600 outline-none text-center font-bold tracking-widest" />
+            <button type="button" onclick="unlockAdmin()"
+              class="px-5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold rounded-xl transition">
+              Masuk
+            </button>
+          </div>
+        </div>
+
+        <!-- Konten Dashboard Admin -->
+        <div id="admin-dashboard-content" class="hidden space-y-5">
+          <!-- Kartu Statistik Kabupaten & Aksi -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-6">
+              <div>
+                <span class="text-[11px] font-semibold text-slate-500 block">Total Skor 40 OPD (N47)</span>
+                <span id="stat-total-n47" class="text-xl font-display font-extrabold text-slate-900">0</span>
+              </div>
+              <div class="h-8 w-px bg-slate-200"></div>
+              <div>
+                <span class="text-[11px] font-semibold text-slate-500 block">Nilai KOD Kab. Rembang</span>
+                <span id="stat-nilai-kod" class="text-xl font-display font-extrabold text-blue-700">0.00</span>
+              </div>
+              <div class="h-8 w-px bg-slate-200"></div>
+              <div>
+                <span class="text-[11px] font-semibold text-slate-500 block">Predikat Tingkat Kematangan</span>
+                <span id="stat-predikat-kod" class="inline-block mt-0.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">-</span>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="openAdminEditPenjelasanModal()"
+                class="px-4 py-2.5 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold rounded-xl shadow-2xs flex items-center gap-2 transition">
+                <i data-lucide="settings-2" class="w-4 h-4"></i>
+                <span>Edit Nama Variabel, Penjelasan & Bukti Dukung</span>
+              </button>
+              <button type="button" onclick="exportTemplateExcel()"
+                class="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl shadow-2xs flex items-center gap-2 transition">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                <span>Export Rekap Excel (.xlsx)</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Tabel Matriks 40 OPD x 11 Variabel -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+              <h3 class="font-display font-bold text-slate-900 text-sm">Matriks Rekapitulasi Nilai Kematangan Organisasi (40 OPD)</h3>
+              <span class="text-[11px] text-slate-500">Klik <strong>Verifikasi</strong> untuk memeriksa dokumen per variabel</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-100 border-b border-slate-300 text-slate-700 font-bold">
+                    <th rowspan="2" class="py-2.5 px-3 text-center border-r border-slate-300 w-10">NO</th>
+                    <th rowspan="2" class="py-2.5 px-3 border-r border-slate-300 min-w-[240px]">PERANGKAT DAERAH</th>
+                    <th colspan="11" class="py-1.5 px-2 text-center border-b border-r border-slate-300">VARIABEL</th>
+                    <th rowspan="2" class="py-2.5 px-3 text-center border-r border-slate-300 w-16">JUMLAH</th>
+                    <th rowspan="2" class="py-2.5 px-3 text-center border-r border-slate-300 w-28">KETERANGAN</th>
+                    <th rowspan="2" class="py-2.5 px-3 text-center w-24">AKSI</th>
+                  </tr>
+                  <tr class="bg-slate-50 border-b border-slate-300 text-slate-600 font-bold text-center">
+                    <th class="py-1.5 px-2 border-r border-slate-200">1</th>
+                    <th class="py-1.5 px-2 border-r border-slate-200">2</th>
+                    <th class="py-1.5 px-2 border-r border-slate-200">3</th>
+                    <th class="py-1.5 px-2 border-r border-slate-200">4</th>
+                    <th class="py-1.5 px-2 border-r border-slate-200">5</th>
+                    <th class="py-1.5 px-2 border-r border-slate-200">6</th>
+                    <th class="py-1.5 px-2 border-r border-slate-200">7</th>
+                    <th class="py-1.5 px-2 border-r border-slate-200">8</th>
+                    <th class="py-1.5 px-2 border-r border-slate-200">9</th>
+                    <th class="py-1.5 px-2 border-r border-slate-200">10</th>
+                    <th class="py-1.5 px-2 border-r border-slate-300">11</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-matrix-tbody" class="divide-y divide-slate-200"></tbody>
+                <tfoot id="admin-matrix-tfoot" class="bg-slate-100 border-t-2 border-slate-300 font-bold text-slate-900"></tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL FLOATING OPD: DETAIL VARIABEL & PENGISIAN BERTINGKAT (I - V)    -->
   <!-- ===================================================================== -->
   <div id="opd-variabel-modal" onclick="if(event.target===this) closeOpdVariabelModal()"
     class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
-    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-      <!-- Header Modal -->
-      <div class="px-5 sm:px-6 py-4 bg-gradient-to-r from-indigo-950 to-blue-900 text-white flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <span id="opd-modal-kode" class="text-[10px] font-bold uppercase tracking-widest text-amber-300">VARIABEL I</span>
-          <h3 id="opd-modal-judul" class="text-sm sm:text-base font-display font-bold truncate mt-0.5">Judul Variabel</h3>
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-navy-950 text-white flex items-center justify-between gap-3">
+        <div>
+          <span id="opd-modal-kode" class="text-[10px] font-bold uppercase tracking-widest text-amber-400">VARIABEL I</span>
+          <h3 id="opd-modal-judul" class="text-base font-display font-bold mt-0.5">Nama Variabel</h3>
         </div>
-        <button type="button" onclick="closeOpdVariabelModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-200 hover:text-white shrink-0">
+        <button type="button" onclick="closeOpdVariabelModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
-
-      <!-- Info Metadata Variabel & Toggle Penjelasan Variabel -->
-      <div class="px-5 sm:px-6 py-3.5 bg-white border-b border-slate-200 space-y-2.5 text-xs">
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-2 pb-2 border-b border-slate-100">
-          <span class="sm:col-span-3 font-semibold text-slate-500">Perangkat Daerah</span>
-          <span id="opd-modal-nama-opd" class="sm:col-span-9 font-bold text-slate-800">: -</span>
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-2 pb-2 border-b border-slate-100">
-          <span class="sm:col-span-3 font-semibold text-slate-500">Variabel Penilaian</span>
-          <span id="opd-modal-var-full" class="sm:col-span-9 font-semibold text-blue-900">: -</span>
-        </div>
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-          <button type="button" onclick="togglePenjelasanVariabelBox()"
-            class="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded-lg shadow-2xs inline-flex items-center gap-1.5 transition">
-            <i data-lucide="info" class="w-3.5 h-3.5"></i>
-            <span>Penjelasan Variabel</span>
-          </button>
-          <span id="opd-modal-capaian-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
-            Capaian Saat Ini: Tingkat I
-          </span>
-        </div>
-        <div id="opd-modal-penjelasan-box" class="hidden p-3 rounded-xl bg-blue-50/80 border border-blue-200 text-xs text-blue-950 leading-relaxed">
-        </div>
+      <div class="px-6 py-3 bg-slate-50 border-b border-slate-200 grid grid-cols-1 sm:grid-cols-12 gap-1 text-xs">
+        <span class="sm:col-span-3 font-semibold text-slate-500">Perangkat Daerah</span>
+        <span id="opd-modal-nama-opd" class="sm:col-span-9 font-bold text-slate-800">: -</span>
+        <span class="sm:col-span-3 font-semibold text-slate-500">Variabel Penilaian</span>
+        <span id="opd-modal-var-full" class="sm:col-span-9 font-semibold text-blue-800">: -</span>
       </div>
-
-      <!-- Body Modal: Narasi OPD + Kartu Tingkat I - V Bertingkat -->
+      <div class="px-6 py-2.5 bg-white border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] font-semibold text-slate-500">Alur Pengisian Bertingkat (Tingkat I → V)</span>
+        <span id="opd-modal-capaian-badge" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">
+          Capaian Bertingkat: Tingkat I (Skor 1)
+        </span>
+      </div>
       <div id="opd-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1 bg-slate-50">
       </div>
-
-      <!-- Footer Modal -->
-      <div class="px-5 sm:px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between gap-3">
-        <span id="opd-modal-footer-info" class="text-xs text-slate-600 font-medium">0 Dokumen Terunggah</span>
+      <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between gap-2">
+        <span id="opd-modal-footer-info" class="text-xs font-semibold text-slate-600">0 Dokumen Terunggah</span>
         <button type="button" onclick="closeOpdVariabelModal()"
-          class="px-5 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-xl transition">
-          Simpan & Tutup
+          class="px-5 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-xl shadow-xs transition">
+          Tutup & Simpan Progres
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL ADMIN: EDIT NAMA VARIABEL, PENJELASAN & BUKTI DUKUNG (PUSAT)    -->
+  <!-- ===================================================================== -->
+  <div id="admin-penjelasan-modal" onclick="if(event.target===this) closeAdminEditPenjelasanModal()"
+    class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-indigo-950 text-white flex items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Pengaturan Master Instrumen (Admin Bagian Organisasi)</span>
+          <h3 class="text-base font-display font-bold mt-0.5">Kelola Nama Variabel, Penjelasan & Bukti Dukung per Tingkat</h3>
+        </div>
+        <button type="button" onclick="closeAdminEditPenjelasanModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="px-6 py-3 bg-amber-50 border-b border-amber-200 text-xs text-amber-950 flex items-center gap-2">
+        <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
+        <span>Gunakan menu ini apabila terdapat pembaruan regulasi pusat. Perubahan <strong>Nama Variabel</strong>, <strong>Penjelasan</strong>, maupun <strong>Bukti Dukung Tingkat I–V</strong> otomatis terbarui di seluruh form OPD.</span>
+      </div>
+      <div id="admin-penjelasan-modal-body" class="p-6 overflow-y-auto space-y-4 flex-1 bg-slate-50">
+      </div>
+      <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-end gap-2">
+        <button type="button" onclick="saveAdminPenjelasanVariabel()"
+          class="px-5 py-2 bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-semibold rounded-xl shadow-xs flex items-center gap-1.5 transition">
+          <i data-lucide="check" class="w-4 h-4"></i>
+          <span>Simpan Perubahan Master Instrumen</span>
         </button>
       </div>
     </div>
@@ -523,6 +645,8 @@
       activeModalOpdId: null,
       sidebarCollapsed: false,
       mobileSidebarOpen: false,
+      defaultInstrumenSnapshot: [],
+      adminPenjelasanVariabel: {},
       records: {}
     };
 
@@ -553,14 +677,19 @@
       }
     }
 
-    // Inisialisasi State seluruh 40 OPD
+    // Inisialisasi State seluruh 40 OPD & Penjelasan Resmi Variabel dari Admin
     function initRecords() {
+      appState.defaultInstrumenSnapshot = JSON.parse(JSON.stringify(INSTRUMEN_KOD));
+
+      INSTRUMEN_KOD.forEach((v) => {
+        appState.adminPenjelasanVariabel[v.no] = buildPenjelasanVariabelText(v);
+      });
+
       DAFTAR_OPD_REMBANG.forEach((opd) => {
         appState.records[opd.id] = {
           picNama: "",
           picWa: "",
           updatedAt: "-",
-          penjelasan: {},
           files: {},
           verifiedScores: {}
         };
@@ -571,7 +700,6 @@
       opd1.picNama = "Ahmad Fauzi, S.Kom";
       opd1.picWa = "081228450011";
       opd1.updatedAt = "Hari ini, 09:42 WIB";
-      opd1.penjelasan[1] = "Penyusunan Renja telah berbasis Renstra dan dilengkapi Pohon Kinerja serta aplikasi e-Planning daerah.";
       opd1.files["1-I"] = [{ id: "f1", name: "[Tingkat_I]_Renja_RKA_2026.pdf", label: "Renja & RKA", time: "09:10" }];
       opd1.files["1-II"] = [{ id: "f2", name: "[Tingkat_II]_Rancangan_Awal_SubKegiatan.pdf", label: "Rancangan Awal", time: "09:15" }];
       opd1.files["1-III"] = [{ id: "f3", name: "[Tingkat_III]_Matriks_Renja_Renstra.pdf", label: "Matriks Renja-Renstra", time: "09:20" }];
@@ -583,7 +711,6 @@
       opd13.picNama = "Siti Nurjanah, S.E.";
       opd13.picWa = "085741229900";
       opd13.updatedAt = "Kemarin, 14:15 WIB";
-      opd13.penjelasan[1] = "Dokumen Renja dan Renstra telah disusun dan diselaraskan melalui cascading kinerja.";
       opd13.files["1-I"] = [{ id: "f6", name: "[Tingkat_I]_Renja_Dinkominfo.pdf", label: "Dokumen Renja", time: "14:00" }];
       opd13.files["1-II"] = [{ id: "f7", name: "[Tingkat_II]_Analisis_Outcome.pdf", label: "Analisis Outcome", time: "14:15" }];
       opd13.verifiedScores = { 1: 5, 2: 3, 3: 5, 4: 3, 5: 3, 6: 2, 7: 5, 8: 3, 9: 5, 10: 1, 11: 5 };
@@ -805,18 +932,9 @@
       document.getElementById("opd-modal-nama-opd").textContent = `: ${opdMeta.no}. ${opdMeta.nama}`;
       document.getElementById("opd-modal-var-full").textContent = `: ${v.kode} — ${v.judul}`;
 
-      const penjelasanBox = document.getElementById("opd-modal-penjelasan-box");
-      penjelasanBox.textContent = v.deskripsi;
-      penjelasanBox.classList.add("hidden");
-
       renderOpdModalBody();
       document.getElementById("opd-variabel-modal").classList.remove("hidden");
       lucide.createIcons();
-    }
-
-    function togglePenjelasanVariabelBox() {
-      const box = document.getElementById("opd-modal-penjelasan-box");
-      box.classList.toggle("hidden");
     }
 
     function closeOpdVariabelModal() {
@@ -962,14 +1080,20 @@
         `;
       }).join("");
 
+      const penjelasanResmi = appState.adminPenjelasanVariabel[v.no] || v.deskripsi;
+
       document.getElementById("opd-modal-body").innerHTML = `
-        <div class="bg-white p-4 rounded-xl border border-slate-200">
-          <label class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
-            Penjelasan Fakta / Pelaksanaan Perangkat Daerah (${v.kode})
-          </label>
-          <textarea rows="2" oninput="savePenjelasan(${v.no}, this.value)"
-            placeholder="Deskripsikan pelaksanaan riil di Perangkat Daerah sesuai pedoman pengisian instrumen..."
-            class="w-full p-2.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none">${rec.penjelasan[v.no] || ""}</textarea>
+        <div class="bg-blue-50/90 p-4 rounded-xl border border-blue-200 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wide text-blue-900 flex items-center gap-1.5">
+              <i data-lucide="book-open-check" class="w-4 h-4 text-blue-700"></i>
+              <span>Penjelasan Variabel & Panduan Bukti Dukung (${v.kode})</span>
+            </span>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-blue-100 text-blue-800 border border-blue-200">
+              Read-Only • Diatur Bagian Organisasi
+            </span>
+          </div>
+          <div class="text-xs text-slate-800 leading-relaxed whitespace-pre-line bg-white/80 p-3 rounded-lg border border-blue-100 select-text">${penjelasanResmi}</div>
         </div>
         <div class="space-y-3">
           ${tingkatanHtml}
@@ -977,10 +1101,6 @@
       `;
 
       lucide.createIcons();
-    }
-
-    function savePenjelasan(varNo, val) {
-      appState.records[appState.selectedOpdId].penjelasan[varNo] = val;
     }
 
     function handleUploadFiles(varNo, romawi, fileList) {
@@ -1142,17 +1262,17 @@
             : "bg-red-100 text-red-800";
 
         return `
-          <tr class="hover:bg-blue-50/40">
+          <tr class="hover:bg-slate-50">
             <td class="py-2.5 px-3 text-center font-semibold text-slate-500 border-r border-slate-100">${opd.no}</td>
             <td class="py-2.5 px-3 font-semibold text-slate-800 border-r border-slate-100">${opd.nama}</td>
-            ${scores.map((s) => `<td class="py-2.5 px-2 text-center font-mono border-r border-slate-100">${s}</td>`).join("")}
-            <td class="py-2.5 px-3 text-center font-bold text-blue-800 bg-blue-50/40 border-r border-slate-100">${rowSum}</td>
+            ${scores.map((s) => `<td class="py-2.5 px-2 text-center font-bold text-slate-700 border-r border-slate-100">${s}</td>`).join("")}
+            <td class="py-2.5 px-3 text-center font-extrabold text-blue-800 bg-blue-50/50 border-r border-slate-100">${rowSum}</td>
             <td class="py-2.5 px-3 text-center border-r border-slate-100">
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${predikatColor}">${predikat}</span>
             </td>
             <td class="py-2.5 px-3 text-center">
               <button type="button" onclick="openVerifikasiModal('${opd.id}')"
-                class="px-2.5 py-1 bg-slate-800 hover:bg-blue-700 text-white rounded-lg text-[10px] font-semibold transition">
+                class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold rounded-lg transition">
                 Verifikasi
               </button>
             </td>
@@ -1163,24 +1283,128 @@
       const nilaiKodKab = grandTotalN47 / 40;
       const predikatKab = getPredikatKOD(nilaiKodKab);
 
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="2" class="py-2.5 px-3 text-right border-r border-slate-300">TOTAL</td>
+          ${colTotals.map((ct) => `<td class="py-2.5 px-2 text-center border-r border-slate-300">${ct}</td>`).join("")}
+          <td class="py-2.5 px-3 text-center text-blue-900 border-r border-slate-300">${grandTotalN47}</td>
+          <td colspan="2" class="py-2.5 px-3 text-center text-[11px]">-</td>
+        </tr>
+        <tr class="bg-slate-200/70 text-slate-700">
+          <td colspan="2" class="py-2 px-3 text-right border-r border-slate-300">Rata-Rata (40 OPD)</td>
+          ${colTotals.map((ct) => `<td class="py-2 px-2 text-center border-r border-slate-300">${(ct / 40).toFixed(2)}</td>`).join("")}
+          <td class="py-2 px-3 text-center text-emerald-800 border-r border-slate-300">${nilaiKodKab.toFixed(2)}</td>
+          <td colspan="2" class="py-2 px-3 text-center text-[11px] text-amber-800">${predikatKab}</td>
+        </tr>
+      `;
+
       document.getElementById("stat-total-n47").textContent = grandTotalN47;
       document.getElementById("stat-nilai-kod").textContent = nilaiKodKab.toFixed(2);
       document.getElementById("stat-predikat-kod").textContent = predikatKab;
+    }
 
-      tfoot.innerHTML = `
-        <tr>
-          <td colspan="2" class="py-2.5 px-3 text-right uppercase text-[11px] border-r border-slate-200">Total Skor</td>
-          ${colTotals.map((t) => `<td class="py-2.5 px-2 text-center font-mono border-r border-slate-200">${t}</td>`).join("")}
-          <td class="py-2.5 px-3 text-center text-blue-900 border-r border-slate-200">${grandTotalN47}</td>
-          <td colspan="2" class="py-2.5 px-3 text-center text-[11px] text-emerald-800">KOD: ${nilaiKodKab.toFixed(2)} (${predikatKab})</td>
-        </tr>
-        <tr class="bg-slate-200/70 text-[11px]">
-          <td colspan="2" class="py-2 px-3 text-right uppercase border-r border-slate-300">Rata-Rata (/40 OPD)</td>
-          ${colTotals.map((t) => `<td class="py-2 px-2 text-center font-mono border-r border-slate-300">${(t / 40).toFixed(2)}</td>`).join("")}
-          <td class="py-2 px-3 text-center text-emerald-900 border-r border-slate-300">${nilaiKodKab.toFixed(2)}</td>
-          <td colspan="2" class="py-2 px-3 text-center">${predikatKab}</td>
-        </tr>
-      `;
+    function buildPenjelasanVariabelText(v) {
+      const daftarBuktiPerTingkat = v.tingkatan
+        .filter((t) => !t.tanpaDokumen)
+        .map((t) => `• ${t.tingkat}: ${t.dataDukung.replace(/^SDA \+ /, "")}`)
+        .join("\n");
+
+      return `${v.deskripsi}\n\nRincian Bukti Dukung yang Wajib Diunggah (Berjenjang Tingkat I s.d. V):\n${daftarBuktiPerTingkat}`;
+    }
+
+    function openAdminEditPenjelasanModal() {
+      const body = document.getElementById("admin-penjelasan-modal-body");
+      body.innerHTML = INSTRUMEN_KOD.map((v) => `
+        <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <span class="px-2.5 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[11px] font-bold uppercase">${v.kode}</span>
+            <button type="button" onclick="resetSinglePenjelasanAdmin(${v.no})"
+              class="text-[11px] font-medium text-slate-500 hover:text-indigo-700 underline">
+              Reset ke Bawaan Awal
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Nama Variabel (${v.kode})</label>
+              <input type="text" id="admin-edit-judul-${v.no}" value="${v.judul.replace(/"/g, "&quot;")}"
+                class="w-full px-3 py-2 text-xs font-semibold text-slate-800 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">Penjelasan Umum Variabel</label>
+              <textarea id="admin-edit-var-${v.no}" rows="3"
+                class="w-full p-2.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-600 outline-none leading-relaxed">${appState.adminPenjelasanVariabel[v.no] || ""}</textarea>
+            </div>
+
+            <div class="bg-amber-50/60 p-3.5 rounded-xl border border-amber-200/80 space-y-2.5">
+              <span class="block text-[11px] font-bold uppercase text-amber-900">Rincian Nama Bukti Dukung per Tingkat (I s.d. V)</span>
+              ${v.tingkatan.map((t) => `
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:items-center">
+                  <span class="sm:col-span-2 text-[11px] font-bold text-slate-700">${t.tingkat}</span>
+                  <div class="sm:col-span-10">
+                    <input type="text" id="admin-edit-bukti-${v.no}-${t.romawi}" value="${t.dataDukung.replace(/"/g, "&quot;")}"
+                      class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-md focus:ring-2 focus:ring-indigo-600 outline-none" />
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("admin-penjelasan-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function resetSinglePenjelasanAdmin(varNo) {
+      const defVar = appState.defaultInstrumenSnapshot.find((item) => item.no === varNo);
+      if (!defVar) return;
+
+      document.getElementById(`admin-edit-judul-${varNo}`).value = defVar.judul;
+      defVar.tingkatan.forEach((t) => {
+        const inputBukti = document.getElementById(`admin-edit-bukti-${varNo}-${t.romawi}`);
+        if (inputBukti) inputBukti.value = t.dataDukung;
+      });
+      document.getElementById(`admin-edit-var-${varNo}`).value = buildPenjelasanVariabelText(defVar);
+      showToast(`Pengaturan ${defVar.kode} dikembalikan ke standar awal (klik Simpan untuk menerapkan).`);
+    }
+
+    function saveAdminPenjelasanVariabel() {
+      INSTRUMEN_KOD.forEach((v) => {
+        const judulEl = document.getElementById(`admin-edit-judul-${v.no}`);
+        const penjelasanEl = document.getElementById(`admin-edit-var-${v.no}`);
+
+        if (judulEl && judulEl.value.trim()) {
+          v.judul = judulEl.value.trim();
+        }
+
+        v.tingkatan.forEach((t) => {
+          const buktiEl = document.getElementById(`admin-edit-bukti-${v.no}-${t.romawi}`);
+          if (buktiEl && buktiEl.value.trim()) {
+            t.dataDukung = buktiEl.value.trim();
+            t.tanpaDokumen = t.dataDukung.toLowerCase().includes("tidak ada dokumen");
+          }
+        });
+
+        if (penjelasanEl) {
+          appState.adminPenjelasanVariabel[v.no] = penjelasanEl.value.trim();
+        }
+      });
+
+      closeAdminEditPenjelasanModal();
+      renderVariabelList();
+      if (appState.activeVarModalNo) {
+        openOpdVariabelModal(appState.activeVarModalNo);
+      }
+      if (appState.adminUnlocked) {
+        renderAdminMatrix();
+      }
+      showToast("Nama Variabel, Penjelasan & Nama Bukti Dukung berhasil diperbarui untuk seluruh OPD!");
+    }
+
+    function closeAdminEditPenjelasanModal() {
+      document.getElementById("admin-penjelasan-modal").classList.add("hidden");
     }
 
     function openVerifikasiModal(opdId) {
@@ -1217,9 +1441,6 @@
                 </select>
               </div>
             </div>
-            <p class="text-[11px] text-slate-600 bg-slate-50 p-2 rounded border border-slate-100">
-              <strong>Penjelasan OPD:</strong> ${rec.penjelasan[v.no] || "<em class='text-slate-400'>Belum diisi narasi penjelasan.</em>"}
-            </p>
             <div>
               <span class="text-[10px] font-bold uppercase text-slate-500">Bukti Dukung Terunggah:</span>
               ${allDocsHtml ? `<ul class="mt-1 space-y-1">${allDocsHtml}</ul>` : `<p class="text-[11px] text-slate-400 italic mt-0.5">Belum ada dokumen diunggah.</p>`}
