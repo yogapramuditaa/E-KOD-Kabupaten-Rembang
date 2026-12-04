@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Penilaian Kematangan Organisasi Daerah (KOD) Kab. Rembang 2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- SheetJS (Export Excel .xlsx sesuai template resmi) -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            navy: {
+              900: '#0f172a',
+              950: '#091124',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- MOBILE SIDEBAR BACKDROP -->
+  <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs hidden lg:hidden transition-opacity"></div>
+
+  <div class="min-h-screen flex">
+    <!-- COLLAPSIBLE SIDEBAR NAVIGATION -->
+    <aside id="app-sidebar"
+      class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 bg-navy-950 text-white border-r border-blue-900/60 flex flex-col justify-between transition-all duration-300 -translate-x-full lg:translate-x-0 shrink-0 shadow-2xl lg:shadow-none">
+      <div>
+        <!-- Sidebar Brand Header -->
+        <div class="h-16 px-4 border-b border-blue-900/60 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-navy-950 font-extrabold shadow-md shrink-0">
+              KOD
+            </div>
+            <div class="sidebar-label truncate">
+              <span class="block text-[10px] font-bold uppercase tracking-widest text-amber-400">
+                Kab. Rembang
+              </span>
+              <span class="block text-xs font-display font-bold text-white truncate">
+                Portal KOD 2026
+              </span>
+            </div>
+          </div>
+          <!-- Close Button (Mobile) -->
+          <button type="button" onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-lg text-slate-300 hover:bg-white/10 hover:text-white">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Menu Label -->
+        <div class="px-4 pt-5 pb-2 sidebar-label">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Navigasi Utama</span>
+        </div>
+
+        <!-- Vertical Menu Tabs -->
+        <nav class="px-3 space-y-1.5">
+          <button type="button" onclick="switchTab('opd')" id="tab-btn-opd" title="1. Unggah OPD"
+            class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-3 transition-all bg-blue-600 text-white shadow">
+            <i data-lucide="upload-cloud" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">1. Unggah OPD</span>
+          </button>
+          <button type="button" onclick="switchTab('monitoring')" id="tab-btn-monitoring" title="2. Monitoring"
+            class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-3 transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+            <i data-lucide="bar-chart-3" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">2. Monitoring</span>
+          </button>
+          <button type="button" onclick="switchTab('admin')" id="tab-btn-admin" title="3. Verifikasi & Excel"
+            class="tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-3 transition-all text-slate-300 hover:bg-white/10 hover:text-white">
+            <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+            <span class="sidebar-label truncate">3. Verifikasi & Excel</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Sidebar Footer / Collapse Control -->
+      <div class="p-3 border-t border-blue-900/60 space-y-2">
+        <div class="sidebar-label px-3 py-2 rounded-xl bg-navy-900/80 border border-blue-800/50">
+          <div class="flex items-center gap-2 text-[11px] font-semibold text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>Drive Sync Active</span>
+          </div>
+          <p class="text-[10px] text-slate-400 mt-0.5 truncate">Bagian Organisasi Setda</p>
+        </div>
+        <button type="button" onclick="toggleSidebar()"
+          class="hidden lg:flex w-full px-3 py-2 rounded-xl text-xs font-semibold text-slate-300 hover:bg-white/10 hover:text-white items-center justify-center gap-2 transition">
+          <i id="sidebar-collapse-icon" data-lucide="panel-left-close" class="w-4 h-4 shrink-0"></i>
+          <span class="sidebar-label">Tutup Sidebar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- RIGHT CONTENT AREA -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- COMPACT TOP HEADER -->
+      <header class="bg-white sticky top-0 z-30 border-b border-slate-200 px-4 sm:px-6 h-16 flex items-center justify-between gap-3 shadow-2xs">
+        <div class="flex items-center gap-3 min-w-0">
+          <button type="button" onclick="toggleSidebar()" aria-label="Buka/Tutup Menu"
+            class="p-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition shrink-0">
+            <i data-lucide="panel-left" class="w-4 h-4"></i>
+          </button>
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-blue-700 block">
+              Bagian Organisasi Setda Kab. Rembang
+            </span>
+            <h1 class="text-sm sm:text-base font-display font-bold tracking-tight text-slate-900 truncate">
+              Penilaian Kematangan Organisasi Daerah (KOD) 2026
+            </h1>
+          </div>
+        </div>
+
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0">
+          <i data-lucide="cloud-check" class="w-3.5 h-3.5"></i>
+          <span>Google Drive Terhubung</span>
+        </span>
+      </header>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 1: PORTAL UNGGAH EVIDEN OPD (TANPA LOGIN)                        -->
+      <!-- ===================================================================== -->
+      <main id="view-opd" class="w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <!-- Info Banner Alur Bertingkat -->
+        <div class="bg-gradient-to-r from-blue-900 to-indigo-950 text-white rounded-2xl p-5 shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-[11px] font-semibold border border-amber-400/30">
+              <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+              <span>Pengisian Bertingkat (Tingkat I → V) & Akumulasi Eviden SDA</span>
+            </div>
+            <h2 class="text-lg font-display font-bold">Unggah Bukti Dukung Tanpa Login</h2>
+            <p class="text-xs text-blue-100 leading-relaxed max-w-2xl">
+              Tingkat berikutnya otomatis <strong>terbuka setelah tingkat di bawahnya terpenuhi</strong>. Dokumen pada Tingkat I s.d. IV otomatis ikut terakumulasi sebagai bagian bukti dukung (<em>SDA</em>) hingga <strong>Tingkat V</strong>.
+            </p>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-xl p-3 text-xs shrink-0">
+            <div class="text-blue-200 text-[10px] uppercase font-semibold">Folder Induk Drive:</div>
+            <div class="font-mono font-semibold text-amber-300 mt-0.5 flex items-center gap-1.5">
+              <i data-lucide="folder-tree" class="w-4 h-4"></i>
+              <span>PENILAIAN KOD KAB. REMBANG 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 1: Identitas Perangkat Daerah -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div class="flex items-center gap-2">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 font-bold text-xs flex items-center justify-center">1</span>
+              <h3 class="font-display font-bold text-slate-800">Identitas Perangkat Daerah (40 OPD Kab. Rembang)</h3>
+            </div>
+            <span id="opd-drive-path" class="text-xs font-mono bg-slate-100 text-slate-600 px-2.5 py-1 rounded-lg border border-slate-200">
+              Drive: /1. DINDIKPORA KAB REMBANG
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-6">
+              <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                Pilih Perangkat Daerah / Kecamatan *
+              </label>
+              <select id="opd-select" onchange="handleOpdChange()"
+                class="w-full p-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-medium text-slate-800 focus:ring-2 focus:ring-blue-600 outline-none">
+              </select>
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                Nama PIC / Operator *
+              </label>
+              <input type="text" id="pic-nama" oninput="savePicInfo()" placeholder="Nama lengkap operator"
+                class="w-full p-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 outline-none" />
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                Nomor WhatsApp PIC *
+              </label>
+              <input type="tel" id="pic-wa" oninput="savePicInfo()" placeholder="0812xxxxxxxx"
+                class="w-full p-2.5 border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-600 outline-none" />
+            </div>
+          </div>
+
+          <!-- Ringkasan Progres OPD Aktif -->
+          <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-6">
+              <div>
+                <span class="block text-[11px] text-slate-500">Variabel Terisi</span>
+                <span id="summary-var-count" class="text-base font-bold text-blue-700">0 / 11 Variabel</span>
+              </div>
+              <div class="h-8 w-px bg-slate-200"></div>
+              <div>
+                <span class="block text-[11px] text-slate-500">Total Dokumen Drive</span>
+                <span id="summary-doc-count" class="text-base font-bold text-emerald-700">0 File</span>
+              </div>
+              <div class="h-8 w-px bg-slate-200"></div>
+              <div>
+                <span class="block text-[11px] text-slate-500">Estimasi Skor Mandiri</span>
+                <span id="summary-self-score" class="text-base font-bold text-slate-800">11 / 55</span>
+              </div>
+            </div>
+            <button type="button" onclick="simpanRekapOPD()"
+              class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-xl shadow-xs flex items-center gap-2 transition">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>Simpan & Sinkronkan Data OPD</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Card 2: Daftar 11 Variabel & Tingkat I - V Bertingkat -->
+        <section class="space-y-3" id="variabel-accordion-container">
+          <!-- Di-render otomatis via JavaScript -->
+        </section>
+      </main>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 2: MONITORING PUBLIK (PROGRES 40 OPD)                            -->
+      <!-- ===================================================================== -->
+      <main id="view-monitoring" class="hidden w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-display font-bold text-slate-900">Monitoring Kelengkapan Bukti Dukung KOD 2026</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Rekapitulasi real-time pengisian 11 variabel oleh 40 Perangkat Daerah Kabupaten Rembang.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="search-monitoring" oninput="renderMonitoringTable()" placeholder="Cari nama OPD / Kecamatan..."
+              class="px-3.5 py-2 border border-slate-300 rounded-xl text-xs w-full sm:w-64 focus:ring-2 focus:ring-blue-600 outline-none" />
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-900 text-white uppercase tracking-wider text-[10px]">
+                  <th class="py-3 px-4 w-12 text-center">No</th>
+                  <th class="py-3 px-4">Perangkat Daerah</th>
+                  <th class="py-3 px-4">PIC Operator</th>
+                  <th class="py-3 px-4 text-center">Variabel Terisi</th>
+                  <th class="py-3 px-4 text-center">Total Eviden</th>
+                  <th class="py-3 px-4 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="monitoring-tbody" class="divide-y divide-slate-100">
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+
+      <!-- ===================================================================== -->
+      <!-- VIEW 3: PANEL VERIFIKASI ADMIN & EXPORT EXCEL TEMPLATE RESMI          -->
+      <!-- ===================================================================== -->
+      <main id="view-admin" class="hidden w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <!-- Gate PIN Admin Bagian Organisasi -->
+        <div id="admin-lock-box" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 p-6 shadow-md text-center space-y-4">
+          <div class="w-12 h-12 rounded-2xl bg-blue-100 text-blue-800 flex items-center justify-center mx-auto">
+            <i data-lucide="lock" class="w-6 h-6"></i>
+          </div>
+          <div>
+            <h2 class="text-base font-display font-bold text-slate-900">Akses Tim Penilai Bagian Organisasi</h2>
+            <p class="text-xs text-slate-500 mt-1">Masukkan PIN Verifikator untuk memeriksa bukti dukung dan mengunduh rekap Excel resmi.</p>
+          </div>
+          <div class="flex gap-2">
+            <input type="password" id="admin-pin-input" placeholder="Masukkan PIN (Demo: 1234)"
+              class="flex-1 px-3.5 py-2 border border-slate-300 rounded-xl text-sm text-center font-mono tracking-widest focus:ring-2 focus:ring-blue-600 outline-none" />
+            <button type="button" onclick="unlockAdmin()"
+              class="px-5 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-xl transition">
+              Masuk
+            </button>
+          </div>
+          <button type="button" onclick="document.getElementById('admin-pin-input').value='1234'; unlockAdmin();"
+            class="text-[11px] text-blue-600 hover:underline font-medium">
+            Klik di sini untuk isi PIN demo (1234) otomatis
+          </button>
+        </div>
+
+        <!-- Konten Admin Terbuka -->
+        <div id="admin-dashboard-content" class="hidden space-y-6">
+          <!-- Header & Tombol Export Template Excel -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-widest text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                Mode Verifikator Bagian Organisasi Aktif
+              </span>
+              <h2 class="text-lg font-display font-bold text-slate-900 mt-1">
+                Matriks Penilaian & Rekapitulasi KOD Kabupaten Rembang 2026
+              </h2>
+              <p class="text-xs text-slate-500">
+                Klik nama Perangkat Daerah untuk memeriksa dokumen bukti dukung bertingkat (I–V) dan menetapkan skor terverifikasi.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" onclick="exportTemplateExcel()"
+                class="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-xl shadow-sm flex items-center gap-2 transition">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                <span>Export Rekap Excel (.xlsx) Template Resmi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kartu Statistik Kabupaten Rembang (Sesuai Rumus Baris 47-55 Template) -->
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+              <span class="text-[11px] font-semibold text-slate-500">Jumlah Perangkat Daerah</span>
+              <div class="text-2xl font-display font-extrabold text-slate-900 mt-1">40 OPD</div>
+              <span class="text-[10px] text-slate-400">Dinas, Badan, Setda, RSUD & Kecamatan</span>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+              <span class="text-[11px] font-semibold text-slate-500">Total Akumulasi Skor (N47)</span>
+              <div id="stat-total-n47" class="text-2xl font-display font-extrabold text-blue-700 mt-1">0</div>
+              <span class="text-[10px] text-slate-400">Penjumlahan skor 40 OPD</span>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+              <span class="text-[11px] font-semibold text-slate-500">Nilai KOD Kab. Rembang (N47/40)</span>
+              <div id="stat-nilai-kod" class="text-2xl font-display font-extrabold text-emerald-700 mt-1">0.00</div>
+              <span id="stat-predikat-kod" class="inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800">-</span>
+            </div>
+            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
+              <span class="text-[11px] font-semibold text-slate-500">Skala Predikat Resmi</span>
+              <div class="text-[10px] text-slate-600 mt-1 space-y-0.5 leading-tight">
+                <div>10–19: Sangat Rendah | 19,1–28: Rendah</div>
+                <div>28,1–37: Sedang | 37,1–46: <strong>Tinggi</strong></div>
+                <div>46,1–55: <strong>Sangat Tinggi</strong></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tabel Matriks 40 OPD x 11 Variabel -->
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-navy-950 text-white text-[10px] uppercase">
+                    <th rowspan="2" class="py-2.5 px-3 border-r border-blue-900 text-center w-10">No</th>
+                    <th rowspan="2" class="py-2.5 px-3 border-r border-blue-900 min-w-[240px]">Perangkat Daerah</th>
+                    <th colspan="11" class="py-1.5 px-2 border-b border-blue-900 text-center">Skor Variabel (1 s.d. 11)</th>
+                    <th rowspan="2" class="py-2.5 px-3 border-l border-blue-900 text-center">Jumlah</th>
+                    <th rowspan="2" class="py-2.5 px-3 border-l border-blue-900 text-center">Keterangan</th>
+                    <th rowspan="2" class="py-2.5 px-3 border-l border-blue-900 text-center">Aksi</th>
+                  </tr>
+                  <tr class="bg-blue-950 text-blue-200 text-[10px] text-center">
+                    <th class="py-1.5 px-2 border-r border-blue-900">1</th>
+                    <th class="py-1.5 px-2 border-r border-blue-900">2</th>
+                    <th class="py-1.5 px-2 border-r border-blue-900">3</th>
+                    <th class="py-1.5 px-2 border-r border-blue-900">4</th>
+                    <th class="py-1.5 px-2 border-r border-blue-900">5</th>
+                    <th class="py-1.5 px-2 border-r border-blue-900">6</th>
+                    <th class="py-1.5 px-2 border-r border-blue-900">7</th>
+                    <th class="py-1.5 px-2 border-r border-blue-900">8</th>
+                    <th class="py-1.5 px-2 border-r border-blue-900">9</th>
+                    <th class="py-1.5 px-2 border-r border-blue-900">10</th>
+                    <th class="py-1.5 px-2">11</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-matrix-tbody" class="divide-y divide-slate-100">
+                </tbody>
+                <tfoot id="admin-matrix-tfoot" class="bg-slate-100 font-bold text-slate-900 border-t-2 border-slate-300">
+                </tfoot>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL VERIFIKASI DETAIL OPD (ADMIN)                                   -->
+  <!-- ===================================================================== -->
+  <div id="verifikasi-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-6 py-4 bg-navy-950 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-widest text-amber-400">Verifikasi Bukti Dukung OPD</span>
+          <h3 id="modal-opd-title" class="text-base font-display font-bold mt-0.5">Nama OPD</h3>
+        </div>
+        <button type="button" onclick="closeVerifikasiModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-300 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="modal-verifikasi-body" class="p-6 overflow-y-auto space-y-4 flex-1 bg-slate-50">
+      </div>
+      <div class="px-6 py-3.5 bg-white border-t border-slate-200 flex items-center justify-between">
+        <div class="text-xs text-slate-600">
+          Total Skor Terverifikasi: <strong id="modal-total-skor" class="text-blue-700 text-sm">11</strong> / 55
+          (<span id="modal-predikat" class="font-semibold">Sangat Rendah</span>)
+        </div>
+        <button type="button" onclick="closeVerifikasiModal()"
+          class="px-5 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-xl transition">
+          Selesai & Simpan Verifikasi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 text-xs flex items-center gap-2.5">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toast-message">Pesan notifikasi</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA MASTER 40 PERANGKAT DAERAH KABUPATEN REMBANG (SESUAI TEMPLATE XLSX)
+    // =========================================================================
+    const DAFTAR_OPD_REMBANG = [
+      { id: "opd-01", no: 1, nama: "Dinas Pendidikan, Pemuda dan Olahraga Kabupaten Rembang", folder: "1. DINDIKPORA KAB REMBANG" },
+      { id: "opd-02", no: 2, nama: "Dinas Kesehatan Kabupaten Rembang", folder: "2. DINAS KESEHATAN KAB REMBANG" },
+      { id: "opd-03", no: 3, nama: "Dinas Pekerjaan Umum dan Penataan Ruang Kabupaten Rembang", folder: "3. DPUTARU KAB REMBANG" },
+      { id: "opd-04", no: 4, nama: "Dinas Perumahan dan Kawasan Permukiman Kabupaten Rembang", folder: "4. DPKP KAB REMBANG" },
+      { id: "opd-05", no: 5, nama: "Satuan Polisi Pamong Praja Kabupaten Rembang", folder: "5. SATPOL PP KAB REMBANG" },
+      { id: "opd-06", no: 6, nama: "Badan Penanggulangan Bencana Daerah Kabupaten Rembang", folder: "6. BPBD KAB REMBANG" },
+      { id: "opd-07", no: 7, nama: "Dinas Sosial, Pemberdayaan Perempuan dan Keluarga Berencana Kabupaten Rembang", folder: "7. DINSOSPPKB KAB REMBANG" },
+      { id: "opd-08", no: 8, nama: "Dinas Pertanian dan Pangan Kabupaten Rembang", folder: "8. DINTANPAN KAB REMBANG" },
+      { id: "opd-09", no: 9, nama: "Dinas Lingkungan Hidup Kabupaten Rembang", folder: "9. DLH KAB REMBANG" },
+      { id: "opd-10", no: 10, nama: "Dinas Kependudukan dan Pencatatan Sipil Kabupaten Rembang", folder: "10. DINDUKCAPIL KAB REMBANG" },
+      { id: "opd-11", no: 11, nama: "Dinas Pemberdayaan Masyarakat dan Desa Kabupaten Rembang", folder: "11. DINPERMADES KAB REMBANG" },
+      { id: "opd-12", no: 12, nama: "Dinas Perhubungan Kabupaten Rembang", folder: "12. DINHUB KAB REMBANG" },
+      { id: "opd-13", no: 13, nama: "Dinas Komunikasi dan Informatika Kabupaten Rembang", folder: "13. DINKOMINFO KAB REMBANG" },
+      { id: "opd-14", no: 14, nama: "Dinas Penanaman Modal, Pelayanan Terpadu Satu Pintu Kabupaten Rembang", folder: "14. DPMPTSP KAB REMBANG" },
+      { id: "opd-15", no: 15, nama: "Dinas Kebudayaan dan Pariwisata Kabupaten Rembang", folder: "15. DINBUDPAR KAB REMBANG" },
+      { id: "opd-16", no: 16, nama: "Dinas Kearsipan dan Perpustakaan Kabupaten Rembang", folder: "16. DINARPUS KAB REMBANG" },
+      { id: "opd-17", no: 17, nama: "Dinas Kelautan dan Perikanan Kabupaten Rembang", folder: "17. DINLUTKAN KAB REMBANG" },
+      { id: "opd-18", no: 18, nama: "Dinas Perdagangan dan Koperasi, Usaha Kecil dan Menengah Kabupaten Rembang", folder: "18. DINDAGKOPUKM KAB REMBANG" },
+      { id: "opd-19", no: 19, nama: "Dinas Perindustrian dan Tenaga Kerja Kabupaten Rembang", folder: "19. DINPERINAKER KAB REMBANG" },
+      { id: "opd-20", no: 20, nama: "Sekretariat Daerah Kabupaten Rembang", folder: "20. SEKRETARIAT DAERAH KAB REMBANG" },
+      { id: "opd-21", no: 21, nama: "Sekretariat DPRD Kabupaten Rembang", folder: "21. SEKRETARIAT DPRD KAB REMBANG" },
+      { id: "opd-22", no: 22, nama: "Badan Perencanaan Pembangunan Daerah Kabupaten Rembang", folder: "22. BAPPEDA KAB REMBANG" },
+      { id: "opd-23", no: 23, nama: "Badan Pendapatan, Pengelolaan Keuangan dan Aset Daerah Kabupaten Rembang", folder: "23. BPPKAD KAB REMBANG" },
+      { id: "opd-24", no: 24, nama: "Badan Kepegawaian Daerah Kabupaten Rembang", folder: "24. BKD KAB REMBANG" },
+      { id: "opd-25", no: 25, nama: "Inspektorat Daerah Kabupaten Rembang", folder: "25. INSPEKTORAT KAB REMBANG" },
+      { id: "opd-26", no: 26, nama: "Kecamatan Rembang", folder: "26. KECAMATAN REMBANG" },
+      { id: "opd-27", no: 27, nama: "Kecamatan Kaliori", folder: "27. KECAMATAN KALIORI" },
+      { id: "opd-28", no: 28, nama: "Kecamatan Sulang", folder: "28. KECAMATAN SULANG" },
+      { id: "opd-29", no: 29, nama: "Kecamatan Sumber", folder: "29. KECAMATAN SUMBER" },
+      { id: "opd-30", no: 30, nama: "Kecamatan Bulu", folder: "30. KECAMATAN BULU" },
+      { id: "opd-31", no: 31, nama: "Kecamatan Lasem", folder: "31. KECAMATAN LASEM" },
+      { id: "opd-32", no: 32, nama: "Kecamatan Pancur", folder: "32. KECAMATAN PANCUR" },
+      { id: "opd-33", no: 33, nama: "Kecamatan Sluke", folder: "33. KECAMATAN SLUKE" },
+      { id: "opd-34", no: 34, nama: "Kecamatan Pamotan", folder: "34. KECAMATAN PAMOTAN" },
+      { id: "opd-35", no: 35, nama: "Kecamatan Gunem", folder: "35. KECAMATAN GUNEM" },
+      { id: "opd-36", no: 36, nama: "Kecamatan Sale", folder: "36. KECAMATAN SALE" },
+      { id: "opd-37", no: 37, nama: "Kecamatan Kragan", folder: "37. KECAMATAN KRAGAN" },
+      { id: "opd-38", no: 38, nama: "Kecamatan Sedan", folder: "38. KECAMATAN SEDAN" },
+      { id: "opd-39", no: 39, nama: "Kecamatan Sarang", folder: "39. KECAMATAN SARANG" },
+      { id: "opd-40", no: 40, nama: "Badan Kesatuan Bangsa dan Politik", folder: "40. BAKESBANGPOL KAB REMBANG" }
+    ];
+
+    // =========================================================================
+    // DATA MASTER 11 VARIABEL & 55 TINGKATAN KEMATANGAN (SESUAI INSTRUMEN)
+    // =========================================================================
+    const INSTRUMEN_KOD = [
+      {
+        no: 1, kode: "VARIABEL I", judul: "PERENCANAAN PEMBANGUNAN DAERAH",
+        deskripsi: "Penentuan kegiatan prioritas tanpa kriteria, analisis potensi hasil, analisis hasil & kemampuan, komparasi hasil, hingga aplikasi TI.",
+        tingkatan: [
+          { romawi: "I", level: 1, tingkat: "Tingkat I", indikator: "Penentuan kegiatan yang diprioritaskan dalam dokumen perencanaan tahunan (Renja/RKPD) dilakukan tanpa ada kriteria yang terukur.", penjelasan: "Tanpa kriteria terukur dalam penentuan kegiatan prioritas", dataDukung: "Dokumen Renja dan RKA" },
+          { romawi: "II", level: 2, tingkat: "Tingkat II", indikator: "Penentuan kegiatan yang diprioritaskan dalam dokumen rencana tahunan dilakukan berdasarkan analisis terhadap hasil (outcome) apa yang akan dicapai kegiatan tersebut.", penjelasan: "Analisis keterkaitan hasil kegiatan prioritas (jumlah indikator outcome yang terkait)", dataDukung: "SDA + Dokumen Rancangan awal Renja dan RKA Berbasis Sub Sub Kegiatan" },
+          { romawi: "III", level: 3, tingkat: "Tingkat III", indikator: "Penentuan prioritas kegiatan dalam dokumen rencana tahunan dilakukan berdasarkan analisis hasil (outcome) dan analisis kemampuan kegiatan menghasilkan hasil (outcome).", penjelasan: "Analisis ketercapaian keluaran (output) terhadap hasil (outcome)", dataDukung: "SDA + Dokumen Renja berbasis Renstra (Renja kegiatan setahun, kegiatan tersebut ada di Renstra)" },
+          { romawi: "IV", level: 4, tingkat: "Tingkat IV", indikator: "Penentuan prioritas kegiatan dilakukan berdasarkan analisis yang membandingkan hasil (outcome) yang akan dicapai antara satu alternatif kegiatan dengan alternatif kegiatan yang lain.", penjelasan: "Analisis komparasi ketercapaian hasil kegiatan prioritas (komparasi ketercapaian indikator outcome antar kegiatan)", dataDukung: "SDA + Dokumen cascading/ pohon kinerja (kertas kerja/pohon kinerja Tabel Bab 3, 4, dan 5 di Renstra)" },
+          { romawi: "V", level: 5, tingkat: "Tingkat V", indikator: "Penentuan prioritas kegiatan dalam dokumen tahunan dilakukan dengan perbandingan hasil (outcome) antara satu alternatif kegiatan dengan alternatif kegiatan yang lain dan dibantu dengan teknologi informasi.", penjelasan: "Penerapan aplikasi penunjang e-planning", dataDukung: "SDA + Dokumen screen shot aplikasi, manual aplikasi" }
+        ]
+      },
+      {
+        no: 2, kode: "VARIABEL II", judul: "MONITORING DAN PENGENDALIAN PELAKSANAAN TUGAS PERANGDA",
+        deskripsi: "Monitoring pelaksanaan tugas: sederhana tidak terstruktur, berkala fokus tertentu, kriteria terstandar, umpan balik terdokumentasi, hingga aplikasi TI.",
+        tingkatan: [
+          { romawi: "I", level: 1, tingkat: "Tingkat I", indikator: "Monitoring dan pengendalian dilakukan dengan cara sederhana dan tidak terstruktur.", penjelasan: "Ada monitoring sederhana tidak terstruktur", dataDukung: "Dokumen undangan, daftar hadir dan notulensi rapat monitoring" },
+          { romawi: "II", level: 2, tingkat: "Tingkat II", indikator: "Monitoring dan pengendalian dilakukan secara berkala dengan fokus yang ditentukan.", penjelasan: "Monitoring terjadwal/berkala dengan fokus tertentu", dataDukung: "SDA + Dokumen regulasi monitoring (waktu dan muatan), hasil monitoring (print-out realisasi fisik, keuangan dan kinerja)" },
+          { romawi: "III", level: 3, tingkat: "Tingkat III", indikator: "Monitoring dan pengendalian dilakukan secara berkala dengan kriteria penyimpangan yang terstandarisasi pada setiap tahap kegiatan.", penjelasan: "Kriteria terstandar untuk monitoring berbeda menurut kegiatan", dataDukung: "SDA + Dokumen capaian realisasi fisik kegiatan ≤-5% dengan dilengkapi dokumen tindak lanjut" },
+          { romawi: "IV", level: 4, tingkat: "Tingkat IV", indikator: "Monitoring dan pengendalian dilakukan secara berkala dengan kriteria penyimpangan yang terstandarisasi dan diikuti dengan umpan balik berupa perbaikan yang terdokumentasi dengan baik.", penjelasan: "Rekomendasi ditindaklanjuti, plus bukti perbaikan", dataDukung: "SDA + Dokumen hasil tindak lanjut monitoring (laporan kepada Pimpinan berupa telaah/laporan, dokumen paket kegiatan yang tidak bisa dilaksanakan)" },
+          { romawi: "V", level: 5, tingkat: "Tingkat V", indikator: "Monitoring dan pengendalian dilakukan secara sistematis, terstandarisasi termasuk umpan balik yang didukung oleh penggunaan teknologi informasi berbasis internet.", penjelasan: "Aplikasi penunjang e-controlling", dataDukung: "SDA + Dokumen screen shot aplikasi, manual aplikasi" }
+        ]
+      },
+      {
+        no: 3, kode: "VARIABEL III", judul: "PENJAMINAN MUTU LAYANAN PERANGKAT DAERAH",
+        deskripsi: "Penjaminan mutu produk dan proses: tanpa penjaminan mutu, berkala internal tanpa standar, berkala internal berstandar, eksternal bersertifikat, hingga aplikasi TI.",
+        tingkatan: [
+          { romawi: "I", level: 1, tingkat: "Tingkat I", indikator: "Tidak ada penjaminan mutu atas produk yang dihasilkan dan atas proses kerja yang dilakukan.", penjelasan: "Tanpa praktik penjaminan mutu", dataDukung: "Tidak ada dokumen yang dipersyaratkan", tanpaDokumen: true },
+          { romawi: "II", level: 2, tingkat: "Tingkat II", indikator: "Penjaminan mutu produk dan proses kerja dilakukan secara berkala namun tidak mempunyai standar mutu produk dan proses yang ditetapkan.", penjelasan: "Penjaminan mutu berkala, tanpa standar", dataDukung: "SDA + Dokumen paraf pelaksanaan tugas/kegiatan, telaah staf, rapat teknis internal" },
+          { romawi: "III", level: 3, tingkat: "Tingkat III", indikator: "Mutu produk dan proses sudah distandarisasi dan dilakukan pengujian secara berkala secara internal.", penjelasan: "Penjaminan mutu berkala internal berstandar dengan pengujian berkala", dataDukung: "SDA + Dokumen SPP, SOP, rapat teknis internal, hasil evaluasi, second opinion ahli" },
+          { romawi: "IV", level: 4, tingkat: "Tingkat IV", indikator: "Penjaminan mutu produk dan proses sudah distandarisasi serta dilakukan pengukuran/pengujian secara berkala oleh tenaga yang bersertifikat.", penjelasan: "Penjaminan mutu berkala eksternal berstandar dengan pengujian tenaga ahli bersertifikat", dataDukung: "SDA + Dokumen sistem penjaminan mutu (ISO/ SMM/ Akreditasi, dan lain-lain)" },
+          { romawi: "V", level: 5, tingkat: "Tingkat V", indikator: "Penjaminan mutu produk dan proses dilakukan terstandarisasi dan berkala oleh tenaga ahli bersertifikat serta didukung oleh teknologi informasi berbasis internet.", penjelasan: "Penjaminan mutu berbasis aplikasi terintegrasi dengan lembaga sertifikasi", dataDukung: "SDA + Dokumen screen shot aplikasi, manual aplikasi" }
+        ]
+      },
+      {
+        no: 4, kode: "VARIABEL IV", judul: "STANDAR OPERASIONAL PROSEDUR (SOP) PELAYANAN PERANGKAT DAERAH",
+        deskripsi: "Proses pelaksanaan pekerjaan: tanpa definisi proses, ada SOP, evaluasi berkala SOP, tindak lanjut revisi SOP, hingga SOP online berbasis kebutuhan pelanggan.",
+        tingkatan: [
+          { romawi: "I", level: 1, tingkat: "Tingkat I", indikator: "Tidak ada definisi resmi proses pelaksanaan pekerjaan pada perangkat daerah.", penjelasan: "Tanpa definisi proses pelaksanaan pekerjaan", dataDukung: "Tidak ada dokumen yang dipersyaratkan", tanpaDokumen: true },
+          { romawi: "II", level: 2, tingkat: "Tingkat II", indikator: "Definisi proses organisasi sudah dituangkan dalam standar operasi prosedur (SOP).", penjelasan: "Proses pelaksanaan pekerjaan dituangkan dalam SOP", dataDukung: "SDA + Dokumen daftar SOP yang sudah ditetapkan; daftar SOP yang seharusnya ada" },
+          { romawi: "III", level: 3, tingkat: "Tingkat III", indikator: "Definisi proses organisasi sudah dituangkan ke dalam SOP dan telah dilakukan evaluasi berkala terhadap penerapan SOP.", penjelasan: "Ada SOP, telah dievaluasi berkala", dataDukung: "SDA + Dokumen pemberitahuan adanya evaluasi SOP; rapat evaluasi SOP; laporan hasil evaluasi (nota dinas atau buku laporan)" },
+          { romawi: "IV", level: 4, tingkat: "Tingkat IV", indikator: "Definisi proses organisasi sudah dituangkan dalam SOP, sudah dievaluasi secara berkala dan dilakukan tindak lanjut terhadap hasil evaluasi penerapan SOP berupa tindakan koreksi atau perbaikan SOP.", penjelasan: "Ada SOP, dievaluasi berkala, sudah ditindaklanjuti dengan revisi SOP", dataDukung: "SDA + Dokumen SOP yang direvisi; rekap SOP yang direvisi; kesesuaian hasil monev dengan dokumen revisi" },
+          { romawi: "V", level: 5, tingkat: "Tingkat V", indikator: "Definisi proses organisasi sudah dituangkan dalam SOP dan sudah dilakukan evaluasi serta tindak lanjut, kemudian disesuaikan dengan kebutuhan/keluhan pelanggan serta didukung oleh teknologi berbasis internet.", penjelasan: "Ada SOP, dievaluasi berkala, sudah direvisi disesuaikan dengan kebutuhan pelanggan dan menggunakan teknologi informasi", dataDukung: "SDA + Dokumen pelaksanaan SOP, penyampaian informasi SOP, monev SOP (IT SOP), input pelanggan atas SOP (SOP Online), screen shot aplikasi SOP, manual SOP elektronik" }
+        ]
+      },
+      {
+        no: 5, kode: "VARIABEL V", judul: "PENDIDIKAN DAN PELATIHAN APARATUR",
+        deskripsi: "Pelaksanaan diklat: tanpa rencana kebutuhan, rencana parsial, rencana komprehensif seluruh jabatan, evaluasi reguler, hingga evaluasi outcome dan umpan balik.",
+        tingkatan: [
+          { romawi: "I", level: 1, tingkat: "Tingkat I", indikator: "Belum ada dokumen resmi rencana kebutuhan pendidikan dan pelatihan pada perangkat daerah yang bersangkutan.", penjelasan: "Tidak ada rencana kebutuhan diklat", dataDukung: "Tidak ada dokumen yang dipersyaratkan", tanpaDokumen: true },
+          { romawi: "II", level: 2, tingkat: "Tingkat II", indikator: "Dokumen rencana kebutuhan pengembangan pegawai sudah tersusun secara parsial untuk jabatan tertentu.", penjelasan: "Ada rencana kebutuhan diklat parsial jabatan tertentu", dataDukung: "SDA + Dokumen rencana kebutuhan diklat (daftar nama, alokasi anggaran), nota dinas diklat, surat tugas diklat, dan lain-lain" },
+          { romawi: "III", level: 3, tingkat: "Tingkat III", indikator: "Dokumen rencana kebutuhan pengembangan pegawai disusun untuk seluruh jabatan.", penjelasan: "Ada rencana kebutuhan diklat komprehensif semua jabatan", dataDukung: "SDA + Dokumen rencana kebutuhan diklat komprehensif seluruh jabatan, alokasi anggaran, nota dinas, surat tugas" },
+          { romawi: "IV", level: 4, tingkat: "Tingkat IV", indikator: "Rencana pengembangan pegawai dievaluasi secara regular dan seluruh pengembangan pegawai sudah dilaksanakan sesuai dengan dokumen rencana pengembangan pegawai yang sudah ditetapkan.", penjelasan: "Ada rencana kebutuhan diklat, dievaluasi reguler, pelaksanaan sesuai rencana", dataDukung: "SDA + Dokumen monev diklat, tingkat capaian diklat" },
+          { romawi: "V", level: 5, tingkat: "Tingkat V", indikator: "Hasil (outcome) pengembangan pegawai dievaluasi secara regular sebagai umpan balik.", penjelasan: "Evaluasi reguler outcome diklat, ada rekomendasi dan tindak lanjut", dataDukung: "SDA + Dokumen revisi rencana pengembangan diklat secara periodik (sesuai analisis kebutuhan diklat)" }
+        ]
+      },
+      {
+        no: 6, kode: "VARIABEL VI", judul: "ANALISIS KEBIJAKAN DAN PEMECAHAN MASALAH TUGAS PERANGKAT DAERAH",
+        deskripsi: "Analisis kebijakan: sederhana tidak terukur, tim internal, metode ilmiah lintas instansi, tim ahli eksternal, hingga konsultasi publik & analisis feedback.",
+        tingkatan: [
+          { romawi: "I", level: 1, tingkat: "Tingkat I", indikator: "Analisis kebijakan dan pemecahan masalah dilakukan secara sederhana dan dengan metode yang tidak terukur.", penjelasan: "Analisis kebijakan sederhana dengan metode tidak terukur", dataDukung: "Dokumen telaah staf, hasil ratek internal" },
+          { romawi: "II", level: 2, tingkat: "Tingkat II", indikator: "Analisis kebijakan yang berdampak ke publik dilakukan oleh tim internal perangkat daerah yang bersangkutan.", penjelasan: "Analisis kebijakan berdampak publik oleh tim internal", dataDukung: "SDA + Dokumen SK Tim Khusus (internal OPD), kegiatan tim, hasil dan rekomendasi tim, laporan kajian" },
+          { romawi: "III", level: 3, tingkat: "Tingkat III", indikator: "Analisis kebijakan dan pemecahan masalah yang berdampak ke publik dilakukan menggunakan metode/teknik ilmiah oleh tim internal dengan melibatkan instansi pemerintah terkait.", penjelasan: "Analisis kebijakan berdampak publik oleh tim internal pakai metode ilmiah dan lintas instansi", dataDukung: "SDA + Dokumen SK Tim Teknis (lintas OPD), kegiatan tim, hasil dan rekomendasi tim, laporan kajian" },
+          { romawi: "IV", level: 4, tingkat: "Tingkat IV", indikator: "Analisis kebijakan dan pemecahan masalah yang bersifat strategis/berdampak ke publik melibatkan tim ahli.", penjelasan: "Analisis kebijakan strategis berdampak publik oleh tim Ahli eksternal", dataDukung: "SDA + Dokumen SK Tim Ahli (Narsum dan Kerjasama), kegiatan tim, hasil dan rekomendasi tim, laporan kajian" },
+          { romawi: "V", level: 5, tingkat: "Tingkat V", indikator: "Analisis kebijakan dan pemecahan masalah strategis/berdampak ke publik melibatkan tim ahli dengan melakukan konsultasi publik dan analisis umpan balik yang terukur dan terdokumentasi.", penjelasan: "Analisis kebijakan strategis melibatkan Tim Ahli pakai konsultasi publik dan analisis feedback", dataDukung: "SDA + Dokumen SK Tim Ahli, kegiatan tim, laporan kajian menggunakan konsultasi publik dan analisis feedback (undangan, notulen, hasil, rekomendasi)" }
+        ]
+      },
+      {
+        no: 7, kode: "VARIABEL VII", judul: "MANAJEMEN SUMBER DAYA YANG TERUKUR",
+        deskripsi: "Analisis kebutuhan sumber daya (man, money, material): legal formal, analisis kebutuhan, standar uji terbuka & metode ilmiah, monitor input & SOP, hingga monev TI.",
+        tingkatan: [
+          { romawi: "I", level: 1, tingkat: "Tingkat I", indikator: "Penggunaan sumber daya dilakukan hanya berdasarkan ketentuan formal yang berlaku.", penjelasan: "Hanya pakai aturan formal", dataDukung: "Dokumen aturan formal sumber daya (man, money, material)" },
+          { romawi: "II", level: 2, tingkat: "Tingkat II", indikator: "Penentuan penggunaan input proyek dilakukan berdasarkan analisis kebutuhan bahan/sumber daya yang sudah ditetapkan.", penjelasan: "Ada analisis kebutuhan sumber daya", dataDukung: "SDA + Dokumen analisis kebutuhan anggaran (standarisasi harga), tenaga (Tusi, data pegawai), dan material/sarpras (daftar inventaris dan aset)" },
+          { romawi: "III", level: 3, tingkat: "Tingkat III", indikator: "Analisis kebutuhan input/sumber daya proyek sudah distandarisasi dengan proses uji coba secara terbuka dan menggunakan metode ilmiah.", penjelasan: "Ada analisis kebutuhan sumber daya terstandar dengan uji terbuka pakai metode ilmiah", dataDukung: "SDA + Dokumen ASB, Anjab, ABK, dan material (analisis kebutuhan barang)" },
+          { romawi: "IV", level: 4, tingkat: "Tingkat IV", indikator: "Penyediaan sumber daya dalam pelaksanaan proyek dimonitor secara ketat berdasarkan standar input sumber daya, SOP dan prosedur penjaminan mutu produk.", penjelasan: "Ada monitoring penyediaan sumber daya, terstandar, ada SOP dan penjaminan mutu", dataDukung: "SDA + Dokumen monev penyediaan sumber daya, SOP, penjaminan mutu (man, money, material)" },
+          { romawi: "V", level: 5, tingkat: "Tingkat V", indikator: "Penyediaan sumber daya dan pelaksanaan proyek dimonitor secara ketat berdasarkan SOP dan prosedur penjaminan mutu produk dan didukung oleh teknologi informasi berbasis internet.", penjelasan: "Ada monitoring penyediaan sumber daya, terstandar, ada SOP & penjaminan mutu pakai aplikasi TI (monev elektronik)", dataDukung: "SDA + Dokumen screen shot aplikasi, manual aplikasi" }
+        ]
+      },
+      {
+        no: 8, kode: "VARIABEL VIII", judul: "MANAJEMEN RESIKO PELAKSANAAN TUGAS APARATUR",
+        deskripsi: "Pengelolaan risiko: tanpa manajemen risiko, terbatas individu (<50%), tugas risiko tinggi (50-<80%), seluruh tugas (80-<100%), hingga terkendali 100% tanpa kerugian.",
+        tingkatan: [
+          { romawi: "I", level: 1, tingkat: "Tingkat I", indikator: "Belum ada manajemen resiko dalam pelaksanaan tugas pada perangkat daerah.", penjelasan: "Tanpa manajemen risiko", dataDukung: "Tidak ada dokumen yang dipersyaratkan", tanpaDokumen: true },
+          { romawi: "II", level: 2, tingkat: "Tingkat II", indikator: "Sudah ada sebagian pegawai yang melakukan analisis resiko dalam pelaksanaan tugasnya, namun hanya bersifat individu.", penjelasan: "RTP disusun oleh sebagian pegawai dan belum melibatkan seluruh unsur manajemen organisasi", dataDukung: "SDA + Dokumen identifikasi dan analisis risiko OPD, Persentase kegiatan utama >0% s.d. <50%, jumlah kegiatan pendukung 1 (satu)" },
+          { romawi: "III", level: 3, tingkat: "Tingkat III", indikator: "Perangkat daerah sudah menetapkan prosedur pengelolaan resiko dalam pelaksanaan tugas tertentu yang dipandang mempunyai resiko tinggi.", penjelasan: "Terdapat pengelolaan risiko pada kegiatan tertentu yang mempunyai risiko signifikan", dataDukung: "SDA + Dokumen SK Satgas SPIP, Register Risiko, Persentase kegiatan utama ≥50% s.d. <80%, jumlah kegiatan pendukung 2 (dua)" },
+          { romawi: "IV", level: 4, tingkat: "Tingkat IV", indikator: "Perangkat daerah sudah menetapkan prosedur pengelolaan resiko untuk seluruh tugas pada perangkat daerah yang bersangkutan, namun belum dilakukan evaluasi secara berkala.", penjelasan: "Ada pengelolaan risiko seluruh kegiatan, tanpa evaluasi berkala", dataDukung: "SDA + Dokumen Register Resiko seluruh kegiatan (komprehensif) sesuai Renstra (Risiko Strategis Pemda, Organisasi OPD, Operasional OPD), Kegiatan utama ≥80% s.d. <100%, pendukung 3" },
+          { romawi: "V", level: 5, tingkat: "Tingkat V", indikator: "Perangkat Daerah sudah menetapkan prosedur pengelolaan resiko dalam pelaksanaan tugas serta semua resiko dapat dikendalikan tanpa ada kerugian baik bagi pegawai maupun instansi.", penjelasan: "Ada pengelolaan risiko seluruh kegiatan, risiko terkendali tanpa kerugian pegawai dan instansi", dataDukung: "SDA + Dokumen laporan penyelenggaraan SPIP (Realisasi RTP), RTP terupdate, kegiatan utama 100%, kegiatan pendukung ≥4, persentase TLHP 100%" }
+        ]
+      },
+      {
+        no: 9, kode: "VARIABEL IX", judul: "PENGUKURAN KINERJA PERANGKAT DAERAH DAN APARATUR",
+        deskripsi: "Pengukuran kinerja: tanpa target, target belum konsisten rencana, target konsisten rencana, telah diukur kinerjanya, hingga capaian >90% dan pakai aplikasi TI.",
+        tingkatan: [
+          { romawi: "I", level: 1, tingkat: "Tingkat I", indikator: "Belum ada target/rencana kinerja perangkat daerah yang terukur.", penjelasan: "Tanpa target/rencana kinerja terukur", dataDukung: "Tidak ada dokumen yang dipersyaratkan", tanpaDokumen: true },
+          { romawi: "II", level: 2, tingkat: "Tingkat II", indikator: "Sudah ada target kinerja perangkat daerah, tapi belum konsisten mengacu dokumen perencanaan daerah.", penjelasan: "Ada target kinerja, belum konsisten rencana", dataDukung: "SDA + Dokumen PK dan Renstra (belum konsisten)" },
+          { romawi: "III", level: 3, tingkat: "Tingkat III", indikator: "Sudah ada target kinerja perangkat daerah yang konsisten dengan dokumen perencanaan.", penjelasan: "Ada target kinerja, sudah konsisten rencana", dataDukung: "SDA + Dokumen PK dan Renstra (sudah konsisten)" },
+          { romawi: "IV", level: 4, tingkat: "Tingkat IV", indikator: "Target kinerja perangkat daerah sudah dilakukan pengukuran pencapaiannya.", penjelasan: "Ada target kinerja, sudah dilakukan pengukuran", dataDukung: "SDA + Dokumen LKJiP dan LHE SAKIP" },
+          { romawi: "V", level: 5, tingkat: "Tingkat V", indikator: "Pencapaian target kinerja perangkat daerah sudah diukur dan sudah tercapai dengan baik (di atas 90%) serta telah dilakukan evaluasi pencapaian target kinerja serta didukung dengan teknologi informasi.", penjelasan: "Ada pengukuran tingkat capaian kinerja, sudah mencapai di atas 90%, pakai aplikasi teknologi informasi", dataDukung: "SDA + Dokumen LKJIP dan LHE SAKIP dengan capaian kinerja di atas 90%, screen shot aplikasi kinerja, manual aplikasi (e-SAKIP dan e-Kinerja)" }
+        ]
+      },
+      {
+        no: 10, kode: "VARIABEL X", judul: "PENGEMBANGAN INOVASI PELAYANAN PERANGKAT DAERAH",
+        deskripsi: "Pengembangan inovasi: tanpa rencana sistematis, adopsi/replikasi daerah lain, rencana jenis/mutu/metode, invensi lokal mandiri, hingga kajian berkelanjutan.",
+        tingkatan: [
+          { romawi: "I", level: 1, tingkat: "Tingkat I", indikator: "Belum ada rencana pengembangan produk yang akan dilakukan secara sistematis.", penjelasan: "Tanpa rencana pengembangan sistematis", dataDukung: "Tidak ada dokumen yang dipersyaratkan", tanpaDokumen: true },
+          { romawi: "II", level: 2, tingkat: "Tingkat II", indikator: "Pengembangan produk dilakukan dengan mengadopsi inovasi yang dikembangkan oleh daerah lain (replikasi inovasi).", penjelasan: "Ada adopsi/replikasi inovasi daerah lain", dataDukung: "SDA + Dokumen proposal inovasi, screen shot aplikasi inovasi, dan lain-lain" },
+          { romawi: "III", level: 3, tingkat: "Tingkat III", indikator: "Telah disusun rencana pengembangan inovasi baik jenis, mutu maupun metodenya.", penjelasan: "Ada rencana pengembangan inovasi (jenis, mutu, metode) secara parsial", dataDukung: "SDA + Dokumen list adopsi/replikasi inovasi" },
+          { romawi: "IV", level: 4, tingkat: "Tingkat IV", indikator: "Telah ada inovasi yang dikembangkan sendiri oleh perangkat daerah yang bersangkutan.", penjelasan: "Ada pengembangan inovasi secara mandiri (lokal)", dataDukung: "SDA + Dokumen daftar invensi (temuan) inovasi lokal" },
+          { romawi: "V", level: 5, tingkat: "Tingkat V", indikator: "Perangkat daerah sudah mempunyai program pengkajian dan inovasi secara terencana dan berkelanjutan.", penjelasan: "Ada program pengkajian dan rencana inovasi berkelanjutan (komprehensif)", dataDukung: "SDA + Dokumen roadmap pengembangan inovasi, SK Tim Inovasi (kegiatan dan hasil)" }
+        ]
+      },
+      {
+        no: 11, kode: "VARIABEL XI", judul: "BUDAYA ORGANISASI PERANGKAT DAERAH",
+        deskripsi: "Budaya organisasi: tanpa budaya organisasi, slogan nilai organisasi, dokumen resmi nilai & perilaku, internalisasi berkelanjutan, hingga evaluasi rutin berkala.",
+        tingkatan: [
+          { romawi: "I", level: 1, tingkat: "Tingkat I", indikator: "Belum ada budaya organisasi pada perangkat daerah.", penjelasan: "Tanpa praktik budaya organisasi secara spesifik", dataDukung: "Tidak ada dokumen yang dipersyaratkan", tanpaDokumen: true },
+          { romawi: "II", level: 2, tingkat: "Tingkat II", indikator: "Sudah ada slogan-slogan yang menggambarkan nilai organisasi pada perangkat daerah yang bersangkutan.", penjelasan: "Ada slogan nilai organisasi", dataDukung: "SDA + Dokumen slogan organisasi tertuang dalam bentuk media cetak dan non cetak" },
+          { romawi: "III", level: 3, tingkat: "Tingkat III", indikator: "Sudah ada dokumen budaya organisasi yang resmi menggambarkan nilai-nilai, sikap dan perilaku di perangkat daerah yang bersangkutan.", penjelasan: "Ada dokumen resmi nilai, sikap, perilaku", dataDukung: "SDA + Dokumen SK Penetapan Nilai Budaya Organisasi, SK KBK/ GKM, SK Agent of Change, dan lain-lain" },
+          { romawi: "IV", level: 4, tingkat: "Tingkat IV", indikator: "Sudah ada program internalisasi budaya organisasi yang berkelanjutan berdasarkan dokumen resmi.", penjelasan: "Ada dokumen resmi program internalisasi budaya organisasi berkelanjutan", dataDukung: "SDA + Dokumen rencana (program) pengembangan budaya organisasi, kegiatan sosialisasi, sarasehan, expo, bintek, lomba, dan lain-lain" },
+          { romawi: "V", level: 5, tingkat: "Tingkat V", indikator: "Budaya organisasi sudah tercermin dalam sikap dan perilaku pegawai pada perangkat daerah yang bersangkutan berdasarkan hasil evaluasi secara rutin dan berkelanjutan.", penjelasan: "Ada budaya organisasi yang terbentuk, melalui evaluasi rutin berkala", dataDukung: "SDA + Dokumen monev budaya organisasi (kinerja KBK/GKM, Agent of Change), Lomba Budaya Kerja, pelaksanaan rekom dan tindak lanjut evaluasi" }
+        ]
+      }
+    ];
+
+    // State Aplikasi
+    let appState = {
+      selectedOpdId: "opd-01",
+      openVarNo: 1,
+      adminUnlocked: false,
+      activeModalOpdId: null,
+      sidebarCollapsed: false,
+      mobileSidebarOpen: false,
+      records: {}
+    };
+
+    // Buka / Tutup Sidebar Samping (Desktop Collapse & Mobile Drawer)
+    function toggleSidebar(forceMobileState) {
+      const sidebar = document.getElementById("app-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const isDesktop = window.innerWidth >= 1024;
+
+      if (isDesktop) {
+        appState.sidebarCollapsed = !appState.sidebarCollapsed;
+        sidebar.classList.toggle("w-64", !appState.sidebarCollapsed);
+        sidebar.classList.toggle("w-[72px]", appState.sidebarCollapsed);
+
+        document.querySelectorAll(".sidebar-label").forEach((el) => {
+          el.classList.toggle("hidden", appState.sidebarCollapsed);
+        });
+
+        const icon = document.getElementById("sidebar-collapse-icon");
+        if (icon) {
+          icon.setAttribute("data-lucide", appState.sidebarCollapsed ? "panel-left-open" : "panel-left-close");
+          lucide.createIcons();
+        }
+      } else {
+        appState.mobileSidebarOpen = typeof forceMobileState === "boolean" ? forceMobileState : !appState.mobileSidebarOpen;
+        sidebar.classList.toggle("-translate-x-full", !appState.mobileSidebarOpen);
+        backdrop.classList.toggle("hidden", !appState.mobileSidebarOpen);
+      }
+    }
+
+    // Inisialisasi State seluruh 40 OPD
+    function initRecords() {
+      DAFTAR_OPD_REMBANG.forEach((opd) => {
+        appState.records[opd.id] = {
+          picNama: "",
+          picWa: "",
+          updatedAt: "-",
+          penjelasan: {},
+          files: {},
+          verifiedScores: {}
+        };
+      });
+
+      // Data Simulasi Contoh untuk OPD 1 & OPD 13
+      const opd1 = appState.records["opd-01"];
+      opd1.picNama = "Ahmad Fauzi, S.Kom";
+      opd1.picWa = "081228450011";
+      opd1.updatedAt = "Hari ini, 09:42 WIB";
+      opd1.penjelasan[1] = "Penyusunan Renja telah berbasis Renstra dan dilengkapi Pohon Kinerja serta aplikasi e-Planning daerah.";
+      opd1.files["1-I"] = [{ id: "f1", name: "[Tingkat_I]_Renja_RKA_2026.pdf", label: "Renja & RKA", time: "09:10" }];
+      opd1.files["1-II"] = [{ id: "f2", name: "[Tingkat_II]_Rancangan_Awal_SubKegiatan.pdf", label: "Rancangan Awal", time: "09:15" }];
+      opd1.files["1-III"] = [{ id: "f3", name: "[Tingkat_III]_Matriks_Renja_Renstra.pdf", label: "Matriks Renja-Renstra", time: "09:20" }];
+      opd1.files["1-IV"] = [{ id: "f4", name: "[Tingkat_IV]_Pohon_Kinerja_Cascading.pdf", label: "Pohon Kinerja", time: "09:30" }];
+      opd1.files["1-V"] = [{ id: "f5", name: "[Tingkat_V]_Screenshot_Manual_ePlanning.pdf", label: "Manual e-Planning", time: "09:42" }];
+      opd1.verifiedScores = { 1: 5, 2: 5, 3: 5, 4: 5, 5: 2, 6: 2, 7: 5, 8: 2, 9: 5, 10: 5, 11: 5 };
+
+      const opd13 = appState.records["opd-13"];
+      opd13.picNama = "Siti Nurjanah, S.E.";
+      opd13.picWa = "085741229900";
+      opd13.updatedAt = "Kemarin, 14:15 WIB";
+      opd13.penjelasan[1] = "Dokumen Renja dan Renstra telah disusun dan diselaraskan melalui cascading kinerja.";
+      opd13.files["1-I"] = [{ id: "f6", name: "[Tingkat_I]_Renja_Dinkominfo.pdf", label: "Dokumen Renja", time: "14:00" }];
+      opd13.files["1-II"] = [{ id: "f7", name: "[Tingkat_II]_Analisis_Outcome.pdf", label: "Analisis Outcome", time: "14:15" }];
+      opd13.verifiedScores = { 1: 5, 2: 3, 3: 5, 4: 3, 5: 3, 6: 2, 7: 5, 8: 3, 9: 5, 10: 1, 11: 5 };
+    }
+
+    // Navigasi Tab Utama
+    function switchTab(tab) {
+      ["opd", "monitoring", "admin"].forEach((t) => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("tab-btn-" + t);
+        if (t === tab) {
+          btn.className = "tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-3 transition-all bg-blue-600 text-white shadow";
+        } else {
+          btn.className = "tab-btn w-full px-3.5 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-3 transition-all text-slate-300 hover:bg-white/10 hover:text-white";
+        }
+      });
+
+      if (window.innerWidth < 1024 && appState.mobileSidebarOpen) {
+        toggleSidebar(false);
+      }
+
+      if (tab === "monitoring") renderMonitoringTable();
+      if (tab === "admin" && appState.adminUnlocked) renderAdminMatrix();
+      lucide.createIcons();
+    }
+
+    // Populate Dropdown 40 OPD
+    function populateOpdSelect() {
+      const sel = document.getElementById("opd-select");
+      sel.innerHTML = DAFTAR_OPD_REMBANG.map(
+        (opd) => `<option value="${opd.id}">${opd.no}. ${opd.nama}</option>`
+      ).join("");
+      sel.value = appState.selectedOpdId;
+    }
+
+    function handleOpdChange() {
+      appState.selectedOpdId = document.getElementById("opd-select").value;
+      const opdMeta = DAFTAR_OPD_REMBANG.find((o) => o.id === appState.selectedOpdId);
+      const rec = appState.records[appState.selectedOpdId];
+
+      document.getElementById("opd-drive-path").textContent = "Drive: /" + opdMeta.folder;
+      document.getElementById("pic-nama").value = rec.picNama || "";
+      document.getElementById("pic-wa").value = rec.picWa || "";
+
+      renderVariabelAccordion();
+      updateOpdSummary();
+    }
+
+    function savePicInfo() {
+      const rec = appState.records[appState.selectedOpdId];
+      rec.picNama = document.getElementById("pic-nama").value;
+      rec.picWa = document.getElementById("pic-wa").value;
+    }
+
+    // Cek apakah tingkat ke-N sudah terpenuhi (Tingkat tanpaDokumen selalu terpenuhi; tingkat lain butuh >=1 file)
+    function isTingkatTerpenuhi(rec, varObj, tingkatObj) {
+      if (tingkatObj.tanpaDokumen) return true;
+      const docs = rec.files[`${varObj.no}-${tingkatObj.romawi}`] || [];
+      return docs.length > 0;
+    }
+
+    // Cek apakah tingkat ke-N terbuka (Tingkat I selalu terbuka; Tingkat II-V terbuka jika SEMUA tingkat di bawahnya terpenuhi berurutan)
+    function isTingkatTerbuka(rec, varObj, tingkatIndex) {
+      if (tingkatIndex === 0) return true;
+      for (let i = 0; i < tingkatIndex; i++) {
+        if (!isTingkatTerpenuhi(rec, varObj, varObj.tingkatan[i])) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    // Hitung tingkat tertinggi berurutan yang dicapai OPD pada suatu variabel (1..5)
+    function getHighestSequentialLevel(rec, varObj) {
+      let highest = 1;
+      for (let i = 0; i < varObj.tingkatan.length; i++) {
+        const t = varObj.tingkatan[i];
+        if (!isTingkatTerbuka(rec, varObj, i)) break;
+        if (isTingkatTerpenuhi(rec, varObj, t)) {
+          highest = t.level;
+        } else {
+          break;
+        }
+      }
+      return highest;
+    }
+
+    // Kumpulkan semua file akumulasi SDA dari tingkat-tingkat sebelumnya (0 .. tingkatIndex-1)
+    function getAccumulatedPrevFiles(rec, varObj, tingkatIndex) {
+      const acc = [];
+      for (let i = 0; i < tingkatIndex; i++) {
+        const prevT = varObj.tingkatan[i];
+        const prevFiles = rec.files[`${varObj.no}-${prevT.romawi}`] || [];
+        prevFiles.forEach((f) => {
+          acc.push({ ...f, fromTingkat: prevT.tingkat });
+        });
+      }
+      return acc;
+    }
+
+    // Skala Predikat Resmi Template Excel
+    function getPredikatKOD(skor) {
+      if (skor <= 19) return "Sangat Rendah";
+      if (skor <= 28) return "Rendah";
+      if (skor <= 37) return "Sedang";
+      if (skor <= 46) return "Tinggi";
+      return "Sangat Tinggi";
+    }
+
+    // Render Accordion 11 Variabel (Progressive Unlock + Akumulasi SDA)
+    function renderVariabelAccordion() {
+      const container = document.getElementById("variabel-accordion-container");
+      const rec = appState.records[appState.selectedOpdId];
+
+      container.innerHTML = INSTRUMEN_KOD.map((v) => {
+        const isOpen = appState.openVarNo === v.no;
+        const highestLvl = getHighestSequentialLevel(rec, v);
+
+        // Hitung total dokumen langsung di variabel ini
+        let totalDocsVar = 0;
+        v.tingkatan.forEach((t) => {
+          totalDocsVar += (rec.files[`${v.no}-${t.romawi}`] || []).length;
+        });
+
+        const tingkatanHtml = v.tingkatan.map((t, idx) => {
+          const key = `${v.no}-${t.romawi}`;
+          const unlocked = isTingkatTerbuka(rec, v, idx);
+          const fulfilled = isTingkatTerpenuhi(rec, v, t);
+          const ownFiles = rec.files[key] || [];
+          const prevSdaFiles = getAccumulatedPrevFiles(rec, v, idx);
+
+          // Jika Tingkat Terkunci
+          if (!unlocked) {
+            const prevTingkatName = v.tingkatan[idx - 1].tingkat;
+            return `
+              <div class="rounded-xl border border-slate-200 bg-slate-100/80 p-4 opacity-75">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-200 text-slate-500">
+                      <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                    </span>
+                    <span class="font-display font-bold text-sm text-slate-600">${t.tingkat}</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-semibold">
+                      Terkunci — Lengkapi ${prevTingkatName} Terlebih Dahulu
+                    </span>
+                  </div>
+                  <span class="text-xs text-slate-400 italic">${t.penjelasan}</span>
+                </div>
+                <p class="text-xs text-slate-500 mt-2"><strong>Indikator:</strong> ${t.indikator}</p>
+              </div>
+            `;
+          }
+
+          // Tingkat Terbuka
+          return `
+            <div class="rounded-xl border ${fulfilled ? "border-emerald-300 bg-white" : "border-blue-300 bg-white ring-2 ring-blue-500/10"} p-4 shadow-2xs space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg ${fulfilled ? "bg-emerald-100 text-emerald-700" : "bg-blue-100 text-blue-700"}">
+                    <i data-lucide="${fulfilled ? "check-circle-2" : "unlock"}" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <span class="font-display font-bold text-sm text-slate-900">${t.tingkat}</span>
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full font-semibold ${fulfilled ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800"}">
+                    ${t.tanpaDokumen ? "Baseline Otomatis Terpenuhi" : fulfilled ? "Terpenuhi (" + (ownFiles.length + prevSdaFiles.length) + " Total Eviden)" : "Terbuka — Wajib Unggah Bukti Dukung"}
+                  </span>
+                </div>
+                <span class="text-xs text-slate-500 italic">${t.penjelasan}</span>
+              </div>
+
+              <p class="text-xs text-slate-700 leading-relaxed">
+                <strong>Indikator:</strong> ${t.indikator}
+              </p>
+
+              <div class="p-2.5 rounded-lg bg-amber-50/90 border border-amber-200 text-xs text-amber-950">
+                <strong>Data Dukung Dipersyaratkan:</strong> ${t.dataDukung}
+              </div>
+
+              ${prevSdaFiles.length > 0 ? `
+                <div class="p-3 rounded-lg bg-indigo-50/70 border border-indigo-200 space-y-1.5">
+                  <div class="flex items-center justify-between text-[11px] font-bold text-indigo-900">
+                    <span class="flex items-center gap-1.5">
+                      <i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-600"></i>
+                      Eviden Terakumulasi dari Tingkat Sebelumnya (SDA — ${prevSdaFiles.length} File)
+                    </span>
+                    <span class="text-[10px] font-normal text-indigo-600">Otomatis terbawa sebagai bukti dukung ${t.tingkat}</span>
+                  </div>
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${prevSdaFiles.map((sf) => `
+                      <span class="inline-flex items-center gap-1 px-2 py-1 rounded-md bg-white border border-indigo-200 text-[11px] text-slate-700">
+                        <span class="px-1.5 py-0.2 bg-indigo-100 text-indigo-800 rounded text-[10px] font-bold">${sf.fromTingkat}</span>
+                        <span class="truncate max-w-[200px]">${sf.name}</span>
+                      </span>
+                    `).join("")}
+                  </div>
+                </div>
+              ` : ""}
+
+              ${t.tanpaDokumen ? `
+                <div class="text-xs text-slate-500 italic flex items-center gap-1.5 pt-1">
+                  <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400"></i>
+                  <span>Tingkat I tidak mempersyaratkan unggahan file sehingga <strong>Tingkat II</strong> di bawah ini langsung terbuka.</span>
+                </div>
+              ` : `
+                <div class="pt-1 space-y-2.5">
+                  <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="label-${key}" placeholder="Keterangan/Label dokumen tambahan ${t.tingkat}..."
+                      class="flex-1 px-3 py-2 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none" />
+                    <label class="cursor-pointer inline-flex items-center justify-center gap-1.5 px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white text-xs font-semibold rounded-lg shadow-2xs transition shrink-0">
+                      <i data-lucide="file-plus-2" class="w-3.5 h-3.5"></i>
+                      <span>+ Unggah File ${t.tingkat} (Multi-File)</span>
+                      <input type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png"
+                        onchange="handleUploadFiles(${v.no}, '${t.romawi}', this.files)" class="hidden" />
+                    </label>
+                  </div>
+
+                  ${ownFiles.length > 0 ? `
+                    <div class="border border-slate-200 rounded-lg overflow-hidden bg-slate-50">
+                      <div class="px-3 py-1.5 bg-slate-100 border-b border-slate-200 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+                        Dokumen Khusus ${t.tingkat} (${ownFiles.length} File)
+                      </div>
+                      <ul class="divide-y divide-slate-200">
+                        ${ownFiles.map((f) => `
+                          <li class="px-3 py-2 flex items-center justify-between gap-2 text-xs bg-white">
+                            <div class="flex items-center gap-2 min-w-0">
+                              <i data-lucide="file-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                              <span class="font-semibold text-slate-800 truncate">${f.name}</span>
+                              ${f.label ? `<span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-medium shrink-0">${f.label}</span>` : ""}
+                              <span class="text-[10px] text-slate-400 shrink-0">(${f.time})</span>
+                            </div>
+                            <div class="flex items-center gap-3 shrink-0">
+                              <button type="button" onclick="showToast('Membuka pratinjau Drive: ${f.name}')" class="text-blue-600 hover:underline font-semibold">Lihat Drive</button>
+                              <button type="button" onclick="deleteFile(${v.no}, '${t.romawi}', '${f.id}')" class="text-red-600 hover:underline font-medium">Hapus</button>
+                            </div>
+                          </li>
+                        `).join("")}
+                      </ul>
+                    </div>
+                  ` : ""}
+                </div>
+              `}
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+            <button type="button" onclick="toggleVariabel(${v.no})"
+              class="w-full p-4 sm:px-6 text-left flex items-center justify-between gap-4 hover:bg-slate-50/80 transition">
+              <div class="space-y-1 min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-blue-900 text-white">${v.kode}</span>
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    Capaian Bertingkat: Tingkat ${["I","II","III","IV","V"][highestLvl - 1]} (Skor ${highestLvl})
+                  </span>
+                  <span class="text-[11px] text-slate-500 font-medium">• ${totalDocsVar} Dokumen Terunggah</span>
+                </div>
+                <h4 class="font-display font-bold text-sm sm:text-base text-slate-900">${v.judul}</h4>
+                <p class="text-xs text-slate-500 line-clamp-1">${v.deskripsi}</p>
+              </div>
+              <div class="w-8 h-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-600 shrink-0">
+                <i data-lucide="${isOpen ? "chevron-up" : "chevron-down"}" class="w-4 h-4"></i>
+              </div>
+            </button>
+
+            ${isOpen ? `
+              <div class="p-4 sm:p-6 border-t border-slate-200 bg-slate-50/70 space-y-4">
+                <div class="bg-white p-4 rounded-xl border border-slate-200">
+                  <label class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1.5">
+                    Penjelasan Fakta / Pelaksanaan Perangkat Daerah (${v.kode})
+                  </label>
+                  <textarea rows="2" oninput="savePenjelasan(${v.no}, this.value)"
+                    placeholder="Deskripsikan pelaksanaan riil di Perangkat Daerah sesuai pedoman pengisian instrumen..."
+                    class="w-full p-2.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-600 outline-none">${rec.penjelasan[v.no] || ""}</textarea>
+                </div>
+                <div class="space-y-3">
+                  ${tingkatanHtml}
+                </div>
+              </div>
+            ` : ""}
+          </div>
+        `;
+      }).join("");
+
+      lucide.createIcons();
+    }
+
+    function toggleVariabel(varNo) {
+      appState.openVarNo = appState.openVarNo === varNo ? 0 : varNo;
+      renderVariabelAccordion();
+    }
+
+    function savePenjelasan(varNo, val) {
+      appState.records[appState.selectedOpdId].penjelasan[varNo] = val;
+    }
+
+    function handleUploadFiles(varNo, romawi, fileList) {
+      if (!fileList || fileList.length === 0) return;
+      const rec = appState.records[appState.selectedOpdId];
+      const key = `${varNo}-${romawi}`;
+      const labelInput = document.getElementById("label-" + key);
+      const labelVal = labelInput ? labelInput.value.trim() : "";
+
+      if (!rec.files[key]) rec.files[key] = [];
+
+      Array.from(fileList).forEach((file, idx) => {
+        const cleanLabel = labelVal ? labelVal.replace(/\s+/g, "_") + "_" : "";
+        rec.files[key].push({
+          id: "doc-" + Date.now() + "-" + idx,
+          name: `[Tingkat_${romawi}]_${cleanLabel}${file.name}`,
+          label: labelVal,
+          time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+        });
+      });
+
+      rec.updatedAt = "Baru saja";
+      if (labelInput) labelInput.value = "";
+
+      renderVariabelAccordion();
+      updateOpdSummary();
+      showToast(`${fileList.length} file berhasil diunggah ke folder Tingkat ${romawi} & membuka tingkat berikutnya!`);
+    }
+
+    function deleteFile(varNo, romawi, fileId) {
+      const rec = appState.records[appState.selectedOpdId];
+      const key = `${varNo}-${romawi}`;
+      rec.files[key] = (rec.files[key] || []).filter((f) => f.id !== fileId);
+      renderVariabelAccordion();
+      updateOpdSummary();
+      showToast("File dihapus dari folder Drive. Status kematangan bertingkat diperbarui.");
+    }
+
+    function updateOpdSummary() {
+      const rec = appState.records[appState.selectedOpdId];
+      let varTerisi = 0;
+      let totalFiles = 0;
+      let totalSelfScore = 0;
+
+      INSTRUMEN_KOD.forEach((v) => {
+        let varHasFile = false;
+        v.tingkatan.forEach((t) => {
+          const count = (rec.files[`${v.no}-${t.romawi}`] || []).length;
+          totalFiles += count;
+          if (count > 0) varHasFile = true;
+        });
+        if (varHasFile) varTerisi++;
+        totalSelfScore += getHighestSequentialLevel(rec, v);
+      });
+
+      document.getElementById("summary-var-count").textContent = `${varTerisi} / 11 Variabel`;
+      document.getElementById("summary-doc-count").textContent = `${totalFiles} File`;
+      document.getElementById("summary-self-score").textContent = `${totalSelfScore} / 55 (${getPredikatKOD(totalSelfScore)})`;
+    }
+
+    function simpanRekapOPD() {
+      const rec = appState.records[appState.selectedOpdId];
+      rec.updatedAt = "Hari ini, " + new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" }) + " WIB";
+      showToast("Data eviden & narasi OPD berhasil disinkronkan ke database Bagian Organisasi!");
+    }
+
+    // =========================================================================
+    // VIEW 2: MONITORING PUBLIK
+    // =========================================================================
+    function renderMonitoringTable() {
+      const keyword = (document.getElementById("search-monitoring")?.value || "").toLowerCase();
+      const tbody = document.getElementById("monitoring-tbody");
+
+      const filtered = DAFTAR_OPD_REMBANG.filter((opd) => opd.nama.toLowerCase().includes(keyword));
+
+      tbody.innerHTML = filtered.map((opd) => {
+        const rec = appState.records[opd.id];
+        let varTerisi = 0;
+        let totalDocs = 0;
+
+        INSTRUMEN_KOD.forEach((v) => {
+          let hasFile = false;
+          v.tingkatan.forEach((t) => {
+            const c = (rec.files[`${v.no}-${t.romawi}`] || []).length;
+            totalDocs += c;
+            if (c > 0) hasFile = true;
+          });
+          if (hasFile) varTerisi++;
+        });
+
+        const statusBadge =
+          varTerisi === 11
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Lengkap (11/11)</span>`
+            : varTerisi > 0
+            ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">Proses (${varTerisi}/11)</span>`
+            : `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 font-medium">Belum Mengisi</span>`;
+
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 text-center font-semibold text-slate-500">${opd.no}</td>
+            <td class="py-3 px-4 font-semibold text-slate-800">${opd.nama}</td>
+            <td class="py-3 px-4 text-slate-600">${rec.picNama || "-"}</td>
+            <td class="py-3 px-4 text-center font-bold text-blue-700">${varTerisi} / 11</td>
+            <td class="py-3 px-4 text-center font-semibold text-slate-700">${totalDocs} File</td>
+            <td class="py-3 px-4 text-center">${statusBadge}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // VIEW 3: VERIFIKASI ADMIN & EXPORT EXCEL TEMPLATE RESMI
+    // =========================================================================
+    function unlockAdmin() {
+      const pin = document.getElementById("admin-pin-input").value;
+      if (pin === "1234") {
+        appState.adminUnlocked = true;
+        document.getElementById("admin-lock-box").classList.add("hidden");
+        document.getElementById("admin-dashboard-content").classList.remove("hidden");
+        renderAdminMatrix();
+        showToast("Akses verifikator Bagian Organisasi berhasil dibuka.");
+      } else {
+        showToast("PIN salah! Gunakan PIN demo: 1234");
+      }
+    }
+
+    function getOpdEffectiveScores(opdId) {
+      const rec = appState.records[opdId];
+      return INSTRUMEN_KOD.map((v) => {
+        if (rec.verifiedScores[v.no]) return rec.verifiedScores[v.no];
+        return getHighestSequentialLevel(rec, v);
+      });
+    }
+
+    function renderAdminMatrix() {
+      const tbody = document.getElementById("admin-matrix-tbody");
+      const tfoot = document.getElementById("admin-matrix-tfoot");
+
+      const colTotals = Array(11).fill(0);
+      let grandTotalN47 = 0;
+
+      tbody.innerHTML = DAFTAR_OPD_REMBANG.map((opd) => {
+        const scores = getOpdEffectiveScores(opd.id);
+        const rowSum = scores.reduce((a, b) => a + b, 0);
+        const predikat = getPredikatKOD(rowSum);
+
+        scores.forEach((s, idx) => (colTotals[idx] += s));
+        grandTotalN47 += rowSum;
+
+        const predikatColor =
+          predikat === "Sangat Tinggi"
+            ? "bg-emerald-100 text-emerald-800"
+            : predikat === "Tinggi"
+            ? "bg-blue-100 text-blue-800"
+            : predikat === "Sedang"
+            ? "bg-amber-100 text-amber-800"
+            : "bg-red-100 text-red-800";
+
+        return `
+          <tr class="hover:bg-blue-50/40">
+            <td class="py-2.5 px-3 text-center font-semibold text-slate-500 border-r border-slate-100">${opd.no}</td>
+            <td class="py-2.5 px-3 font-semibold text-slate-800 border-r border-slate-100">${opd.nama}</td>
+            ${scores.map((s) => `<td class="py-2.5 px-2 text-center font-mono border-r border-slate-100">${s}</td>`).join("")}
+            <td class="py-2.5 px-3 text-center font-bold text-blue-800 bg-blue-50/40 border-r border-slate-100">${rowSum}</td>
+            <td class="py-2.5 px-3 text-center border-r border-slate-100">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${predikatColor}">${predikat}</span>
+            </td>
+            <td class="py-2.5 px-3 text-center">
+              <button type="button" onclick="openVerifikasiModal('${opd.id}')"
+                class="px-2.5 py-1 bg-slate-800 hover:bg-blue-700 text-white rounded-lg text-[10px] font-semibold transition">
+                Verifikasi
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const nilaiKodKab = grandTotalN47 / 40;
+      const predikatKab = getPredikatKOD(nilaiKodKab);
+
+      document.getElementById("stat-total-n47").textContent = grandTotalN47;
+      document.getElementById("stat-nilai-kod").textContent = nilaiKodKab.toFixed(2);
+      document.getElementById("stat-predikat-kod").textContent = predikatKab;
+
+      tfoot.innerHTML = `
+        <tr>
+          <td colspan="2" class="py-2.5 px-3 text-right uppercase text-[11px] border-r border-slate-200">Total Skor</td>
+          ${colTotals.map((t) => `<td class="py-2.5 px-2 text-center font-mono border-r border-slate-200">${t}</td>`).join("")}
+          <td class="py-2.5 px-3 text-center text-blue-900 border-r border-slate-200">${grandTotalN47}</td>
+          <td colspan="2" class="py-2.5 px-3 text-center text-[11px] text-emerald-800">KOD: ${nilaiKodKab.toFixed(2)} (${predikatKab})</td>
+        </tr>
+        <tr class="bg-slate-200/70 text-[11px]">
+          <td colspan="2" class="py-2 px-3 text-right uppercase border-r border-slate-300">Rata-Rata (/40 OPD)</td>
+          ${colTotals.map((t) => `<td class="py-2 px-2 text-center font-mono border-r border-slate-300">${(t / 40).toFixed(2)}</td>`).join("")}
+          <td class="py-2 px-3 text-center text-emerald-900 border-r border-slate-300">${nilaiKodKab.toFixed(2)}</td>
+          <td colspan="2" class="py-2 px-3 text-center">${predikatKab}</td>
+        </tr>
+      `;
+    }
+
+    function openVerifikasiModal(opdId) {
+      appState.activeModalOpdId = opdId;
+      const opd = DAFTAR_OPD_REMBANG.find((o) => o.id === opdId);
+      const rec = appState.records[opdId];
+      const scores = getOpdEffectiveScores(opdId);
+
+      document.getElementById("modal-opd-title").textContent = `${opd.no}. ${opd.nama}`;
+      const body = document.getElementById("modal-verifikasi-body");
+
+      body.innerHTML = INSTRUMEN_KOD.map((v, idx) => {
+        const currentScore = scores[idx];
+        let allDocsHtml = "";
+        v.tingkatan.forEach((t) => {
+          const docs = rec.files[`${v.no}-${t.romawi}`] || [];
+          docs.forEach((d) => {
+            allDocsHtml += `<li class="text-[11px] text-blue-700 flex items-center gap-1.5"><i data-lucide="file-text" class="w-3 h-3"></i><span><strong>[${t.tingkat}]</strong> ${d.name}</span></li>`;
+          });
+        });
+
+        return `
+          <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-[10px] font-bold uppercase text-blue-700">${v.kode}</span>
+                <h4 class="font-bold text-xs text-slate-900">${v.judul}</h4>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-[11px] font-semibold text-slate-600">Skor Sah:</label>
+                <select onchange="setVerifiedScore('${opdId}', ${v.no}, Number(this.value))"
+                  class="px-2.5 py-1 border border-slate-300 rounded-lg text-xs font-bold bg-blue-50 text-blue-900">
+                  ${[1, 2, 3, 4, 5].map((n) => `<option value="${n}" ${n === currentScore ? "selected" : ""}>Tingkat ${n}</option>`).join("")}
+                </select>
+              </div>
+            </div>
+            <p class="text-[11px] text-slate-600 bg-slate-50 p-2 rounded border border-slate-100">
+              <strong>Penjelasan OPD:</strong> ${rec.penjelasan[v.no] || "<em class='text-slate-400'>Belum diisi narasi penjelasan.</em>"}
+            </p>
+            <div>
+              <span class="text-[10px] font-bold uppercase text-slate-500">Bukti Dukung Terunggah:</span>
+              ${allDocsHtml ? `<ul class="mt-1 space-y-1">${allDocsHtml}</ul>` : `<p class="text-[11px] text-slate-400 italic mt-0.5">Belum ada dokumen diunggah.</p>`}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      updateModalTotal(opdId);
+      document.getElementById("verifikasi-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function setVerifiedScore(opdId, varNo, score) {
+      appState.records[opdId].verifiedScores[varNo] = score;
+      updateModalTotal(opdId);
+      renderAdminMatrix();
+    }
+
+    function updateModalTotal(opdId) {
+      const total = getOpdEffectiveScores(opdId).reduce((a, b) => a + b, 0);
+      document.getElementById("modal-total-skor").textContent = total;
+      document.getElementById("modal-predikat").textContent = getPredikatKOD(total);
+    }
+
+    function closeVerifikasiModal() {
+      document.getElementById("verifikasi-modal").classList.add("hidden");
+      showToast("Hasil verifikasi OPD berhasil disimpan ke matriks penilaian.");
+    }
+
+    // Export Excel (.xlsx) Mengikuti Template Resmi Kab. Rembang 2026
+    function exportTemplateExcel() {
+      if (typeof XLSX === "undefined") {
+        showToast("Library Excel sedang dimuat, silakan coba beberapa detik lagi.");
+        return;
+      }
+
+      const wsData = [
+        ["REKAPITULASI NILAI KEMATANGAN ORGANISASI PERANGKAT DAERAH"],
+        ["KABUPATEN REMBANG"],
+        ["TAHUN 2026"],
+        [],
+        ["NO", "PERANGKAT DAERAH", "VARIABEL", null, null, null, null, null, null, null, null, null, null, "JUMLAH", "KETERANGAN"],
+        [null, null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, null, null]
+      ];
+
+      let grandTotal = 0;
+      const colSums = Array(11).fill(0);
+
+      DAFTAR_OPD_REMBANG.forEach((opd) => {
+        const scores = getOpdEffectiveScores(opd.id);
+        const sum = scores.reduce((a, b) => a + b, 0);
+        scores.forEach((s, i) => (colSums[i] += s));
+        grandTotal += sum;
+        wsData.push([opd.no, opd.nama, ...scores, sum, getPredikatKOD(sum)]);
+      });
+
+      const avgKod = grandTotal / 40;
+      wsData.push(["TOTAL", null, ...colSums, grandTotal, null]);
+      wsData.push([null, "Rata-Rata", ...colSums.map((c) => Number((c / 40).toFixed(2))), Number(avgKod.toFixed(2)), null]);
+      wsData.push([]);
+      wsData.push(["Jumlah Perangkat Daerah =", null, 40]);
+      wsData.push([null, null, null, null, null, null, null, null, null, null, "a.n. BUPATI REMBANG"]);
+      wsData.push([null, "Nilai KOD =", grandTotal, null, null, null, null, null, null, null, "Plt. SEKRETARIS DAERAH"]);
+      wsData.push([null, null, 40, null, null, null, null, null, null, "ASISTEN PEREKONOMIAN DAN PEMBANGUNAN"]);
+      wsData.push([]);
+      wsData.push([null, "=", Number(avgKod.toFixed(2)), `(${getPredikatKOD(avgKod)})`]);
+      wsData.push(["Keterangan : Total Skor Tingkat Kematangan Organisasi"]);
+      wsData.push([1, "Sangat Rendah = 10-19", null, null, null, null, null, null, null, null, "MARDI, S.Pd., M.T."]);
+      wsData.push([2, "Rendah = 19,1-28", null, null, null, null, null, null, null, null, "Pembina Utama Muda"]);
+      wsData.push([3, "Sedang = 28,1-37", null, null, null, null, null, null, null, null, "NIP. 196912011992031005"]);
+      wsData.push([4, "Tinggi = 37,1-46"]);
+      wsData.push([5, "Sangat Tinggi = 46,1-55"]);
+
+      const ws = XLSX.utils.aoa_to_sheet(wsData);
+      ws["!merges"] = [
+        { s: { r: 0, c: 0 }, e: { r: 0, c: 14 } },
+        { s: { r: 1, c: 0 }, e: { r: 1, c: 14 } },
+        { s: { r: 2, c: 0 }, e: { r: 2, c: 14 } },
+        { s: { r: 4, c: 0 }, e: { r: 5, c: 0 } },
+        { s: { r: 4, c: 1 }, e: { r: 5, c: 1 } },
+        { s: { r: 4, c: 2 }, e: { r: 4, c: 12 } },
+        { s: { r: 4, c: 13 }, e: { r: 5, c: 13 } },
+        { s: { r: 4, c: 14 }, e: { r: 5, c: 14 } }
+      ];
+
+      ws["!cols"] = [
+        { wch: 5 }, { wch: 58 },
+        { wch: 4 }, { wch: 4 }, { wch: 4 }, { wch: 4 }, { wch: 4 },
+        { wch: 4 }, { wch: 4 }, { wch: 4 }, { wch: 4 }, { wch: 4 }, { wch: 4 },
+        { wch: 10 }, { wch: 16 }
+      ];
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Rekap Nilai KOD Kab Rembang");
+      XLSX.writeFile(wb, "REKAP_NILAI_KOD_KAB_REMBANG_2026.xlsx");
+      showToast("File REKAP_NILAI_KOD_KAB_REMBANG_2026.xlsx berhasil diunduh!");
+    }
+
+    // Toast Helper
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toast-box");
+      document.getElementById("toast-message").textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 3500);
+    }
+
+    // Boot Aplikasi
+    window.onload = function () {
+      initRecords();
+      populateOpdSelect();
+      handleOpdChange();
+      lucide.createIcons();
+    };
+  </script>
+</body>
+</html>
