@@ -30,7 +30,7 @@
 </head>
 <body class="min-h-screen flex flex-col">
 
-  <div class="flex flex-1 relative">
+  <div class="flex flex-1 relative min-h-screen">
     <!-- Backdrop Mobile Sidebar -->
     <div id="sidebar-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-30 hidden lg:hidden"></div>
 
@@ -475,7 +475,7 @@
       </div>
 
       <!-- FOOTER -->
-      <footer class="bg-white border-t border-slate-200 px-4 sm:px-6 py-3 shrink-0">
+      <footer class="bg-white border-t border-slate-200 px-4 sm:px-6 py-3 shrink-0 sticky bottom-0 z-20">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <div class="flex items-center gap-2">
             <span class="w-2 h-2 rounded-full bg-blue-700"></span>
