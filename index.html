@@ -126,11 +126,303 @@
       <!-- HALAMAN 1: PORTAL PENGISIAN & UPLOAD OPD                        -->
       <!-- =============================================================== -->
       <main id="view-opd" class="max-w-7xl mx-auto px-4 sm:px-6 mt-6 pb-10 space-y-6">
+        <!-- Kartu 1: Identitas Perangkat Daerah & PIC -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs p-5 sm:p-6 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div class="flex items-center gap-3">
+              <span class="w-7 h-7 rounded-full bg-blue-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Identitas Perangkat Daerah & PIC Pengisi</h2>
+                <p class="text-xs text-slate-500">Pilih Perangkat Daerah Anda. Pengisian dokumen dilakukan secara bertingkat mulai dari Tingkat I hingga Tingkat V.</p>
+              </div>
+            </div>
+            <div class="bg-blue-50/80 border border-blue-200 rounded-xl px-3.5 py-2 flex items-center gap-2.5 max-w-full">
+              <i data-lucide="folder-tree" class="w-4 h-4 text-blue-700 shrink-0"></i>
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold uppercase text-blue-800">Target Folder Google Drive:</p>
+                <p id="active-folder-preview" class="text-[11px] font-mono text-blue-950 truncate">PENILAIAN KOD KAB. REMBANG 2026 / 1. DINDIKPORA KAB REMBANG</p>
+              </div>
+            </div>
           </div>
-        </main>
-      </div>
 
-      <!-- FOOTER MENEMPEL RAPI DI BAWAH -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-6">
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Perangkat Daerah (40 OPD Kab. Rembang) *</label>
+              <select id="opd-select" onchange="selectOpd(this.value)" class="w-full p-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-blue-600 outline-none"></select>
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">Nama PIC Operator *</label>
+              <input id="pic-nama" type="text" onchange="savePicInfo()" placeholder="Nama lengkap operator" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 outline-none" />
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-bold uppercase text-slate-600 mb-1.5">No. WhatsApp PIC *</label>
+              <input id="pic-wa" type="tel" onchange="savePicInfo()" placeholder="0812xxxxxxxx" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 outline-none" />
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-6">
+              <div>
+                <p class="text-[11px] text-slate-500">Total Bukti Dukung Terunggah</p>
+                <p id="opd-total-files" class="text-base font-extrabold text-blue-900">0 File</p>
+              </div>
+              <div class="h-8 w-px bg-slate-200 hidden sm:block"></div>
+              <div>
+                <p class="text-[11px] text-slate-500">Skor Kematangan Bertingkat Sementara</p>
+                <p id="opd-skor-sementara" class="text-base font-extrabold text-emerald-700">11 / 55 (Sangat Rendah)</p>
+              </div>
+            </div>
+            <button type="button" onclick="simpanRekapOPD()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>Simpan & Sinkronkan Progres OPD</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Kartu 2: Daftar 11 Variabel Pengisian Bertingkat -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 sm:p-6 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="switchTab('monitoring')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-2xs transition">
+                <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+                <span>Lihat Skor Indeks</span>
+              </button>
+              <div>
+                <h3 class="text-sm font-extrabold text-slate-800">Data Variabel Penilaian KOD (11 Variabel)</h3>
+                <p class="text-xs text-slate-500">Klik tombol <strong>Variabel 1 – 11</strong> untuk membaca penjelasan resmi & mengunggah eviden bertingkat.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs text-slate-500">
+              <span>Ubah Tampilan</span>
+              <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-white">
+                <button type="button" id="btn-view-grid" onclick="setVariabelViewMode('grid')" class="p-1.5 rounded-md text-slate-500 hover:text-blue-700 transition" title="Tampilan Grid">
+                  <i data-lucide="layout-grid" class="w-4 h-4"></i>
+                </button>
+                <button type="button" id="btn-view-table" onclick="setVariabelViewMode('table')" class="p-1.5 rounded-md bg-blue-50 text-blue-700 transition" title="Tampilan Tabel">
+                  <i data-lucide="list" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="variabel-table-view" class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase text-slate-500">
+                  <th class="px-5 py-3.5 w-16 text-center">No.</th>
+                  <th class="px-4 py-3.5">Nama Variabel Penilaian</th>
+                  <th class="px-4 py-3.5 text-center w-48">Capaian Bertingkat</th>
+                  <th class="px-5 py-3.5 text-right w-40">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="variabel-tbody" class="divide-y divide-slate-100 text-sm"></tbody>
+            </table>
+          </div>
+
+          <div id="variabel-grid-view" class="hidden p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+      </main>
+
+      <!-- =============================================================== -->
+      <!-- HALAMAN 2: MONITORING PROGRES & SKOR 40 OPD                     -->
+      <!-- =============================================================== -->
+      <main id="view-monitoring" class="hidden max-w-7xl mx-auto px-4 sm:px-6 mt-6 pb-10 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <p class="text-xs font-bold uppercase text-slate-400">OPD Sudah Mengunggah Eviden</p>
+            <p id="stat-opd-selesai" class="text-2xl font-extrabold text-blue-900 mt-1">1 / 40</p>
+            <p class="text-xs text-slate-500 mt-1">Perangkat Daerah Kabupaten Rembang</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <p class="text-xs font-bold uppercase text-slate-400">Rata-Rata Nilai KOD Kabupaten</p>
+            <p id="stat-rata-kod" class="text-2xl font-extrabold text-emerald-700 mt-1">0.00</p>
+            <p id="stat-predikat-kab" class="text-xs font-semibold text-slate-500 mt-1">Predikat: -</p>
+          </div>
+          <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
+            <p class="text-xs font-bold uppercase text-slate-400">Skala Nilai KOD (11 Variabel)</p>
+            <p class="text-sm font-bold text-slate-800 mt-1.5">Rentang Skor: 11 s.d. 55</p>
+            <p class="text-[11px] text-slate-500 mt-1">Sangat Tinggi (&gt;46) • Tinggi (&gt;37) • Sedang (&gt;28)</p>
+          </div>
+        </div>
+
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+          <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 class="text-base font-extrabold text-slate-900">Rekapitulasi Skor Kematangan 40 Perangkat Daerah</h2>
+              <p class="text-xs text-slate-500">Pemantauan skor variabel 1 s.d. 11 dan kelengkapan bukti dukung secara langsung.</p>
+            </div>
+            <input id="monitoring-search" type="text" oninput="renderMonitoringTable()" placeholder="Cari nama OPD / Kecamatan..." class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:ring-2 focus:ring-blue-600 outline-none" />
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 font-bold text-slate-600 uppercase">
+                  <th class="px-3 py-3 text-center w-12">No</th>
+                  <th class="px-4 py-3 min-w-[260px]">Perangkat Daerah</th>
+                  <th class="px-2 py-3 text-center">V1</th>
+                  <th class="px-2 py-3 text-center">V2</th>
+                  <th class="px-2 py-3 text-center">V3</th>
+                  <th class="px-2 py-3 text-center">V4</th>
+                  <th class="px-2 py-3 text-center">V5</th>
+                  <th class="px-2 py-3 text-center">V6</th>
+                  <th class="px-2 py-3 text-center">V7</th>
+                  <th class="px-2 py-3 text-center">V8</th>
+                  <th class="px-2 py-3 text-center">V9</th>
+                  <th class="px-2 py-3 text-center">V10</th>
+                  <th class="px-2 py-3 text-center">V11</th>
+                  <th class="px-3 py-3 text-center bg-blue-50/70 text-blue-950">Jumlah</th>
+                  <th class="px-3 py-3 text-center">Keterangan</th>
+                  <th class="px-3 py-3 text-center">Eviden</th>
+                </tr>
+              </thead>
+              <tbody id="monitoring-tbody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+
+      <!-- =============================================================== -->
+      <!-- HALAMAN 3: RUANG ADMIN BAGIAN ORGANISASI                        -->
+      <!-- =============================================================== -->
+      <main id="view-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 mt-6 pb-10 space-y-6">
+        <!-- Kartu Terkunci Jika Belum Login Admin -->
+        <section id="admin-locked-card" class="bg-white rounded-2xl border border-slate-200 shadow-xs p-8 text-center max-w-lg mx-auto space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center mx-auto">
+            <i data-lucide="lock" class="w-7 h-7"></i>
+          </div>
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">Ruang Kerja Admin Bagian Organisasi</h2>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
+              Silakan masuk menggunakan PIN Bagian Organisasi untuk mengakses <strong>Verifikasi & Export Excel</strong>, <strong>Pengaturan Master Variabel & Bukti Dukung</strong>, serta <strong>Sinkronisasi Google Drive</strong>.
+            </p>
+          </div>
+          <button type="button" onclick="openAdminLoginModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+            <span>Masuk Admin Organisasi (PIN: 1234)</span>
+          </button>
+        </section>
+
+        <!-- Workspace Admin Setelah Login -->
+        <div id="admin-workspace" class="hidden space-y-6">
+          <!-- Sub-navigasi Ruang Admin -->
+          <div class="bg-white p-2 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" id="admin-subtab-verifikasi" onclick="switchAdminSubTab('verifikasi')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-900 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                <i data-lucide="check-square" class="w-4 h-4"></i>
+                <span>Verifikasi & Export Excel</span>
+              </button>
+              <button type="button" id="admin-subtab-master" onclick="switchAdminSubTab('master')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition">
+                <i data-lucide="file-cog" class="w-4 h-4"></i>
+                <span>Edit Nama Variabel & Bukti Dukung</span>
+              </button>
+              <button type="button" id="admin-subtab-gdrive" onclick="switchAdminSubTab('gdrive')" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition">
+                <i data-lucide="cloud-cog" class="w-4 h-4"></i>
+                <span>Sinkronisasi Google Drive</span>
+              </button>
+            </div>
+            <button type="button" onclick="logoutAdminOrganisasi()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+              <span>Keluar Admin</span>
+            </button>
+          </div>
+
+          <!-- Sub-panel 1: Verifikasi & Export Excel -->
+          <section id="admin-panel-verifikasi" class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Matriks Verifikasi & Rekap Nilai KOD Kab. Rembang 2026</h2>
+                <p class="text-xs text-slate-500">
+                  Total Skor Kabupaten: <strong id="admin-total-all" class="text-blue-900">0</strong> • Rata-rata Nilai KOD: <strong id="admin-nilai-kod-kab" class="text-emerald-700">0.00</strong>
+                </p>
+              </div>
+              <button type="button" onclick="exportTemplateExcel()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
+                <span>Export Laporan Excel (.xlsx)</span>
+              </button>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 font-bold text-slate-600 uppercase">
+                    <th class="px-3 py-3 text-center w-12">No</th>
+                    <th class="px-3 py-3 min-w-[260px]">Perangkat Daerah</th>
+                    <th class="px-1.5 py-3 text-center">V1</th>
+                    <th class="px-1.5 py-3 text-center">V2</th>
+                    <th class="px-1.5 py-3 text-center">V3</th>
+                    <th class="px-1.5 py-3 text-center">V4</th>
+                    <th class="px-1.5 py-3 text-center">V5</th>
+                    <th class="px-1.5 py-3 text-center">V6</th>
+                    <th class="px-1.5 py-3 text-center">V7</th>
+                    <th class="px-1.5 py-3 text-center">V8</th>
+                    <th class="px-1.5 py-3 text-center">V9</th>
+                    <th class="px-1.5 py-3 text-center">V10</th>
+                    <th class="px-1.5 py-3 text-center">V11</th>
+                    <th class="px-3 py-3 text-center bg-blue-50/70 text-blue-950">Jumlah</th>
+                    <th class="px-3 py-3 text-center">Keterangan</th>
+                    <th class="px-3 py-3 text-center">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-matrix-tbody" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Sub-panel 2: Edit Master Variabel, Penjelasan & Bukti Dukung -->
+          <section id="admin-panel-master" class="hidden space-y-4">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-base font-extrabold text-slate-900">Pengaturan Nama Variabel, Penjelasan & Bukti Dukung</h2>
+                <p class="text-xs text-slate-500">Sesuaikan nomenklatur variabel, penjelasan resmi, serta daftar bukti dukung wajib jika terjadi perubahan regulasi pusat.</p>
+              </div>
+              <button type="button" onclick="openAdminPenjelasanModal(1)" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-amber-700 hover:bg-amber-800 text-white text-xs font-bold shadow-xs transition">
+                <i data-lucide="edit-3" class="w-4 h-4"></i>
+                <span>Buka Editor Cepat Variabel</span>
+              </button>
+            </div>
+            <div id="admin-master-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </section>
+
+          <!-- Sub-panel 3: Konfigurasi & Sinkronisasi Google Drive -->
+          <section id="admin-panel-gdrive" class="hidden bg-white rounded-2xl border border-slate-200 shadow-xs p-6 space-y-5">
+            <div class="border-b border-slate-100 pb-4">
+              <h2 class="text-base font-extrabold text-slate-900">Konfigurasi & Sinkronisasi Google Drive (Google Apps Script)</h2>
+              <p class="text-xs text-slate-500 mt-1">
+                Status Saat Ini: <strong id="gdrive-connection-status-text" class="text-blue-800">Belum dikonfigurasi</strong>
+              </p>
+            </div>
+
+            <div class="space-y-3">
+              <label class="block text-xs font-bold uppercase text-slate-600">URL Web App Google Apps Script (/exec)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="gdrive-gas-url-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-mono focus:ring-2 focus:ring-blue-600 outline-none" />
+                <button type="button" onclick="saveGdriveConfig()" class="px-5 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-950 text-white text-xs font-bold transition">
+                  Simpan URL Endpoint
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <p class="text-xs font-bold text-slate-800">Sinkronisasi Manual Data Penilaian & Master Instrumen</p>
+                <p class="text-[11px] text-slate-500">Kirim seluruh perubahan terbaru ke Google Sheets/Drive atau tarik ulang data dari cloud.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="manualPushToGdrive()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
+                  <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                  <span>Push Sinkronisasi ke Drive</span>
+                </button>
+                <button type="button" onclick="manualPullFromGdrive()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition">
+                  <i data-lucide="download-cloud" class="w-4 h-4"></i>
+                  <span>Pull Data dari Drive</span>
+                </button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- FOOTER MENEMPEL RAPI DI BAWAH -->
       <footer class="bg-white border-t border-slate-200 px-4 sm:px-6 py-3.5 mt-auto">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <div class="flex items-center gap-2">
