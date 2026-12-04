@@ -90,10 +90,10 @@
       <div class="p-3 border-t border-slate-800/90 space-y-2.5 shrink-0">
         <div class="sidebar-label px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-[11px] text-slate-300">
           <div class="flex items-center gap-2 font-semibold text-emerald-400">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="sidebar-drive-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="sidebar-drive-status">Mode Simulasi Lokal</span>
           </div>
-          <p class="text-[10px] text-slate-400 mt-0.5 truncate">Bagian Organisasi Setda</p>
+          <p id="sidebar-last-sync" class="text-[10px] text-slate-400 mt-0.5 truncate">Bagian Organisasi Setda</p>
         </div>
 
         <button type="button" onclick="toggleSidebar()" class="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-slate-300 hover:text-white text-xs font-semibold border border-slate-800 transition">
@@ -416,9 +416,9 @@
               <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
                   <div>
-                    <h2 class="text-lg font-extrabold text-slate-900">Konfigurasi & Sinkronisasi Google Drive</h2>
+                    <h2 class="text-lg font-extrabold text-slate-900">Konfigurasi & Sinkronisasi Google Drive (Multi-User Real-Time)</h2>
                     <p class="text-xs text-slate-500">
-                      Hubungkan portal ini ke <strong>Google Apps Script Web App (/exec)</strong> agar unggahan file OPD langsung tersimpan di folder <code>PENILAIAN KOD KAB. REMBANG 2026</code>.
+                      Agar <strong>seluruh 40 OPD di komputer berbeda</strong> langsung memakai database & Google Drive yang sama secara otomatis, tempelkan URL Web App <code>/exec</code> di dalam kode <code>DEFAULT_GAS_WEB_APP_URL</code> sebelum deploy ke Vercel.
                     </p>
                   </div>
                   <div class="px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-700">
@@ -442,10 +442,10 @@
                   <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 space-y-2.5">
                     <div class="flex items-center gap-2 font-bold text-emerald-950 text-sm">
                       <i data-lucide="cloud-upload" class="w-4 h-4 text-emerald-700"></i>
-                      <span>Kirim / Push Data Lokal ke Google Drive</span>
+                      <span>Kirim / Push Master & Verifikasi ke Cloud</span>
                     </div>
                     <p class="text-xs text-emerald-900 leading-relaxed">
-                      Menyimpan seluruh perubahan master variabel, hasil verifikasi skor, dan catatan PIC ke Google Sheets & Drive.
+                      Mengirim perubahan nama variabel, penjelasan, dan hasil verifikasi skor ke Google Sheets agar langsung tampil di layar seluruh OPD.
                     </p>
                     <button type="button" onclick="manualPushToGdrive()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition">
                       <i data-lucide="upload" class="w-3.5 h-3.5"></i>
@@ -456,16 +456,203 @@
                   <div class="p-4 rounded-xl bg-blue-50/70 border border-blue-200 space-y-2.5">
                     <div class="flex items-center gap-2 font-bold text-blue-950 text-sm">
                       <i data-lucide="cloud-download" class="w-4 h-4 text-blue-700"></i>
-                      <span>Tarik / Pull Data Terbaru dari Google Drive</span>
+                      <span>Tarik / Pull Data Terbaru dari Cloud</span>
                     </div>
                     <p class="text-xs text-blue-900 leading-relaxed">
-                      Memuat ulang daftar eviden terbaru yang diunggah oleh operator 40 OPD dari server Google Apps Script.
+                      Memuat ulang daftar eviden terbaru yang diunggah oleh operator 40 OPD (selain otomatis ter-update tiap 15 detik).
                     </p>
                     <button type="button" onclick="manualPullFromGdrive()" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-bold transition">
                       <i data-lucide="download" class="w-3.5 h-3.5"></i>
                       <span>Pull Data dari Drive</span>
                     </button>
                   </div>
+                </div>
+
+                <!-- PANDUAN LENGKAP SINKRONISASI GOOGLE DRIVE -->
+                <div class="pt-4 border-t border-slate-200 space-y-4">
+                  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                      <div class="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center shrink-0">
+                        <i data-lucide="book-open-check" class="w-4 h-4"></i>
+                      </div>
+                      <div>
+                        <h3 class="text-sm font-extrabold text-slate-900">Tutorial Menghubungkan Portal ke Google Drive (Multi-User)</h3>
+                        <p class="text-[11px] text-slate-500">Ikuti 4 langkah singkat berikut agar semua OPD & Admin terhubung ke satu database Drive yang sama.</p>
+                      </div>
+                    </div>
+                    <button type="button" onclick="copyGasTemplateCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition shrink-0">
+                      <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                      <span>Salin Kode Apps Script</span>
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                      <span class="inline-block px-2 py-0.5 rounded bg-blue-900 text-white text-[10px] font-bold">LANGKAH 1</span>
+                      <p class="font-bold text-slate-800">Siapkan Folder Induk Drive</p>
+                      <p class="text-slate-600 leading-relaxed">
+                        Buka Google Drive, buat folder <strong>PENILAIAN KOD KAB. REMBANG 2026</strong>, lalu salin <strong>Folder ID</strong> dari URL browser (kode setelah <code>/folders/</code>).
+                      </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                      <span class="inline-block px-2 py-0.5 rounded bg-blue-900 text-white text-[10px] font-bold">LANGKAH 2</span>
+                      <p class="font-bold text-slate-800">Buka Google Apps Script</p>
+                      <p class="text-slate-600 leading-relaxed">
+                        Buat <strong>Google Sheets</strong> baru sebagai database, klik menu <strong>Ekstensi &rarr; Apps Script</strong>, tempel kode script di bawah & isi <code>ROOT_FOLDER_ID</code>.
+                      </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                      <span class="inline-block px-2 py-0.5 rounded bg-blue-900 text-white text-[10px] font-bold">LANGKAH 3</span>
+                      <p class="font-bold text-slate-800">Deploy sebagai Web App</p>
+                      <p class="text-slate-600 leading-relaxed">
+                        Klik <strong>Deploy &rarr; New deployment &rarr; Web app</strong>. Atur <em>Execute as:</em> <strong>Me</strong> dan <em>Who has access:</em> <strong>Anyone</strong>, lalu klik Deploy.
+                      </p>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+                      <span class="inline-block px-2 py-0.5 rounded bg-emerald-700 text-white text-[10px] font-bold">LANGKAH 4</span>
+                      <p class="font-bold text-slate-800">Pasang URL di index.html</p>
+                      <p class="text-slate-600 leading-relaxed">
+                        Salin URL <code>/exec</code>, isi ke konstanta <code>DEFAULT_GAS_WEB_APP_URL</code> di bagian atas <code>&lt;script&gt;</code> file <code>index.html</code>, lalu push ke GitHub/Vercel agar aktif untuk semua user.
+                      </p>
+                    </div>
+                  </div>
+
+                  <details class="rounded-xl border border-slate-200 bg-slate-950 text-slate-200 overflow-hidden">
+                    <summary class="px-4 py-2.5 text-xs font-bold cursor-pointer bg-slate-900 hover:bg-slate-800 flex items-center justify-between select-none">
+                      <span>Lihat Kode Template Google Apps Script (Code.gs — Anti-Bentrok Multi-OPD)</span>
+                      <span class="text-[11px] font-normal text-amber-400">Klik untuk buka/tutup kode</span>
+                    </summary>
+                    <pre id="gas-template-code" class="p-4 text-[11px] font-mono overflow-x-auto custom-scroll leading-relaxed text-emerald-300">const ROOT_FOLDER_ID = "TEMPEL_ID_FOLDER_GOOGLE_DRIVE_DISINI";
+const SHEET_OPD = "DB_PER_OPD";
+const SHEET_MASTER = "DB_MASTER";
+
+function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const opdSheet = ss.getSheetByName(SHEET_OPD) || ss.insertSheet(SHEET_OPD);
+  const masterSheet = ss.getSheetByName(SHEET_MASTER) || ss.insertSheet(SHEET_MASTER);
+
+  const records = {};
+  const lastRow = opdSheet.getLastRow();
+  if (lastRow >= 1) {
+    const rows = opdSheet.getRange(1, 1, lastRow, 2).getValues();
+    rows.forEach(([opdId, jsonStr]) => {
+      if (opdId && jsonStr) {
+        try { records[opdId] = JSON.parse(jsonStr); } catch (err) {}
+      }
+    });
+  }
+
+  let masterData = {};
+  const rawMaster = masterSheet.getRange("A1").getValue();
+  if (rawMaster) {
+    try { masterData = JSON.parse(rawMaster); } catch (err) {}
+  }
+
+  return jsonOut({
+    status: "success",
+    data: {
+      records,
+      adminPenjelasanVariabel: masterData.adminPenjelasanVariabel || null,
+      instrumenCustom: masterData.instrumenCustom || null
+    }
+  });
+}
+
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const payload = JSON.parse(e.postData.contents);
+    const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+    if (payload.action === "saveOpdRecord") {
+      const opdSheet = ss.getSheetByName(SHEET_OPD) || ss.insertSheet(SHEET_OPD);
+      upsertOpdRow(opdSheet, payload.opdId, JSON.stringify(payload.record));
+      return jsonOut({ status: "success" });
+    }
+
+    if (payload.action === "saveMaster") {
+      const masterSheet = ss.getSheetByName(SHEET_MASTER) || ss.insertSheet(SHEET_MASTER);
+      masterSheet.getRange("A1").setValue(JSON.stringify(payload.master));
+      return jsonOut({ status: "success" });
+    }
+
+    if (payload.action === "saveState") {
+      const opdSheet = ss.getSheetByName(SHEET_OPD) || ss.insertSheet(SHEET_OPD);
+      const masterSheet = ss.getSheetByName(SHEET_MASTER) || ss.insertSheet(SHEET_MASTER);
+      if (payload.state && payload.state.records) {
+        Object.keys(payload.state.records).forEach((opdId) => {
+          upsertOpdRow(opdSheet, opdId, JSON.stringify(payload.state.records[opdId]));
+        });
+      }
+      masterSheet.getRange("A1").setValue(JSON.stringify({
+        adminPenjelasanVariabel: payload.state.adminPenjelasanVariabel,
+        instrumenCustom: payload.state.instrumenCustom
+      }));
+      return jsonOut({ status: "success" });
+    }
+
+    if (payload.action === "upload") {
+      const root = DriveApp.getFolderById(ROOT_FOLDER_ID);
+      const opdFolder = getOrCreateFolder(root, payload.opdFolderName);
+      const varFolder = getOrCreateFolder(opdFolder, "VARIABEL " + payload.variabelNo);
+      const tingkatFolder = getOrCreateFolder(varFolder, "Tingkat " + payload.tingkatRomawi);
+      const bytes = Utilities.base64Decode(payload.base64Data);
+      const blob = Utilities.newBlob(bytes, payload.mimeType || "application/octet-stream", payload.originalName);
+      const file = tingkatFolder.createFile(blob);
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      return jsonOut({
+        status: "success",
+        file: {
+          id: file.getId(),
+          name: "[Tingkat_" + payload.tingkatRomawi + "]_" + payload.originalName,
+          label: payload.labelDokumen || "",
+          url: file.getUrl(),
+          time: Utilities.formatDate(new Date(), "Asia/Jakarta", "HH:mm")
+        }
+      });
+    }
+
+    if (payload.action === "delete" && payload.fileId) {
+      DriveApp.getFileById(payload.fileId).setTrashed(true);
+      return jsonOut({ status: "success" });
+    }
+
+    return jsonOut({ status: "error", message: "Aksi tidak dikenali" });
+  } catch (err) {
+    return jsonOut({ status: "error", message: err.toString() });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function upsertOpdRow(sheet, opdId, jsonStr) {
+  const lastRow = sheet.getLastRow();
+  if (lastRow >= 1) {
+    const ids = sheet.getRange(1, 1, lastRow, 1).getValues();
+    for (let i = 0; i < ids.length; i++) {
+      if (ids[i][0] === opdId) {
+        sheet.getRange(i + 1, 2).setValue(jsonStr);
+        return;
+      }
+    }
+  }
+  sheet.appendRow([opdId, jsonStr]);
+}
+
+function getOrCreateFolder(parent, name) {
+  const it = parent.getFoldersByName(name);
+  return it.hasNext() ? it.next() : parent.createFolder(name);
+}
+
+function jsonOut(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}</pre>
+                  </details>
                 </div>
               </div>
             </div>
@@ -644,9 +831,12 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI GOOGLE APPS SCRIPT WEB APP URL (SINKRONISASI GOOGLE DRIVE)
+    // KONFIGURASI GOOGLE APPS SCRIPT WEB APP URL (UNTUK SEMUA USER MULTI-OPD)
+    // Tempel URL Web App (/exec) Anda di bawah ini sebelum deploy ke Vercel
+    // agar seluruh 40 OPD & Admin langsung terhubung ke Google Drive yang sama.
     // =========================================================================
-    let GAS_WEB_APP_URL = localStorage.getItem("KOD_REMBANG_GAS_URL") || "";
+    const DEFAULT_GAS_WEB_APP_URL = "";
+    let GAS_WEB_APP_URL = DEFAULT_GAS_WEB_APP_URL || localStorage.getItem("KOD_REMBANG_GAS_URL") || "";
 
     function isCloudConnected() {
       return Boolean(GAS_WEB_APP_URL && GAS_WEB_APP_URL.startsWith("https://script.google.com/"));
@@ -826,6 +1016,7 @@
       activeModalOpdId: null,
       sidebarCollapsed: false,
       mobileSidebarOpen: false,
+      isSyncing: false,
       adminPenjelasanVariabel: {
         1: "Variabel I mengukur kualitas proses penentuan kegiatan prioritas dalam dokumen perencanaan tahunan OPD (Renja/RKA) mulai dari tanpa kriteria terukur hingga penerapan e-planning berbasis komparasi outcome.",
         2: "Variabel II mengukur mekanisme pemantauan dan pengendalian pelaksanaan kegiatan OPD mulai dari rapat monitoring sederhana hingga e-controlling berbasis internet.",
@@ -901,7 +1092,7 @@
     }
 
     // =========================================================================
-    // INISIALISASI DATA DEMO & LOGIKA BERTINGKAT (PROGRESSIVE UNLOCK)
+    // INISIALISASI DATA AWAL & LOGIKA BERTINGKAT (PROGRESSIVE UNLOCK)
     // =========================================================================
     function initRecords() {
       DAFTAR_OPD_REMBANG.forEach((opd) => {
@@ -919,18 +1110,20 @@
         });
       });
 
-      // Contoh Data Demo Pada 1. DINDIKPORA KAB REMBANG
-      const demo = appState.records["opd-01"];
-      demo.picNama = "Ahmad Fauzi, S.Kom";
-      demo.picWa = "081228450011";
-      demo.files["1-I"] = [{ id: "f1", name: "[Tingkat_I]_Renja_RKA_2026.pdf", label: "Renja & RKA", url: "https://drive.google.com", time: "09:10" }];
-      demo.files["1-II"] = [{ id: "f2", name: "[Tingkat_II]_Ranwal_Renja_SubKegiatan.pdf", label: "Ranwal Renja", url: "https://drive.google.com", time: "09:12" }];
-      demo.files["1-III"] = [{ id: "f3", name: "[Tingkat_III]_Renja_Berbasis_Renstra.pdf", label: "Renja-Renstra", url: "https://drive.google.com", time: "09:15" }];
-      demo.files["1-IV"] = [{ id: "f4", name: "[Tingkat_IV]_Pohon_Kinerja_Cascading.pdf", label: "Pohon Kinerja", url: "https://drive.google.com", time: "09:18" }];
-      demo.files["1-V"] = [{ id: "f5", name: "[Tingkat_V]_Screenshot_Manual_ePlanning.pdf", label: "e-Planning", url: "https://drive.google.com", time: "09:20" }];
-      demo.files["2-I"] = [{ id: "f6", name: "[Tingkat_I]_Undangan_Notulen_Monev.pdf", label: "Notulen Monev", url: "https://drive.google.com", time: "09:30" }];
-      demo.files["2-II"] = [{ id: "f7", name: "[Tingkat_II]_Laporan_Realisasi_Triwulan.pdf", label: "Realisasi Fisik", url: "https://drive.google.com", time: "09:33" }];
-      demo.files["3-II"] = [{ id: "f8", name: "[Tingkat_II]_Telaah_Staf_Penjaminan_Mutu.pdf", label: "Telaah Mutu", url: "https://drive.google.com", time: "09:40" }];
+      // Data contoh awal hanya dimuat jika belum tersambung ke Google Drive Cloud
+      if (!isCloudConnected()) {
+        const demo = appState.records["opd-01"];
+        demo.picNama = "Ahmad Fauzi, S.Kom";
+        demo.picWa = "081228450011";
+        demo.files["1-I"] = [{ id: "f1", name: "[Tingkat_I]_Renja_RKA_2026.pdf", label: "Renja & RKA", url: "https://drive.google.com", time: "09:10" }];
+        demo.files["1-II"] = [{ id: "f2", name: "[Tingkat_II]_Ranwal_Renja_SubKegiatan.pdf", label: "Ranwal Renja", url: "https://drive.google.com", time: "09:12" }];
+        demo.files["1-III"] = [{ id: "f3", name: "[Tingkat_III]_Renja_Berbasis_Renstra.pdf", label: "Renja-Renstra", url: "https://drive.google.com", time: "09:15" }];
+        demo.files["1-IV"] = [{ id: "f4", name: "[Tingkat_IV]_Pohon_Kinerja_Cascading.pdf", label: "Pohon Kinerja", url: "https://drive.google.com", time: "09:18" }];
+        demo.files["1-V"] = [{ id: "f5", name: "[Tingkat_V]_Screenshot_Manual_ePlanning.pdf", label: "e-Planning", url: "https://drive.google.com", time: "09:20" }];
+        demo.files["2-I"] = [{ id: "f6", name: "[Tingkat_I]_Undangan_Notulen_Monev.pdf", label: "Notulen Monev", url: "https://drive.google.com", time: "09:30" }];
+        demo.files["2-II"] = [{ id: "f7", name: "[Tingkat_II]_Laporan_Realisasi_Triwulan.pdf", label: "Realisasi Fisik", url: "https://drive.google.com", time: "09:33" }];
+        demo.files["3-II"] = [{ id: "f8", name: "[Tingkat_II]_Telaah_Staf_Penjaminan_Mutu.pdf", label: "Telaah Mutu", url: "https://drive.google.com", time: "09:40" }];
+      }
     }
 
     function getTingkatStatusList(opdId, varNo) {
@@ -1022,10 +1215,11 @@
     }
 
     async function savePicInfo() {
-      const rec = appState.records[appState.selectedOpdId];
+      const opdId = appState.selectedOpdId;
+      const rec = appState.records[opdId];
       rec.picNama = document.getElementById("pic-nama").value.trim();
       rec.picWa = document.getElementById("pic-wa").value.trim();
-      await syncStateToCloud();
+      await syncSingleOpdToCloud(opdId);
     }
 
     function updateOpdSummary() {
@@ -1348,60 +1542,65 @@
       const now = new Date();
       const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
 
-      for (const file of Array.from(fileList)) {
-        const safeLabel = label ? label.replace(/[^a-zA-Z0-9 _-]/g, "").trim().replace(/\s+/g, "_") + "_" : "";
-        const finalName = `[Tingkat_${romawi}]_${safeLabel}${file.name}`;
+      appState.isSyncing = true;
+      try {
+        for (const file of Array.from(fileList)) {
+          const safeLabel = label ? label.replace(/[^a-zA-Z0-9 _-]/g, "").trim().replace(/\s+/g, "_") + "_" : "";
+          const finalName = `[Tingkat_${romawi}]_${safeLabel}${file.name}`;
 
-        if (isCloudConnected()) {
-          showToast(`Mengunggah "${file.name}" ke Google Drive...`);
-          try {
-            const base64Data = await new Promise((resolve, reject) => {
-              const reader = new FileReader();
-              reader.onload = () => resolve(reader.result.split(",")[1]);
-              reader.onerror = reject;
-              reader.readAsDataURL(file);
-            });
+          if (isCloudConnected()) {
+            showToast(`Mengunggah "${file.name}" ke Google Drive...`);
+            try {
+              const base64Data = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result.split(",")[1]);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+              });
 
-            const res = await fetch(GAS_WEB_APP_URL, {
-              method: "POST",
-              body: JSON.stringify({
-                action: "upload",
-                opdFolderName: opd.folder,
-                variabelNo: varNo,
-                tingkatRomawi: romawi,
-                labelDokumen: label,
-                originalName: file.name,
-                mimeType: file.type,
-                base64Data
-              })
-            });
-            const json = await res.json();
-            if (json.status === "success") {
-              rec.files[key].push(json.file);
-            } else {
-              showToast(`Gagal mengunggah ke Drive: ${json.message}`, true);
+              const res = await fetch(GAS_WEB_APP_URL, {
+                method: "POST",
+                body: JSON.stringify({
+                  action: "upload",
+                  opdFolderName: opd.folder,
+                  variabelNo: varNo,
+                  tingkatRomawi: romawi,
+                  labelDokumen: label,
+                  originalName: file.name,
+                  mimeType: file.type,
+                  base64Data
+                })
+              });
+              const json = await res.json();
+              if (json.status === "success") {
+                rec.files[key].push(json.file);
+              } else {
+                showToast(`Gagal mengunggah ke Drive: ${json.message}`, true);
+              }
+            } catch (err) {
+              showToast(`Gagal koneksi ke Google Drive saat upload ${file.name}.`, true);
             }
-          } catch (err) {
-            showToast(`Gagal koneksi ke Google Drive saat upload ${file.name}.`, true);
+          } else {
+            const objectUrl = URL.createObjectURL(file);
+            rec.files[key].push({
+              id: "doc-" + Math.random().toString(36).slice(2, 9),
+              name: finalName,
+              label,
+              url: objectUrl,
+              time: timeStr
+            });
           }
-        } else {
-          const objectUrl = URL.createObjectURL(file);
-          rec.files[key].push({
-            id: "doc-" + Math.random().toString(36).slice(2, 9),
-            name: finalName,
-            label,
-            url: objectUrl,
-            time: timeStr
-          });
         }
-      }
 
-      if (labelInput) labelInput.value = "";
-      renderOpdModalBody();
-      renderVariabelList();
-      updateOpdSummary();
-      await syncStateToCloud();
-      showToast(`${fileList.length} file berhasil diunggah ke Tingkat ${romawi}. Tingkat berikutnya kini terbuka!`);
+        if (labelInput) labelInput.value = "";
+        renderOpdModalBody();
+        renderVariabelList();
+        updateOpdSummary();
+        await syncSingleOpdToCloud(opdId);
+        showToast(`${fileList.length} file berhasil diunggah ke Tingkat ${romawi} & disinkronkan ke seluruh user.`);
+      } finally {
+        appState.isSyncing = false;
+      }
     }
 
     async function deleteFile(varNo, romawi, fileId) {
@@ -1409,23 +1608,28 @@
       const rec = appState.records[opdId];
       const key = `${varNo}-${romawi}`;
 
-      if (isCloudConnected()) {
-        try {
-          await fetch(GAS_WEB_APP_URL, {
-            method: "POST",
-            body: JSON.stringify({ action: "delete", fileId })
-          });
-        } catch (err) {
-          console.warn("Gagal menghapus di server:", err);
+      appState.isSyncing = true;
+      try {
+        if (isCloudConnected()) {
+          try {
+            await fetch(GAS_WEB_APP_URL, {
+              method: "POST",
+              body: JSON.stringify({ action: "delete", fileId })
+            });
+          } catch (err) {
+            console.warn("Gagal menghapus di server:", err);
+          }
         }
-      }
 
-      rec.files[key] = (rec.files[key] || []).filter((f) => f.id !== fileId);
-      renderOpdModalBody();
-      renderVariabelList();
-      updateOpdSummary();
-      await syncStateToCloud();
-      showToast("File dihapus dari folder Drive. Status kematangan bertingkat diperbarui.");
+        rec.files[key] = (rec.files[key] || []).filter((f) => f.id !== fileId);
+        renderOpdModalBody();
+        renderVariabelList();
+        updateOpdSummary();
+        await syncSingleOpdToCloud(opdId);
+        showToast("File dihapus dari folder Drive. Status kematangan bertingkat diperbarui.");
+      } finally {
+        appState.isSyncing = false;
+      }
     }
 
     async function simpanRekapOPD() {
@@ -1684,7 +1888,7 @@
       renderVariabelList();
       updateOpdSummary();
       renderAdminMasterCards();
-      await syncStateToCloud();
+      await syncMasterToCloud();
       showToast(`Nama Variabel, Penjelasan & Bukti Dukung ${varObj.kode} berhasil diperbarui.`);
     }
 
@@ -1701,13 +1905,23 @@
       updateDriveSyncBadge();
     }
 
-    function updateDriveSyncBadge() {
+    function updateDriveSyncBadge(lastSyncLabel) {
       const connected = isCloudConnected();
       const sidebarStatus = document.getElementById("sidebar-drive-status");
+      const sidebarDot = document.getElementById("sidebar-drive-dot");
+      const sidebarLastSync = document.getElementById("sidebar-last-sync");
       const gdriveStatusText = document.getElementById("gdrive-connection-status-text");
 
       if (sidebarStatus) {
-        sidebarStatus.textContent = connected ? "Drive Sync Active" : "Mode Simulasi Lokal";
+        sidebarStatus.textContent = connected ? "Live Cloud Sync Aktif" : "Mode Simulasi Lokal";
+      }
+      if (sidebarDot) {
+        sidebarDot.className = connected
+          ? "w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+          : "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+      }
+      if (sidebarLastSync && lastSyncLabel) {
+        sidebarLastSync.textContent = lastSyncLabel;
       }
       if (gdriveStatusText) {
         gdriveStatusText.textContent = connected
@@ -1726,11 +1940,11 @@
       GAS_WEB_APP_URL = url;
       localStorage.setItem("KOD_REMBANG_GAS_URL", url);
       updateDriveSyncBadge();
-      showToast(
-        url
-          ? "URL Google Apps Script disimpan. Klik 'Push Sinkronisasi' atau 'Pull Data dari Drive'."
-          : "URL dikosongkan. Sistem kembali ke mode lokal."
-      );
+      if (url) {
+        await manualPullFromGdrive();
+      } else {
+        showToast("URL dikosongkan. Sistem kembali ke mode lokal.");
+      }
     }
 
     async function manualPushToGdrive() {
@@ -1742,20 +1956,55 @@
       showToast("Seluruh data penilaian, master variabel & tautan eviden berhasil dikirim ke Google Drive/Sheets.");
     }
 
-    async function manualPullFromGdrive() {
+    async function manualPullFromGdrive(silent = false) {
       if (!isCloudConnected()) {
-        showToast("Masukkan & simpan URL Google Apps Script (/exec) terlebih dahulu.", true);
+        if (!silent) showToast("Masukkan & simpan URL Google Apps Script (/exec) terlebih dahulu.", true);
         return;
       }
-      await loadStateFromCloud();
-      renderVariabelList();
-      updateOpdSummary();
-      renderMonitoringTable();
-      if (appState.adminUnlocked) {
-        renderAdminMatrix();
-        renderAdminMasterCards();
+      if (appState.isSyncing) return;
+      appState.isSyncing = true;
+      try {
+        await loadStateFromCloud();
+        const currentOpd = appState.records[appState.selectedOpdId];
+        if (currentOpd) {
+          const picNamaEl = document.getElementById("pic-nama");
+          const picWaEl = document.getElementById("pic-wa");
+          if (picNamaEl && document.activeElement !== picNamaEl) picNamaEl.value = currentOpd.picNama || "";
+          if (picWaEl && document.activeElement !== picWaEl) picWaEl.value = currentOpd.picWa || "";
+        }
+        renderVariabelList();
+        updateOpdSummary();
+        renderMonitoringTable();
+        if (!document.getElementById("opd-variabel-modal").classList.contains("hidden")) {
+          renderOpdModalBody();
+        }
+        if (appState.adminUnlocked) {
+          renderAdminMatrix();
+          renderAdminMasterCards();
+        }
+        const now = new Date();
+        const jam = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+        updateDriveSyncBadge(`Tersinkron pukul ${jam}`);
+        if (!silent) showToast("Data terbaru berhasil dimuat dari Google Drive / Google Sheets.");
+      } finally {
+        appState.isSyncing = false;
       }
-      showToast("Data terbaru berhasil dimuat dari Google Drive / Google Sheets.");
+    }
+
+    function copyGasTemplateCode() {
+      const codeEl = document.getElementById("gas-template-code");
+      if (!codeEl) return;
+      const textArea = document.createElement("textarea");
+      textArea.value = codeEl.textContent;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("Kode template Google Apps Script berhasil disalin ke clipboard.");
+      } catch (err) {
+        showToast("Gagal menyalin otomatis. Silakan salin manual dari kotak kode.", true);
+      }
+      document.body.removeChild(textArea);
     }
 
     // =========================================================================
@@ -1885,7 +2134,7 @@
       openVerifikasiModal(opdId);
       renderAdminMatrix();
       renderMonitoringTable();
-      await syncStateToCloud();
+      await syncSingleOpdToCloud(opdId);
       showToast(`Skor sah Variabel ${varNo} ditetapkan menjadi ${skor}.`);
     }
 
@@ -2021,8 +2270,50 @@
     }
 
     // =========================================================================
-    // SINKRONISASI CLOUD (GOOGLE APPS SCRIPT & SHEETS) + INISIALISASI
+    // SINKRONISASI CLOUD PER-OPD & MASTER (MULTI-USER REAL-TIME)
     // =========================================================================
+    async function syncSingleOpdToCloud(opdId) {
+      if (!isCloudConnected() || !appState.records[opdId]) return;
+      try {
+        await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "saveOpdRecord",
+            opdId,
+            record: appState.records[opdId]
+          })
+        });
+      } catch (err) {
+        console.warn("Sinkronisasi record OPD gagal:", err);
+      }
+    }
+
+    async function syncMasterToCloud() {
+      if (!isCloudConnected()) return;
+      try {
+        await fetch(GAS_WEB_APP_URL, {
+          method: "POST",
+          body: JSON.stringify({
+            action: "saveMaster",
+            master: {
+              adminPenjelasanVariabel: appState.adminPenjelasanVariabel,
+              instrumenCustom: INSTRUMEN_KOD.map((v) => ({
+                no: v.no,
+                judul: v.judul,
+                tingkatan: v.tingkatan.map((t) => ({
+                  romawi: t.romawi,
+                  dataDukung: t.dataDukung,
+                  tanpaDokumen: !!t.tanpaDokumen
+                }))
+              }))
+            }
+          })
+        });
+      } catch (err) {
+        console.warn("Sinkronisasi master instrumen gagal:", err);
+      }
+    }
+
     async function syncStateToCloud() {
       if (!isCloudConnected()) return;
       try {
@@ -2053,7 +2344,7 @@
     async function loadStateFromCloud() {
       if (!isCloudConnected()) return;
       try {
-        const res = await fetch(GAS_WEB_APP_URL);
+        const res = await fetch(GAS_WEB_APP_URL + "?t=" + Date.now());
         const json = await res.json();
         if (json.status === "success" && json.data) {
           if (json.data.records) {
@@ -2088,7 +2379,7 @@
           }
         }
       } catch (err) {
-        console.warn("Gagal memuat state awal dari Google Drive/Sheets:", err);
+        console.warn("Gagal memuat state dari Google Drive/Sheets:", err);
       }
     }
 
@@ -2111,11 +2402,18 @@
       updateAdminAuthUI();
       updateDriveSyncBadge();
       if (isCloudConnected()) {
-        await loadStateFromCloud();
+        await manualPullFromGdrive(true);
       }
       selectOpd("opd-01");
       renderMonitoringTable();
       lucide.createIcons();
+
+      // Auto-sync setiap 15 detik agar perubahan dokumen & skor dari OPD lain otomatis ter-update
+      setInterval(() => {
+        if (isCloudConnected() && !document.hidden) {
+          manualPullFromGdrive(true);
+        }
+      }, 15000);
     };
   </script>
 </body>
