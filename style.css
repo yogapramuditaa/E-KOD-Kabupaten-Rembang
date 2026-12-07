@@ -1,0 +1,112 @@
+/* ===== TEMA UI: REMBANG MARITIM ===== */
+body {
+  background:
+    radial-gradient(1100px 480px at 88% -8%, rgba(13,148,136,.13), transparent 60%),
+    radial-gradient(900px 480px at -8% 12%, rgba(30,64,175,.10), transparent 60%),
+    #eef3f8 !important;
+  background-attachment: fixed !important;
+}
+
+/* Sidebar */
+#app-sidebar {
+  background: linear-gradient(180deg, #071a33 0%, #0b2a4f 58%, #0a3b4a 100%) !important;
+  border-right: 1px solid rgba(255,255,255,.06) !important;
+}
+#app-sidebar nav button { transition: all .18s ease; }
+#app-sidebar nav button:hover { transform: translateX(3px); }
+#app-sidebar nav button.bg-blue-600 {
+  background: linear-gradient(135deg, #0d9488, #0ea5e9) !important;
+  box-shadow: 0 8px 20px -8px rgba(14,165,233,.7) !important;
+}
+
+/* Header kaca */
+body header.sticky {
+  background: rgba(255,255,255,.82) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(148,163,184,.25) !important;
+}
+
+/* Animasi pindah halaman */
+body main:not(.hidden) { animation: kodFadeUp .35s ease both; }
+@keyframes kodFadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* Hero OPD aktif */
+body #view-opd > section:first-child {
+  background: linear-gradient(120deg, #071a33 0%, #0b3a5c 55%, #0f766e 100%) !important;
+  border: 1px solid rgba(255,255,255,.08) !important;
+  box-shadow: 0 24px 48px -24px rgba(7,26,51,.55) !important;
+}
+body #view-opd > section:first-child::before,
+body #view-opd > section:first-child::after {
+  content: ""; position: absolute; border-radius: 9999px; pointer-events: none;
+}
+body #view-opd > section:first-child::before {
+  width: 320px; height: 320px; right: -80px; top: -140px;
+  background: radial-gradient(circle, rgba(245,183,59,.28), transparent 65%);
+}
+body #view-opd > section:first-child::after {
+  width: 260px; height: 260px; left: 30%; bottom: -160px;
+  background: radial-gradient(circle, rgba(45,212,191,.22), transparent 65%);
+}
+
+/* Kartu */
+body main section.bg-white,
+body main .bg-white.rounded-2xl {
+  border-color: rgba(148,163,184,.28) !important;
+  box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 14px 30px -18px rgba(15,23,42,.18) !important;
+}
+body #view-monitoring .grid > div { transition: transform .2s ease, box-shadow .2s ease; }
+body #view-monitoring .grid > div:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 34px -18px rgba(15,23,42,.28) !important;
+}
+
+/* Tabel */
+body thead.bg-slate-50 { background: linear-gradient(180deg, #f8fafc, #eef2f7) !important; }
+body thead.bg-slate-900 { background: linear-gradient(135deg, #071a33, #0b3a5c) !important; }
+body tbody tr:nth-child(even) { background: rgba(241,245,249,.55); }
+body tbody tr { transition: background .15s ease; }
+body tbody tr:hover { background: rgba(13,148,136,.07) !important; }
+
+/* Tombol */
+body main button, body .fixed button { transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+body main button:hover:not(:disabled) { transform: translateY(-1px); filter: brightness(1.06); }
+body main button:active:not(:disabled) { transform: translateY(0); }
+body button.bg-emerald-700 { background: linear-gradient(135deg, #059669, #0d9488) !important; }
+body button.bg-blue-900, body button.bg-blue-800, body button.bg-blue-700, body button.bg-blue-600 {
+  background-image: linear-gradient(135deg, #1d4ed8, #0b3a5c);
+}
+body button.bg-indigo-700 { background: linear-gradient(135deg, #0d9488, #0f766e) !important; }  /* sudah ada eviden */
+body button.bg-rose-800   { background: linear-gradient(135deg, #e11d48, #be123c) !important; }  /* belum ada eviden */
+body button.bg-amber-600, body button.bg-amber-700 { background-image: linear-gradient(135deg, #f59e0b, #d97706); }
+
+/* Input & pilihan OPD */
+body input:focus, body select:focus, body textarea:focus {
+  border-color: #0d9488 !important;
+  box-shadow: 0 0 0 4px rgba(13,148,136,.16) !important;
+}
+body #opd-select {
+  border-color: #0d9488 !important;
+  background: linear-gradient(180deg, #f0fdfa, #ecfeff) !important;
+  color: #0b2a4f !important;
+}
+
+/* Modal */
+body .fixed.inset-0.z-50 { backdrop-filter: blur(6px); }
+body .fixed.inset-0.z-50 > div { animation: kodPop .24s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes kodPop { from { opacity: 0; transform: translateY(14px) scale(.97); } to { opacity: 1; transform: none; } }
+
+/* Progress skor */
+.kod-progress {
+  height: 10px; border-radius: 9999px; background: #e2e8f0; overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(15,23,42,.1);
+}
+.kod-progress > div {
+  height: 100%; width: 0; border-radius: inherit;
+  transition: width .6s cubic-bezier(.2,.8,.2,1), background .3s ease;
+}
+
+/* Toast & scrollbar */
+body #toast { border-left: 4px solid #f5b73b; box-shadow: 0 18px 40px -12px rgba(7,26,51,.5) !important; }
+.custom-scroll::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #94a3b8, #64748b); }
