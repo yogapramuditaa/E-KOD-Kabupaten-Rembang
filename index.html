@@ -813,205 +813,201 @@ function jsonOut(obj) {
 
   <script>
     // =========================================================================
-    // KONFIGURASI UTAMA & DATA MASTER (40 OPD & 11 VARIABEL KOD REMBANG 2026)
+    // KONFIGURASI GOOGLE APPS SCRIPT & KONSTANTA SISTEM
     // =========================================================================
     const DEFAULT_GAS_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbwvnKF6DPIqyDITe2IbrOcQrNJMLk_16F00BckFCVC05iMk5v5OKUampa3AGY-9Xqg/exec";
     const STORAGE_KEY_GAS_URL = "KOD_REMBANG_GAS_URL";
-    const STORAGE_KEY_STATE = "KOD_REMBANG_2026_STATE_V1";
+    const STORAGE_KEY_STATE = "KOD_REMBANG_STATE_2026";
     const ADMIN_PIN_CODE = "1234";
 
-    (function captureUrlParamGas() {
-      try {
-        const params = new URLSearchParams(window.location.search);
-        const gasParam = params.get("gas");
-        if (gasParam && gasParam.startsWith("https://script.google.com/")) {
-          localStorage.setItem(STORAGE_KEY_GAS_URL, gasParam.trim());
-        }
-      } catch (e) {}
-    })();
-
-    let GAS_WEB_APP_URL = (DEFAULT_GAS_WEB_APP_URL || localStorage.getItem(STORAGE_KEY_GAS_URL) || "").trim();
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramGasUrl = urlParams.get("gas");
+    if (paramGasUrl && paramGasUrl.startsWith("https://script.google.com/")) {
+      localStorage.setItem(STORAGE_KEY_GAS_URL, paramGasUrl);
+    }
+    let GAS_WEB_APP_URL = localStorage.getItem(STORAGE_KEY_GAS_URL) || DEFAULT_GAS_WEB_APP_URL || "";
 
     const DAFTAR_OPD_REMBANG = [
-      { id: "opd_01", nama: "1. DINAS PENDIDIKAN, PEMUDA DAN OLAHRAGA KAB. REMBANG", folder: "1. DINDIKPORA KAB REMBANG" },
-      { id: "opd_02", nama: "2. DINAS KESEHATAN KAB. REMBANG", folder: "2. DINKES KAB REMBANG" },
-      { id: "opd_03", nama: "3. RSUD dr. R. SOETRASNO REMBANG", folder: "3. RSUD DR R SOETRASNO REMBANG" },
-      { id: "opd_04", nama: "4. DINAS PEKERJAAN UMUM DAN PENATAAN RUANG KAB. REMBANG", folder: "4. DPUPR KAB REMBANG" },
-      { id: "opd_05", nama: "5. DINAS PERUMAHAN DAN KAWASAN PERMUKIMAN KAB. REMBANG", folder: "5. DINPERKIM KAB REMBANG" },
-      { id: "opd_06", nama: "6. SATUAN POLISI PAMONG PRAJA KAB. REMBANG", folder: "6. SATPOL PP KAB REMBANG" },
-      { id: "opd_07", nama: "7. BADAN PENANGGULANGAN BENCANA DAERAH KAB. REMBANG", folder: "7. BPBD KAB REMBANG" },
-      { id: "opd_08", nama: "8. DINAS SOSIAL, PEMBERDAYAAN PEREMPUAN DAN KB KAB. REMBANG", folder: "8. DINSOSPPKB KAB REMBANG" },
-      { id: "opd_09", nama: "9. DINAS PERINDUSTRIAN DAN TENAGA KERJA KAB. REMBANG", folder: "9. DINPERINNAKER KAB REMBANG" },
-      { id: "opd_10", nama: "10. DINAS LINGKUNGAN HIDUP KAB. REMBANG", folder: "10. DLH KAB REMBANG" },
-      { id: "opd_11", nama: "11. DINAS KEPENDUDUKAN DAN PENCATATAN SIPIL KAB. REMBANG", folder: "11. DINDUKCAPIL KAB REMBANG" },
-      { id: "opd_12", nama: "12. DINAS PEMBERDAYAAN MASYARAKAT DAN DESA KAB. REMBANG", folder: "12. DINPERMADES KAB REMBANG" },
-      { id: "opd_13", nama: "13. DINAS PERHUBUNGAN KAB. REMBANG", folder: "13. DINHUB KAB REMBANG" },
-      { id: "opd_14", nama: "14. DINAS KOMUNIKASI DAN INFORMATIKA KAB. REMBANG", folder: "14. DINKOMINFO KAB REMBANG" },
-      { id: "opd_15", nama: "15. DINAS PENANAMAN MODAL DAN PTSP KAB. REMBANG", folder: "15. DPMPTSP KAB REMBANG" },
-      { id: "opd_16", nama: "16. DINAS KEBUDAYAAN DAN PARIWISATA KAB. REMBANG", folder: "16. DINBUDPAR KAB REMBANG" },
-      { id: "opd_17", nama: "17. DINAS KEARSIPAN DAN PERPUSTAKAAN KAB. REMBANG", folder: "17. DINARPUS KAB REMBANG" },
-      { id: "opd_18", nama: "18. DINAS KELAUTAN DAN PERIKANAN KAB. REMBANG", folder: "18. DINLUTKAN KAB REMBANG" },
-      { id: "opd_19", nama: "19. DINAS PERTANIAN DAN PANGAN KAB. REMBANG", folder: "19. DINTANPAN KAB REMBANG" },
-      { id: "opd_20", nama: "20. SEKRETARIAT DAERAH KABUPATEN REMBANG", folder: "20. SEKRETARIAT DAERAH KAB REMBANG" },
-      { id: "opd_21", nama: "21. SEKRETARIAT DPRD KAB. REMBANG", folder: "21. SEKRETARIAT DPRD KAB REMBANG" },
-      { id: "opd_22", nama: "22. INSPEKTORAT DAERAH KAB. REMBANG", folder: "22. INSPEKTORAT DAERAH KAB REMBANG" },
-      { id: "opd_23", nama: "23. BADAN PERENCANAAN PEMBANGUNAN DAERAH KAB. REMBANG", folder: "23. BAPPEDA KAB REMBANG" },
-      { id: "opd_24", nama: "24. BADAN PENDAPATAN, PENGELOLAAN KEUANGAN DAN ASET DAERAH", folder: "24. BPPKAD KAB REMBANG" },
-      { id: "opd_25", nama: "25. BADAN KEPEGAWAIAN DAERAH KAB. REMBANG", folder: "25. BKD KAB REMBANG" },
-      { id: "opd_26", nama: "26. BADAN KESATUAN BANGSA DAN POLITIK KAB. REMBANG", folder: "26. BAKESBANGPOL KAB REMBANG" },
-      { id: "opd_27", nama: "27. KECAMATAN REMBANG", folder: "27. KECAMATAN REMBANG" },
-      { id: "opd_28", nama: "28. KECAMATAN LASEM", folder: "28. KECAMATAN LASEM" },
-      { id: "opd_29", nama: "29. KECAMATAN PAMOTAN", folder: "29. KECAMATAN PAMOTAN" },
-      { id: "opd_30", nama: "30. KECAMATAN SULANG", folder: "30. KECAMATAN SULANG" },
-      { id: "opd_31", nama: "31. KECAMATAN KALIORI", folder: "31. KECAMATAN KALIORI" },
-      { id: "opd_32", nama: "32. KECAMATAN SUMBER", folder: "32. KECAMATAN SUMBER" },
-      { id: "opd_33", nama: "33. KECAMATAN BULU", folder: "33. KECAMATAN BULU" },
-      { id: "opd_34", nama: "34. KECAMATAN GUNEM", folder: "34. KECAMATAN GUNEM" },
-      { id: "opd_35", nama: "35. KECAMATAN SALE", folder: "35. KECAMATAN SALE" },
-      { id: "opd_36", nama: "36. KECAMATAN SEDAN", folder: "36. KECAMATAN SEDAN" },
-      { id: "opd_37", nama: "37. KECAMATAN SARANG", folder: "37. KECAMATAN SARANG" },
-      { id: "opd_38", nama: "38. KECAMATAN KRAGAN", folder: "38. KECAMATAN KRAGAN" },
-      { id: "opd_39", nama: "39. KECAMATAN SLUKE", folder: "39. KECAMATAN SLUKE" },
-      { id: "opd_40", nama: "40. KECAMATAN PANCUR", folder: "40. KECAMATAN PANCUR" }
+      { no: 1, id: "opd-01", nama: "Dinas Pendidikan, Pemuda dan Olahraga Kabupaten Rembang", folder: "1. DINDIKPORA KAB REMBANG" },
+      { no: 2, id: "opd-02", nama: "Dinas Kesehatan Kabupaten Rembang", folder: "2. DINAS KESEHATAN KAB REMBANG" },
+      { no: 3, id: "opd-03", nama: "Dinas Pekerjaan Umum dan Penataan Ruang Kabupaten Rembang", folder: "3. DPUTARU KAB REMBANG" },
+      { no: 4, id: "opd-04", nama: "Dinas Perumahan dan Kawasan Permukiman Kabupaten Rembang", folder: "4. DPKP KAB REMBANG" },
+      { no: 5, id: "opd-05", nama: "Satuan Polisi Pamong Praja Kabupaten Rembang", folder: "5. SATPOL PP KAB REMBANG" },
+      { no: 6, id: "opd-06", nama: "Badan Penanggulangan Bencana Daerah Kabupaten Rembang", folder: "6. BPBD KAB REMBANG" },
+      { no: 7, id: "opd-07", nama: "Dinas Sosial, Pemberdayaan Perempuan dan Keluarga Berencana Kabupaten Rembang", folder: "7. DINSOSPPKB KAB REMBANG" },
+      { no: 8, id: "opd-08", nama: "Dinas Pertanian dan Pangan Kabupaten Rembang", folder: "8. DINTANPAN KAB REMBANG" },
+      { no: 9, id: "opd-09", nama: "Dinas Lingkungan Hidup Kabupaten Rembang", folder: "9. DLH KAB REMBANG" },
+      { no: 10, id: "opd-10", nama: "Dinas Kependudukan dan Pencatatan Sipil Kabupaten Rembang", folder: "10. DINDUKCAPIL KAB REMBANG" },
+      { no: 11, id: "opd-11", nama: "Dinas Pemberdayaan Masyarakat dan Desa Kabupaten Rembang", folder: "11. DINPERMADES KAB REMBANG" },
+      { no: 12, id: "opd-12", nama: "Dinas Perhubungan Kabupaten Rembang", folder: "12. DINHUB KAB REMBANG" },
+      { no: 13, id: "opd-13", nama: "Dinas Komunikasi dan Informatika Kabupaten Rembang", folder: "13. DINKOMINFO KAB REMBANG" },
+      { no: 14, id: "opd-14", nama: "Dinas Penanaman Modal, Pelayanan Terpadu Satu Pintu Kabupaten Rembang", folder: "14. DPMPTSP KAB REMBANG" },
+      { no: 15, id: "opd-15", nama: "Dinas Kebudayaan dan Pariwisata Kabupaten Rembang", folder: "15. DINBUDPAR KAB REMBANG" },
+      { no: 16, id: "opd-16", nama: "Dinas Kearsipan dan Perpustakaan Kabupaten Rembang", folder: "16. DINARPUS KAB REMBANG" },
+      { no: 17, id: "opd-17", nama: "Dinas Kelautan dan Perikanan Kabupaten Rembang", folder: "17. DINLUTKAN KAB REMBANG" },
+      { no: 18, id: "opd-18", nama: "Dinas Perdagangan dan Koperasi, Usaha Kecil dan Menengah Kabupaten Rembang", folder: "18. DINDAGKOPUKM KAB REMBANG" },
+      { no: 19, id: "opd-19", nama: "Dinas Perindustrian dan Tenaga Kerja Kabupaten Rembang", folder: "19. DINPERINAKER KAB REMBANG" },
+      { no: 20, id: "opd-20", nama: "Sekretariat Daerah Kabupaten Rembang", folder: "20. SEKRETARIAT DAERAH KAB REMBANG" },
+      { no: 21, id: "opd-21", nama: "Sekretariat DPRD Kabupaten Rembang", folder: "21. SEKRETARIAT DPRD KAB REMBANG" },
+      { no: 22, id: "opd-22", nama: "Badan Perencanaan Pembangunan Daerah Kabupaten Rembang", folder: "22. BAPPEDA KAB REMBANG" },
+      { no: 23, id: "opd-23", nama: "Badan Pendapatan, Pengelolaan Keuangan dan Aset Daerah Kabupaten Rembang", folder: "23. BPPKAD KAB REMBANG" },
+      { no: 24, id: "opd-24", nama: "Badan Kepegawaian Daerah Kabupaten Rembang", folder: "24. BKD KAB REMBANG" },
+      { no: 25, id: "opd-25", nama: "Inspektorat Daerah Kabupaten Rembang", folder: "25. INSPEKTORAT KAB REMBANG" },
+      { no: 26, id: "opd-26", nama: "Kecamatan Rembang", folder: "26. KECAMATAN REMBANG" },
+      { no: 27, id: "opd-27", nama: "Kecamatan Kaliori", folder: "27. KECAMATAN KALIORI" },
+      { no: 28, id: "opd-28", nama: "Kecamatan Sulang", folder: "28. KECAMATAN SULANG" },
+      { no: 29, id: "opd-29", nama: "Kecamatan Sumber", folder: "29. KECAMATAN SUMBER" },
+      { no: 30, id: "opd-30", nama: "Kecamatan Bulu", folder: "30. KECAMATAN BULU" },
+      { no: 31, id: "opd-31", nama: "Kecamatan Lasem", folder: "31. KECAMATAN LASEM" },
+      { no: 32, id: "opd-32", nama: "Kecamatan Pancur", folder: "32. KECAMATAN PANCUR" },
+      { no: 33, id: "opd-33", nama: "Kecamatan Sluke", folder: "33. KECAMATAN SLUKE" },
+      { no: 34, id: "opd-34", nama: "Kecamatan Pamotan", folder: "34. KECAMATAN PAMOTAN" },
+      { no: 35, id: "opd-35", nama: "Kecamatan Gunem", folder: "35. KECAMATAN GUNEM" },
+      { no: 36, id: "opd-36", nama: "Kecamatan Sale", folder: "36. KECAMATAN SALE" },
+      { no: 37, id: "opd-37", nama: "Kecamatan Kragan", folder: "37. KECAMATAN KRAGAN" },
+      { no: 38, id: "opd-38", nama: "Kecamatan Sedan", folder: "38. KECAMATAN SEDAN" },
+      { no: 39, id: "opd-39", nama: "Kecamatan Sarang", folder: "39. KECAMATAN SARANG" },
+      { no: 40, id: "opd-40", nama: "Badan Kesatuan Bangsa dan Politik Kabupaten Rembang", folder: "40. BAKESBANGPOL KAB REMBANG" }
     ];
 
     const INSTRUMEN_KOD = [
       {
         no: 1, kode: "VARIABEL I", judul: "PERENCANAAN PEMBANGUNAN DAERAH",
-        penjelasanDefault: "Mengukur tingkat kematangan penyusunan dokumen perencanaan perangkat daerah (Renstra/Renja/RKA) serta keterpaduan indikator kinerja berbasis hasil (outcome) dan aplikasi e-planning.",
         tingkatan: [
-          { romawi: "I", judul: "Tanpa kriteria terukur", indikator: "Penentuan kegiatan yang diprioritaskan dalam dokumen perencanaan tahunan (Renja/RKPD) dilakukan tanpa ada kriteria yang terukur.", dataDukung: "Dokumen Renja dan RKA" },
-          { romawi: "II", judul: "Analisis keterkaitan hasil", indikator: "Penentuan kegiatan dalam dokumen rencana tahunan dilakukan berdasarkan analisis terhadap hasil (outcome) yang akan dicapai.", dataDukung: "Dokumen Rancangan awal Renja dan RKA Berbasis Sub Kegiatan" },
-          { romawi: "III", judul: "Prioritas berbasis target Renstra", indikator: "Penentuan prioritas kegiatan dilengkapi dengan analisis kemanfaatan serta kesesuaian target jangka menengah (Renstra).", dataDukung: "Dokumen Renstra, Renja, dan RKA yang selaras" },
-          { romawi: "IV", judul: "Evaluasi capaian periodik", indikator: "Perencanaan tahunan dievaluasi secara berkala berbasis capaian kinerja dan dampak program periode sebelumnya.", dataDukung: "Laporan Evaluasi Renja / LKjIP & RKA Perubahan" },
-          { romawi: "V", judul: "Terintegrasi sistem digital", indikator: "Seluruh siklus perencanaan dan penganggaran terintegrasi secara elektronik dan terukur secara real-time.", dataDukung: "Dokumen screenshot aplikasi SIPD / e-Planning dan manual aplikasi" }
+          { romawi: "I", judul: "Tanpa kriteria terukur", indikator: "Penentuan kegiatan prioritas dilakukan tanpa kriteria terukur.", dataDukung: "Dokumen Renja dan RKA" },
+          { romawi: "II", judul: "Analisis hasil kegiatan", indikator: "Penentuan kegiatan berdasarkan analisis terhadap hasil (outcome).", dataDukung: "Dokumen Rancangan awal Renja dan RKA Berbasis Sub Sub Kegiatan" },
+          { romawi: "III", judul: "Analisis ketercapaian output ke outcome", indikator: "Berdasarkan analisis hasil dan kemampuan menghasilkan outcome.", dataDukung: "Dokumen Renja berbasis Renstra (kegiatan setahun ada di Renstra)" },
+          { romawi: "IV", judul: "Analisis komparasi alternatif", indikator: "Membandingkan hasil (outcome) antar alternatif kegiatan.", dataDukung: "Dokumen cascading / pohon kinerja (Tabel Bab 3, 4, dan 5 di Renstra)" },
+          { romawi: "V", judul: "Penerapan aplikasi e-planning", indikator: "Komparasi outcome antar alternatif dibantu teknologi informasi.", dataDukung: "Dokumen screen shot aplikasi e-planning dan manual aplikasi" }
         ]
       },
       {
-        no: 2, kode: "VARIABEL II", judul: "MONITORING DAN PENGENDALIAN PELAKSANAAN TUGAS PERANGKAT DAERAH",
-        penjelasanDefault: "Mengukur efektivitas pemantauan pelaksanaan program/kegiatan, pengendalian internal, serta tindak lanjut hambatan pelaksanaan tugas perangkat daerah.",
+        no: 2, kode: "VARIABEL II", judul: "MONITORING DAN PENGENDALIAN PELAKSANAAN TUGAS PERANGDA",
         tingkatan: [
-          { romawi: "I", judul: "Monitoring insidental", indikator: "Monitoring dan pengendalian pelaksanaan tugas dilakukan secara insidental tanpa jadwal dan instrumen baku.", dataDukung: "Notulen rapat / laporan pelaksanaan kegiatan" },
-          { romawi: "II", judul: "Monitoring berkala manual", indikator: "Monitoring dilaksanakan secara berkala (triwulanan) menggunakan format pelaporan standar.", dataDukung: "Laporan Realisasi Fisik dan Keuangan Triwulanan" },
-          { romawi: "III", judul: "Pengendalian berbasis indikator", indikator: "Monitoring mengukur kesesuaian progres fisik, keuangan, dan capaian indikator kinerja utama perangkat daerah.", dataDukung: "Dokumen Monev Kinerja Triwulanan & Rencana Aksi" },
-          { romawi: "IV", judul: "Tindak lanjut korektif terukur", indikator: "Hasil monitoring ditindaklanjuti dengan langkah korektif terdokumentasi untuk mengatasi deviasi target.", dataDukung: "Laporan Evaluasi Tindak Lanjut & SPIP Perangkat Daerah" },
-          { romawi: "V", judul: "Dashboard pengendalian real-time", indikator: "Sistem monitoring dan pengendalian terintegrasi secara digital sehingga pimpinan dapat memantau capaian setiap saat.", dataDukung: "Screenshot dashboard e-Monev / TEPRA & Laporan Evaluasi" }
+          { romawi: "I", judul: "Monitoring sederhana", indikator: "Monitoring dilakukan secara sederhana dan tidak terstruktur.", dataDukung: "Dokumen undangan, daftar hadir dan notulensi rapat monitoring" },
+          { romawi: "II", judul: "Monitoring terjadwal", indikator: "Monitoring berkala dengan fokus tertentu.", dataDukung: "Dokumen regulasi monitoring, hasil monitoring (realisasi fisik, keuangan, kinerja)" },
+          { romawi: "III", judul: "Kriteria penyimpangan terstandar", indikator: "Kriteria penyimpangan terstandarisasi pada setiap tahap kegiatan.", dataDukung: "Dokumen capaian realisasi fisik kegiatan <= -5% dilengkapi tindak lanjut" },
+          { romawi: "IV", judul: "Umpan balik terdokumentasi", indikator: "Diikuti umpan balik perbaikan terdokumentasi.", dataDukung: "Dokumen hasil tindak lanjut monitoring (telaah/laporan kepada Pimpinan)" },
+          { romawi: "V", judul: "Aplikasi e-controlling", indikator: "Sistematis, terstandarisasi didukung teknologi informasi berbasis internet.", dataDukung: "Dokumen screen shot aplikasi e-controlling dan manual aplikasi" }
         ]
       },
       {
         no: 3, kode: "VARIABEL III", judul: "PENJAMINAN MUTU LAYANAN PERANGKAT DAERAH",
-        penjelasanDefault: "Mengukur penerapan standar pelayanan publik, pengelolaan pengaduan masyarakat, survei kepuasan masyarakat (SKM), dan sertifikasi mutu layanan.",
         tingkatan: [
-          { romawi: "I", judul: "Standar pelayanan minimal", indikator: "Pelayanan dilaksanakan berdasarkan kebiasaan tanpa standar pelayanan yang ditetapkan secara formal.", dataDukung: "SK Standar Pelayanan (SP) / Maklumat Pelayanan" },
-          { romawi: "II", judul: "Penetapan Standar Pelayanan", indikator: "Perangkat daerah telah menetapkan Standar Pelayanan (SP) dan SOP untuk layanan utama.", dataDukung: "Dokumen Standar Pelayanan, SOP, dan Publikasi Layanan" },
-          { romawi: "III", judul: "Survei Kepuasan Masyarakat", indikator: "Dilaksanakan Survei Kepuasan Masyarakat (SKM) secara berkala serta tersedia kanal pengelolaan pengaduan.", dataDukung: "Laporan SKM & Rekapitulasi Pengelolaan Pengaduan (SP4N-LAPOR!)" },
-          { romawi: "IV", judul: "Tindak lanjut perbaikan layanan", indikator: "Hasil SKM dan pengaduan ditindaklanjuti menjadi rencana perbaikan mutu layanan secara berkelanjutan.", dataDukung: "Laporan Tindak Lanjut SKM & Inovasi Peningkatan Layanan" },
-          { romawi: "V", judul: "Sertifikasi / Penjaminan Mutu Eksternal", indikator: "Layanan perangkat daerah memperoleh pengakuan/sertifikasi mutu eksternal atau predikat pelayanan prima.", dataDukung: "Sertifikat ISO / Piagam Penghargaan Pelayanan Publik / Hasil Pemantauan KemenPANRB" }
+          { romawi: "I", judul: "Tanpa penjaminan mutu", indikator: "Tidak ada penjaminan mutu atas produk dan proses kerja.", dataDukung: "Surat keterangan / pernyataan kondisi awal layanan" },
+          { romawi: "II", judul: "Berkala tanpa standar", indikator: "Dilakukan berkala namun belum mempunyai standar mutu.", dataDukung: "Dokumen paraf pelaksanaan tugas/kegiatan, telaah staf, rapat teknis internal" },
+          { romawi: "III", judul: "Internal berstandar", indikator: "Mutu produk/proses distandarisasi dan diuji internal berkala.", dataDukung: "Dokumen SPP, SOP, rapat teknis internal, hasil evaluasi, second opinion ahli" },
+          { romawi: "IV", judul: "Eksternal bersertifikat", indikator: "Diukur/diuji secara berkala oleh tenaga bersertifikat.", dataDukung: "Dokumen sistem penjaminan mutu (ISO / SMM / Akreditasi)" },
+          { romawi: "V", judul: "Aplikasi terintegrasi", indikator: "Terstandarisasi oleh tenaga ahli bersertifikat berbasis internet.", dataDukung: "Dokumen screen shot aplikasi penjaminan mutu dan manual aplikasi" }
         ]
       },
       {
         no: 4, kode: "VARIABEL IV", judul: "STANDAR OPERASIONAL PROSEDUR (SOP) PELAYANAN PERANGKAT DAERAH",
-        penjelasanDefault: "Mengukur ketersediaan, kelengkapan, sosialisasi, evaluasi, dan pemanfaatan SOP Administrasi Pemerintahan (SOP AP) di lingkungan perangkat daerah.",
         tingkatan: [
-          { romawi: "I", judul: "SOP belum lengkap", indikator: "Sebagian proses bisnis utama belum memiliki dokumen SOP yang ditetapkan kepala perangkat daerah.", dataDukung: "Daftar inventarisasi SOP yang ada" },
-          { romawi: "II", judul: "Penetapan SOP AP", indikator: "SOP telah disusun sesuai format PermenPANRB dan ditetapkan oleh pimpinan perangkat daerah.", dataDukung: "SK Penetapan SOP & Dokumen Peta Proses Bisnis / SOP AP" },
-          { romawi: "III", judul: "Sosialisasi & penerapan SOP", indikator: "SOP disosialisasikan kepada seluruh pelaksana dan dipajang/diakses mudah pada unit layanan.", dataDukung: "Dokumentasi sosialisasi SOP & bukti penerapan di unit kerja" },
-          { romawi: "IV", judul: "Monitoring & evaluasi SOP", indikator: "Dilakukan evaluasi kepatuhan pelaksanaan SOP secara berkala minimal 1 kali setahun.", dataDukung: "Laporan Hasil Monitoring & Evaluasi Penerapan SOP" },
-          { romawi: "V", judul: "Reviu & digitalisasi SOP", indikator: "SOP dimutakhirkan sesuai dinamika regulasi dan terintegrasi dalam alur kerja digital.", dataDukung: "Dokumen SOP Revisi Terbaru & Integrasi Sistem Kerja Digital" }
+          { romawi: "I", judul: "Tanpa definisi SOP", indikator: "Tidak ada definisi resmi proses pelaksanaan pekerjaan.", dataDukung: "Inventarisasi proses kerja awal perangkat daerah" },
+          { romawi: "II", judul: "Dituangkan dalam SOP", indikator: "Proses organisasi sudah dituangkan dalam SOP.", dataDukung: "Dokumen daftar SOP yang sudah ditetapkan dan daftar SOP yang seharusnya ada" },
+          { romawi: "III", judul: "Evaluasi berkala SOP", indikator: "SOP telah dilakukan evaluasi berkala.", dataDukung: "Dokumen pemberitahuan evaluasi SOP, rapat evaluasi SOP, laporan hasil evaluasi" },
+          { romawi: "IV", judul: "Tindak lanjut revisi SOP", indikator: "Dilakukan tindak lanjut koreksi atau perbaikan SOP.", dataDukung: "Dokumen SOP yang direvisi, rekap SOP revisi, kesesuaian hasil monev" },
+          { romawi: "V", judul: "SOP elektronik berbasis TI", indikator: "Direvisi sesuai keluhan pelanggan didukung teknologi internet.", dataDukung: "Dokumen SOP Online, input pelanggan atas SOP, screen shot & manual SOP elektronik" }
         ]
       },
       {
         no: 5, kode: "VARIABEL V", judul: "PENDIDIKAN DAN PELATIHAN APARATUR",
-        penjelasanDefault: "Mengukur perencanaan pengembangan kompetensi ASN (HCDP), pemenuhan hak pengembangan kompetensi minimal 20 JP per tahun, dan evaluasi pasca-diklat.",
         tingkatan: [
-          { romawi: "I", judul: "Pengiriman diklat insidental", indikator: "Keikutsertaan pegawai dalam diklat hanya berdasarkan penawaran tanpa pemetaan kebutuhan kompetensi.", dataDukung: "Surat tugas / sertifikat diklat pegawai" },
-          { romawi: "II", judul: "Identifikasi kebutuhan diklat", indikator: "Dilakukan inventarisasi kesenjangan kompetensi dan usulan kebutuhan pengembangan kompetensi pegawai.", dataDukung: "Dokumen Analisis Kebutuhan Diklat (AKD) / Usulan HCDP" },
-          { romawi: "III", judul: "Rencana pengembangan terstruktur", indikator: "Tersedia rencana pengembangan kompetensi tahunan untuk memenuhi minimal 20 JP per ASN.", dataDukung: "Dokumen Rencana Pengembangan Kompetensi & Rekap JP Pegawai" },
-          { romawi: "IV", judul: "Evaluasi dampak diklat", indikator: "Dilakukan evaluasi peningkatan kinerja pegawai setelah mengikuti pendidikan dan pelatihan.", dataDukung: "Laporan Evaluasi Pasca-Diklat & Rencana Tindak Lanjut" },
-          { romawi: "V", judul: "Learning organization terintegrasi", indikator: "Pengembangan kompetensi terintegrasi dengan manajemen talenta dan berbagi pengetahuan internal.", dataDukung: "Dokumentasi Knowledge Sharing / Coaching / Rekap Pemenuhan >=20 JP" }
+          { romawi: "I", judul: "Tanpa rencana diklat", indikator: "Belum ada dokumen resmi rencana kebutuhan diklat.", dataDukung: "Data profil kepegawaian perangkat daerah" },
+          { romawi: "II", judul: "Rencana diklat parsial", indikator: "Tersusun secara parsial untuk jabatan tertentu.", dataDukung: "Dokumen rencana kebutuhan diklat parsial, nota dinas diklat, surat tugas diklat" },
+          { romawi: "III", judul: "Rencana diklat komprehensif", indikator: "Disusun untuk seluruh jabatan.", dataDukung: "Dokumen rencana kebutuhan diklat komprehensif seluruh jabatan dan anggaran" },
+          { romawi: "IV", judul: "Evaluasi reguler diklat", indikator: "Dievaluasi secara reguler dan dilaksanakan sesuai rencana.", dataDukung: "Dokumen monev diklat dan tingkat capaian diklat" },
+          { romawi: "V", judul: "Evaluasi outcome diklat", indikator: "Hasil (outcome) pengembangan pegawai dievaluasi sebagai umpan balik.", dataDukung: "Dokumen revisi rencana pengembangan diklat secara periodik sesuai AKD" }
         ]
       },
       {
         no: 6, kode: "VARIABEL VI", judul: "ANALISIS KEBIJAKAN DAN PEMECAHAN MASALAH TUGAS PERANGKAT DAERAH",
-        penjelasanDefault: "Mengukur kapasitas perangkat daerah dalam menyusun kajian kebijakan berbasis data/bukti (evidence-based policy) serta inovasi pemecahan masalah.",
         tingkatan: [
-          { romawi: "I", judul: "Penyelesaian masalah reaktif", indikator: "Pemecahan masalah operasional dilakukan secara reaktif tanpa kajian tertulis yang sistematis.", dataDukung: "Nota dinas / telaahan staf sederhana" },
-          { romawi: "II", judul: "Telaahan staf berbasis data", indikator: "Permasalahan strategis dianalisis melalui telaahan staf yang didukung data operasional perangkat daerah.", dataDukung: "Dokumen Telaahan Staf / Laporan Identifikasi Masalah" },
-          { romawi: "III", judul: "Kajian kebijakan terstruktur", indikator: "Tersedia naskah kajian kebijakan / policy brief dalam perumusan program strategis perangkat daerah.", dataDukung: "Dokumen Policy Brief / Naskah Akademik / Kajian Teknis" },
-          { romawi: "IV", judul: "Pelibatan pemangku kepentingan", indikator: "Analisis kebijakan melibatkan akademisi, komunitas, atau pemangku kepentingan terkait melalui FGD.", dataDukung: "Notulen FGD / Forum Konsultasi Publik & Rekomendasi Kebijakan" },
-          { romawi: "V", judul: "Evaluasi dampak kebijakan", indikator: "Rekomendasi kebijakan diimplementasikan dan dievaluasi dampaknya terhadap penyelesaian isu strategis daerah.", dataDukung: "Laporan Evaluasi Implementasi Kebijakan / Regulasi Daerah" }
+          { romawi: "I", judul: "Analisis sederhana", indikator: "Dilakukan sederhana dengan metode tidak terukur.", dataDukung: "Dokumen telaah staf dan hasil ratek internal" },
+          { romawi: "II", judul: "Tim internal OPD", indikator: "Dilakukan oleh tim internal perangkat daerah.", dataDukung: "Dokumen SK Tim Khusus (internal OPD), kegiatan tim, laporan kajian" },
+          { romawi: "III", judul: "Metode ilmiah lintas instansi", indikator: "Menggunakan metode ilmiah melibatkan instansi terkait.", dataDukung: "Dokumen SK Tim Teknis (lintas OPD), kegiatan tim, laporan kajian" },
+          { romawi: "IV", judul: "Melibatkan Tim Ahli", indikator: "Analisis strategis melibatkan tim ahli.", dataDukung: "Dokumen SK Tim Ahli (Narasumber/Kerjasama), kegiatan tim, laporan kajian" },
+          { romawi: "V", judul: "Tim Ahli & konsultasi publik", indikator: "Melibatkan tim ahli dengan konsultasi publik dan umpan balik terukur.", dataDukung: "Dokumen SK Tim Ahli, kajian dengan konsultasi publik & analisis feedback" }
         ]
       },
       {
-        no: 7, kode: "VARIABEL VII", judul: "MANAJEMEN SUMBER DAYA PERALATAN DAN PERLENGKAPAN KERJA",
-        penjelasanDefault: "Mengukur perencanaan kebutuhan barang milik daerah (RKBMD), penatausahaan aset, pemeliharaan sarana prasarana, dan optimalisasi pemanfaatan aset.",
+        no: 7, kode: "VARIABEL VII", judul: "MANAJEMEN SUMBER DAYA YANG TERUKUR",
         tingkatan: [
-          { romawi: "I", judul: "Pencatatan aset dasar", indikator: "Pencatatan peralatan dan perlengkapan kerja dilakukan sebatas daftar inventaris ruangan.", dataDukung: "Kartu Inventaris Ruangan (KIR) / KIB" },
-          { romawi: "II", judul: "Perencanaan kebutuhan BMD", indikator: "Pengadaan peralatan kerja didasarkan pada Rencana Kebutuhan Barang Milik Daerah (RKBMD).", dataDukung: "Dokumen RKBMD & Rencana Pemeliharaan BMD (RPBMD)" },
-          { romawi: "III", judul: "Pemeliharaan & rekonsiliasi rutin", indikator: "Dilakukan pemeliharaan berkala dan rekonsiliasi data aset antara pengurus barang dengan BPPKAD.", dataDukung: "Berita Acara Rekonsiliasi Aset & Laporan Pemeliharaan" },
-          { romawi: "IV", judul: "Audit & penghapusan aset tidak layak", indikator: "Dilakukan inventarisasi kondisi barang serta usulan penghapusan aset rusak berat secara tertib.", dataDukung: "Laporan Hasil Inventarisasi (LHI) & Usulan Penghapusan BMD" },
-          { romawi: "V", judul: "Manajemen aset berbasis aplikasi", indikator: "Pengelolaan dan pemantauan kondisi peralatan kerja terintegrasi dalam sistem informasi manajemen aset daerah.", dataDukung: "Screenshot aplikasi SIMDA BMD / e-BMD & Laporan Semesteran" }
+          { romawi: "I", judul: "Ketentuan formal", indikator: "Penggunaan sumber daya hanya berdasarkan ketentuan formal.", dataDukung: "Dokumen aturan formal sumber daya (man, money, material)" },
+          { romawi: "II", judul: "Analisis kebutuhan sumber daya", indikator: "Berdasarkan analisis kebutuhan sumber daya yang ditetapkan.", dataDukung: "Dokumen analisis kebutuhan anggaran, tenaga (Tusi, data pegawai), dan aset" },
+          { romawi: "III", judul: "Terstandar metode ilmiah", indikator: "Distandarisasi dengan uji coba terbuka dan metode ilmiah.", dataDukung: "Dokumen ASB, Anjab, ABK, dan analisis kebutuhan barang/material" },
+          { romawi: "IV", judul: "Dimonitor ketat berstandar", indikator: "Dimonitor ketat berdasarkan standar input, SOP, dan mutu.", dataDukung: "Dokumen monev penyediaan sumber daya, SOP, penjaminan mutu" },
+          { romawi: "V", judul: "Monitoring TI berbasis internet", indikator: "Didukung teknologi informasi berbasis internet.", dataDukung: "Dokumen screen shot aplikasi monev elektronik dan manual aplikasi" }
         ]
       },
       {
-        no: 8, kode: "VARIABEL VIII", judul: "MANAJEMEN RISIKO PELAKSANAAN TUGAS PERANGKAT DAERAH",
-        penjelasanDefault: "Mengukur penerapan manajemen risiko (identifikasi risiko, analisis tingkat risiko, rencana tindak pengendalian/RTP, dan pemantauan risiko).",
+        no: 8, kode: "VARIABEL VIII", judul: "MANAJEMEN RESIKO PELAKSANAAN TUGAS APARATUR",
         tingkatan: [
-          { romawi: "I", judul: "Belum ada identifikasi risiko", indikator: "Pelaksanaan program/kegiatan belum dilengkapi dengan dokumen identifikasi risiko secara formal.", dataDukung: "Dokumen perencanaan kegiatan / RKA" },
-          { romawi: "II", judul: "Identifikasi risiko unit kerja", indikator: "Perangkat daerah telah mengidentifikasi daftar risiko pada kegiatan utama.", dataDukung: "Dokumen Register Risiko Perangkat Daerah" },
-          { romawi: "III", judul: "Analisis & Rencana Tindak Pengendalian", indikator: "Risiko telah dianalisis dampaknya serta disusun Rencana Tindak Pengendalian (RTP).", dataDukung: "Dokumen Analisis Risiko & Rencana Tindak Pengendalian (RTP)" },
-          { romawi: "IV", judul: "Pemantauan & pelaporan mitigasi", indikator: "Pelaksanaan RTP dipantau secara berkala dan dilaporkan kepada pimpinan serta Inspektorat.", dataDukung: "Laporan Pemantauan Manajemen Risiko / Laporan SPIP" },
-          { romawi: "V", judul: "Budaya sadar risiko terintegrasi", indikator: "Manajemen risiko terintegrasi dengan perencanaan kinerja dan penganggaran perangkat daerah.", dataDukung: "Laporan Evaluasi Maturitas SPIP & Reviu Manajemen Risiko" }
+          { romawi: "I", judul: "Tanpa manajemen risiko", indikator: "Belum ada manajemen resiko dalam pelaksanaan tugas.", dataDukung: "Daftar kegiatan utama perangkat daerah" },
+          { romawi: "II", judul: "Analisis risiko individu (<50%)", indikator: "Sebagian pegawai melakukan analisis resiko secara individu.", dataDukung: "Dokumen identifikasi & analisis risiko OPD (>0% s.d. <50%, pendukung 1)" },
+          { romawi: "III", judul: "Tugas berisiko tinggi (50%-<80%)", indikator: "Prosedur pengelolaan resiko pada tugas berisiko tinggi.", dataDukung: "Dokumen SK Satgas SPIP, Register Risiko (>=50% s.d. <80%, pendukung 2)" },
+          { romawi: "IV", judul: "Seluruh tugas (80%-<100%)", indikator: "Pengelolaan resiko seluruh tugas namun belum dievaluasi berkala.", dataDukung: "Dokumen Register Risiko komprehensif sesuai Renstra (>=80% s.d. <100%)" },
+          { romawi: "V", judul: "Terkendali 100%", indikator: "Seluruh resiko dikendalikan 100% tanpa kerugian.", dataDukung: "Dokumen laporan SPIP (Realisasi RTP), RTP terupdate, utama 100%, TLHP 100%" }
         ]
       },
       {
         no: 9, kode: "VARIABEL IX", judul: "PENGUKURAN KINERJA PERANGKAT DAERAH DAN APARATUR",
-        penjelasanDefault: "Mengukur penyusunan Perjanjian Kinerja (PK), pohon kinerja, cascading indikator kinerja individu (SKP), serta pelaporan capaian kinerja (LKjIP).",
         tingkatan: [
-          { romawi: "I", judul: "Pengukuran berbasis serapan anggaran", indikator: "Pengukuran kinerja masih berfokus pada penyerapan anggaran dan keluaran administratif semata.", dataDukung: "Laporan Realisasi Anggaran" },
-          { romawi: "II", judul: "Penetapan Perjanjian Kinerja", indikator: "Tersedia dokumen Perjanjian Kinerja (PK) berjenjang dan SKP seluruh aparatur.", dataDukung: "Dokumen Perjanjian Kinerja (PK) & Rekap SKP Pegawai" },
-          { romawi: "III", judul: "Cascading & Pohon Kinerja", indikator: "Indikator kinerja perangkat daerah diturunkan secara selaras hingga ke jabatan fungsional/pelaksana.", dataDukung: "Dokumen Pohon Kinerja & Matriks Cascading Kinerja" },
-          { romawi: "IV", judul: "Evaluasi kinerja triwulanan", indikator: "Capaian kinerja diukur dan dievaluasi setiap triwulan sebagai bahan perbaikan kinerja.", dataDukung: "Laporan Capaian Kinerja Triwulanan & LKjIP" },
-          { romawi: "V", judul: "Kinerja terintegrasi e-Kinerja / SAKIP", indikator: "Pengukuran kinerja organisasi dan individu terintegrasi secara digital dan berdampak pada tunjangan kinerja.", dataDukung: "Screenshot e-Kinerja BKN / e-SAKIP & Nilai Evaluasi SAKIP" }
+          { romawi: "I", judul: "Tanpa target kinerja terukur", indikator: "Belum ada target/rencana kinerja yang terukur.", dataDukung: "Dokumen tugas dan fungsi perangkat daerah" },
+          { romawi: "II", judul: "Target belum konsisten", indikator: "Ada target kinerja tapi belum konsisten mengacu perencanaan.", dataDukung: "Dokumen PK dan Renstra (belum konsisten)" },
+          { romawi: "III", judul: "Target konsisten perencanaan", indikator: "Target kinerja konsisten dengan dokumen perencanaan.", dataDukung: "Dokumen PK dan Renstra (sudah konsisten)" },
+          { romawi: "IV", judul: "Pengukuran capaian kinerja", indikator: "Target kinerja sudah dilakukan pengukuran pencapaiannya.", dataDukung: "Dokumen LKJIP dan LHE SAKIP" },
+          { romawi: "V", judul: "Capaian >90% & aplikasi TI", indikator: "Capaian >90%, dievaluasi, dan didukung teknologi informasi.", dataDukung: "Dokumen LKJIP/LHE SAKIP capaian >90%, screen shot & manual e-SAKIP" }
         ]
       },
       {
         no: 10, kode: "VARIABEL X", judul: "PENGEMBANGAN INOVASI PELAYANAN PERANGKAT DAERAH",
-        penjelasanDefault: "Mengukur inisiatif inovasi tata kelola maupun pelayanan publik, uji coba inovasi, penetapan SK inovasi, dan keberlanjutan dampak inovasi.",
         tingkatan: [
-          { romawi: "I", judul: "Belum ada inovasi terdokumentasi", indikator: "Pelaksanaan tugas masih menggunakan metode konvensional tanpa inisiatif inovasi terdokumentasi.", dataDukung: "Profil layanan / program perangkat daerah" },
-          { romawi: "II", judul: "Rancangan / uji coba inovasi", indikator: "Terdapat ide atau rancangan inovasi yang mulai diujicobakan pada unit kerja.", dataDukung: "Proposal Inovasi / Dokumentasi Uji Coba Inovasi" },
-          { romawi: "III", judul: "Penetapan & penerapan inovasi", indikator: "Inovasi telah ditetapkan dengan SK Kepala Perangkat Daerah/Bupati dan diterapkan secara rutin.", dataDukung: "SK Inovasi, SOP Inovasi, dan Bukti Implementasi" },
-          { romawi: "IV", judul: "Evaluasi manfaat & efisiensi", indikator: "Inovasi terbukti mempercepat layanan atau meningkatkan efisiensi dan dievaluasi dampaknya.", dataDukung: "Laporan Monitoring & Evaluasi Dampak Inovasi" },
-          { romawi: "V", judul: "Replikasi / Penghargaan Inovasi", indikator: "Inovasi terdaftar pada indeks inovasi daerah (IGA/KIPP), direplikasi, atau meraih penghargaan.", dataDukung: "Bukti Input IGA Kemendagri / Sertifikat Penghargaan Inovasi" }
+          { romawi: "I", judul: "Tanpa rencana pengembangan", indikator: "Belum ada rencana pengembangan produk secara sistematis.", dataDukung: "Daftar jenis layanan perangkat daerah" },
+          { romawi: "II", judul: "Adopsi / replikasi inovasi", indikator: "Mengadopsi inovasi daerah lain (replikasi).", dataDukung: "Dokumen proposal inovasi, screen shot aplikasi inovasi replikasi" },
+          { romawi: "III", judul: "Rencana pengembangan inovasi", indikator: "Telah disusun rencana pengembangan inovasi.", dataDukung: "Dokumen list adopsi/replikasi inovasi dan rencana pengembangan" },
+          { romawi: "IV", judul: "Inovasi mandiri lokal", indikator: "Ada inovasi yang dikembangkan sendiri oleh OPD.", dataDukung: "Dokumen daftar invensi (temuan) inovasi lokal OPD" },
+          { romawi: "V", judul: "Roadmap inovasi berkelanjutan", indikator: "Program pengkajian dan inovasi terencana dan berkelanjutan.", dataDukung: "Dokumen roadmap pengembangan inovasi, SK Tim Inovasi (kegiatan & hasil)" }
         ]
       },
       {
         no: 11, kode: "VARIABEL XI", judul: "BUDAYA ORGANISASI PERANGKAT DAERAH",
-        penjelasanDefault: "Mengukur internalisasi nilai dasar ASN BerAKHLAK, penegakan kode etik/disiplin pegawai, keteladanan pimpinan, dan survei budaya kerja.",
         tingkatan: [
-          { romawi: "I", judul: "Sosialisasi nilai dasar", indikator: "Nilai-nilai budaya kerja baru sebatas dipasang dalam bentuk poster/banner tanpa program internalisasi.", dataDukung: "Dokumentasi publikasi nilai dasar ASN BerAKHLAK" },
-          { romawi: "II", judul: "Penegakan disiplin & kode etik", indikator: "Terdapat aturan internal penegakan disiplin, apel rutin, dan pembinaan etika pegawai.", dataDukung: "Rekapitulasi Kehadiran/Disiplin & Notulen Pembinaan Pegawai" },
-          { romawi: "III", judul: "Program internalisasi budaya kerja", indikator: "Dilaksanakan kegiatan internalisasi budaya kerja BerAKHLAK dan agen perubahan secara terjadwal.", dataDukung: "SK Agen Perubahan & Dokumentasi Kegiatan Internalisasi" },
-          { romawi: "IV", judul: "Pengukuran indeks budaya kerja", indikator: "Dilakukan survei/pengukuran internalisasi budaya kerja ASN secara berkala.", dataDukung: "Laporan Hasil Survei Budaya Kerja / Employee Engagement" },
-          { romawi: "V", judul: "Evaluasi & penghargaan teladan", indikator: "Hasil evaluasi budaya kerja ditindaklanjuti serta diberikan apresiasi bagi pegawai berkinerja/berintegritas.", dataDukung: "SK Pemberian Penghargaan Pegawai Teladan & Laporan Evaluasi" }
+          { romawi: "I", judul: "Tanpa budaya organisasi", indikator: "Belum ada budaya organisasi pada perangkat daerah.", dataDukung: "Profil kepegawaian & tata tertib kerja" },
+          { romawi: "II", judul: "Slogan nilai organisasi", indikator: "Sudah ada slogan-slogan nilai organisasi.", dataDukung: "Dokumen slogan organisasi dalam media cetak maupun non cetak" },
+          { romawi: "III", judul: "Dokumen budaya organisasi resmi", indikator: "Dokumen resmi menggambarkan nilai, sikap, dan perilaku.", dataDukung: "Dokumen SK Penetapan Nilai Budaya Organisasi, SK KBK/GKM, Agent of Change" },
+          { romawi: "IV", judul: "Program internalisasi berkelanjutan", indikator: "Program internalisasi budaya organisasi berkelanjutan.", dataDukung: "Dokumen rencana program budaya organisasi, sosialisasi, sarasehan, bintek" },
+          { romawi: "V", judul: "Evaluasi rutin budaya kerja", indikator: "Tercermin dalam sikap pegawai berdasarkan evaluasi rutin.", dataDukung: "Dokumen monev budaya organisasi (kinerja KBK/GKM, Agent of Change)" }
         ]
       }
     ];
 
-    const appState = {
+    let appState = {
+      selectedOpdId: "opd-01",
       activeTab: "opd",
-      selectedOpdId: "opd_01",
-      variabelViewMode: "table",
-      sidebarCollapsed: false,
-      adminUnlocked: false,
-      adminSubTab: "verifikasi",
       activeModalVariabelNo: null,
       activeVerifikasiOpdId: null,
+      variabelViewMode: "table",
       showPenjelasanBox: false,
+      adminUnlocked: false,
+      adminSubTab: "verifikasi",
+      sidebarCollapsed: false,
       isSyncing: false,
-      records: {},
-      adminPenjelasanVariabel: {}
+      adminPenjelasanVariabel: {
+        1: "Variabel I mengukur kualitas proses penentuan kegiatan prioritas dalam dokumen perencanaan tahunan OPD (Renja/RKA).",
+        2: "Variabel II mengukur mekanisme pemantauan dan pengendalian pelaksanaan kegiatan OPD.",
+        3: "Variabel III mengukur standar penjaminan mutu produk layanan dan proses kerja OPD.",
+        4: "Variabel IV mengukur ketersediaan, evaluasi berkala, revisi, dan digitalisasi SOP pelayanan perangkat daerah.",
+        5: "Variabel V mengukur perencanaan, pelaksanaan, dan evaluasi dampak pendidikan dan pelatihan aparatur.",
+        6: "Variabel VI mengukur kedalaman analisis kebijakan dan pemecahan masalah publik.",
+        7: "Variabel VII mengukur perencanaan dan pengendalian sumber daya berbasis standar ilmiah.",
+        8: "Variabel VIII mengukur penerapan manajemen risiko (SPIP & Register Risiko) pada tugas aparatur.",
+        9: "Variabel IX mengukur konsistensi target kinerja dan pengukuran capaian kinerja perangkat daerah.",
+        10: "Variabel X mengukur tahapan pengembangan inovasi pelayanan perangkat daerah.",
+        11: "Variabel XI mengukur internalisasi dan evaluasi budaya kerja organisasi perangkat daerah."
+      },
+      records: {}
     };
 
     function createEmptyOpdRecord() {
@@ -1023,34 +1019,29 @@ function jsonOut(obj) {
           filesByTingkat: { I: [], II: [], III: [], IV: [], V: [] }
         };
       });
-      return { picNama: "", picWa: "", updatedAt: "", variabel };
+      return { picNama: "", picWa: "", updatedAt: null, variabel };
     }
 
     function ensureAllRecordsStructure() {
       DAFTAR_OPD_REMBANG.forEach((opd) => {
         if (!appState.records[opd.id]) {
           appState.records[opd.id] = createEmptyOpdRecord();
-        } else {
-          const rec = appState.records[opd.id];
-          if (!rec.variabel) rec.variabel = {};
-          INSTRUMEN_KOD.forEach((v) => {
-            if (!rec.variabel[v.no]) {
-              rec.variabel[v.no] = { skorMandiri: 1, skorAdmin: null, filesByTingkat: { I: [], II: [], III: [], IV: [], V: [] } };
-            } else {
-              const vd = rec.variabel[v.no];
-              if (!vd.filesByTingkat) vd.filesByTingkat = { I: [], II: [], III: [], IV: [], V: [] };
-              ["I", "II", "III", "IV", "V"].forEach((r) => {
-                if (!Array.isArray(vd.filesByTingkat[r])) vd.filesByTingkat[r] = [];
-              });
+        }
+        const rec = appState.records[opd.id];
+        if (!rec.variabel) rec.variabel = {};
+        INSTRUMEN_KOD.forEach((v) => {
+          if (!rec.variabel[v.no]) {
+            rec.variabel[v.no] = { skorMandiri: 1, skorAdmin: null, filesByTingkat: { I: [], II: [], III: [], IV: [], V: [] } };
+          }
+          if (!rec.variabel[v.no].filesByTingkat) {
+            rec.variabel[v.no].filesByTingkat = { I: [], II: [], III: [], IV: [], V: [] };
+          }
+          ["I", "II", "III", "IV", "V"].forEach((r) => {
+            if (!Array.isArray(rec.variabel[v.no].filesByTingkat[r])) {
+              rec.variabel[v.no].filesByTingkat[r] = [];
             }
           });
-        }
-      });
-
-      INSTRUMEN_KOD.forEach((v) => {
-        if (!appState.adminPenjelasanVariabel[v.no]) {
-          appState.adminPenjelasanVariabel[v.no] = v.penjelasanDefault;
-        }
+        });
       });
     }
 
@@ -1059,22 +1050,12 @@ function jsonOut(obj) {
         const raw = localStorage.getItem(STORAGE_KEY_STATE);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed.selectedOpdId) appState.selectedOpdId = parsed.selectedOpdId;
-          if (parsed.records) appState.records = parsed.records;
-          if (parsed.adminPenjelasanVariabel) appState.adminPenjelasanVariabel = parsed.adminPenjelasanVariabel;
-          if (Array.isArray(parsed.instrumenCustom)) {
-            parsed.instrumenCustom.forEach((customV) => {
-              const target = INSTRUMEN_KOD.find((x) => x.no === customV.no);
-              if (target) {
-                if (customV.judul) target.judul = customV.judul;
-                if (Array.isArray(customV.tingkatan)) {
-                  customV.tingkatan.forEach((ct) => {
-                    const tt = target.tingkatan.find((y) => y.romawi === ct.romawi);
-                    if (tt && ct.dataDukung) tt.dataDukung = ct.dataDukung;
-                  });
-                }
-              }
-            });
+          if (parsed && typeof parsed === "object") {
+            if (parsed.selectedOpdId) appState.selectedOpdId = parsed.selectedOpdId;
+            if (parsed.records) appState.records = parsed.records;
+            if (parsed.adminPenjelasanVariabel) {
+              appState.adminPenjelasanVariabel = { ...appState.adminPenjelasanVariabel, ...parsed.adminPenjelasanVariabel };
+            }
           }
         }
       } catch (err) {
@@ -1085,17 +1066,11 @@ function jsonOut(obj) {
 
     function saveStateToLocal() {
       try {
-        const payload = {
+        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify({
           selectedOpdId: appState.selectedOpdId,
           records: appState.records,
-          adminPenjelasanVariabel: appState.adminPenjelasanVariabel,
-          instrumenCustom: INSTRUMEN_KOD.map((v) => ({
-            no: v.no,
-            judul: v.judul,
-            tingkatan: v.tingkatan.map((t) => ({ romawi: t.romawi, dataDukung: t.dataDukung }))
-          }))
-        };
-        localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(payload));
+          adminPenjelasanVariabel: appState.adminPenjelasanVariabel
+        }));
       } catch (err) {
         console.warn("Gagal menyimpan ke localStorage:", err);
       }
@@ -1105,94 +1080,1015 @@ function jsonOut(obj) {
       return Boolean(GAS_WEB_APP_URL && GAS_WEB_APP_URL.startsWith("https://script.google.com/"));
     }
 
-    function updateSyncStatusUI(justSynced = false) {
-      const dot = document.getElementById("sidebar-drive-dot");
-      const statusText = document.getElementById("sidebar-drive-status");
-      const lastSync = document.getElementById("sidebar-last-sync");
-      const adminStatus = document.getElementById("gdrive-connection-status-text");
-
-      if (isCloudConnected()) {
-        if (dot) dot.className = "w-2 h-2 rounded-full bg-emerald-400";
-        if (statusText) statusText.textContent = "Live Cloud Sync Aktif";
-        if (adminStatus) adminStatus.textContent = "Terhubung ke Google Drive & Sheets";
-        if (justSynced && lastSync) {
-          const now = new Date();
-          lastSync.textContent = `Sinkron ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}`;
+    function toggleSidebar(forceMobileState) {
+      const sidebar = document.getElementById("app-sidebar");
+      const backdrop = document.getElementById("sidebar-backdrop");
+      const isDesktop = window.innerWidth >= 1024;
+      if (isDesktop) {
+        appState.sidebarCollapsed = !appState.sidebarCollapsed;
+        sidebar.classList.toggle("w-64", !appState.sidebarCollapsed);
+        sidebar.classList.toggle("w-[72px]", appState.sidebarCollapsed);
+        document.querySelectorAll(".sidebar-label").forEach((el) => {
+          el.classList.toggle("hidden", appState.sidebarCollapsed);
+        });
+        const icon = document.getElementById("sidebar-collapse-icon");
+        if (icon) {
+          icon.setAttribute("data-lucide", appState.sidebarCollapsed ? "panel-left-open" : "panel-left-close");
+          lucide.createIcons();
         }
       } else {
-        if (dot) dot.className = "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
-        if (statusText) statusText.textContent = "Mode Simulasi Lokal";
-        if (adminStatus) adminStatus.textContent = "Belum dikonfigurasi (Lokal)";
+        const open = typeof forceMobileState === "boolean" ? forceMobileState : sidebar.classList.contains("-translate-x-full");
+        sidebar.classList.toggle("-translate-x-full", !open);
+        backdrop.classList.toggle("hidden", !open);
       }
     }
 
-    function getVariabelFolderPayload() {
-      return INSTRUMEN_KOD.map((v) => ({
-        no: v.no,
-        folderName: `VARIABEL ${v.no} - ${v.judul}`
-      }));
-    }
-
-    async function loadStateFromCloud(targetOpdId = null) {
-      if (!isCloudConnected()) return;
-      try {
-        const res = await fetch(`${GAS_WEB_APP_URL}?t=${Date.now()}`, { method: "GET", redirect: "follow" });
-        const json = await res.json();
-        if (json.status === "success" && json.data) {
-          if (json.data.records) {
-            if (targetOpdId && json.data.records[targetOpdId]) {
-              appState.records[targetOpdId] = json.data.records[targetOpdId];
-            } else {
-              Object.keys(json.data.records).forEach((k) => {
-                appState.records[k] = json.data.records[k];
-              });
-            }
-          }
-          if (json.data.adminPenjelasanVariabel) {
-            appState.adminPenjelasanVariabel = { ...appState.adminPenjelasanVariabel, ...json.data.adminPenjelasanVariabel };
-          }
-          if (Array.isArray(json.data.instrumenCustom)) {
-            json.data.instrumenCustom.forEach((cv) => {
-              const target = INSTRUMEN_KOD.find((x) => x.no === cv.no);
-              if (target) {
-                if (cv.judul) target.judul = cv.judul;
-                if (Array.isArray(cv.tingkatan)) {
-                  cv.tingkatan.forEach((ct) => {
-                    const tt = target.tingkatan.find((y) => y.romawi === ct.romawi);
-                    if (tt && ct.dataDukung) tt.dataDukung = ct.dataDukung;
-                  });
-                }
-              }
-            });
-          }
-          ensureAllRecordsStructure();
-          saveStateToLocal();
-          updateSyncStatusUI(true);
+    function switchTab(tabName) {
+      appState.activeTab = tabName;
+      ["opd", "monitoring", "admin"].forEach((t) => {
+        const viewEl = document.getElementById(`view-${t}`);
+        const btnEl = document.getElementById(`tab-${t}`);
+        if (!viewEl || !btnEl) return;
+        const active = t === tabName;
+        viewEl.classList.toggle("hidden", !active);
+        btnEl.className = active
+          ? "w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold transition bg-blue-600 text-white shadow-sm"
+          : "w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold transition text-slate-300 hover:bg-slate-900 hover:text-white";
+      });
+      if (window.innerWidth < 1024) toggleSidebar(false);
+      if (tabName === "monitoring") renderMonitoringTable();
+      if (tabName === "admin") {
+        updateAdminAuthUI();
+        if (appState.adminUnlocked) {
+          renderAdminMatrix();
+          renderAdminMasterCards();
         }
-      } catch (err) {
-        console.warn("Gagal menarik data dari cloud:", err);
       }
+      lucide.createIcons();
+    }
+
+    function getTingkatStatusList(opdId, varNo) {
+      const varObj = INSTRUMEN_KOD.find((x) => x.no === varNo);
+      const varRec = appState.records[opdId].variabel[varNo];
+      const statuses = [];
+      let prevFulfilled = true;
+
+      varObj.tingkatan.forEach((t, idx) => {
+        const ownFiles = varRec.filesByTingkat[t.romawi] || [];
+        const accumulatedFiles = [];
+        for (let i = 0; i <= idx; i++) {
+          const prevRom = varObj.tingkatan[i].romawi;
+          (varRec.filesByTingkat[prevRom] || []).forEach((f) => {
+            accumulatedFiles.push({ ...f, fromTingkat: prevRom });
+          });
+        }
+        const unlocked = idx === 0 ? true : prevFulfilled;
+        const fulfilled = unlocked && (t.tanpaDokumen ? true : ownFiles.length > 0);
+        prevFulfilled = fulfilled;
+        statuses.push({ ...t, idx, unlocked, fulfilled, ownFiles, accumulatedFiles });
+      });
+      return statuses;
+    }
+
+    function getAutoSkorVariabel(opdId, varNo) {
+      const statuses = getTingkatStatusList(opdId, varNo);
+      let highest = 1;
+      statuses.forEach((s) => {
+        if (s.fulfilled) highest = s.idx + 1;
+      });
+      return highest;
+    }
+
+    function getSkorVariabel(opdId, varNo) {
+      const varRec = appState.records[opdId].variabel[varNo];
+      if (varRec.skorAdmin !== null && varRec.skorAdmin !== undefined) return varRec.skorAdmin;
+      return getAutoSkorVariabel(opdId, varNo);
+    }
+
+    function getPredikatKOD(totalSkor) {
+      if (totalSkor > 46) return { label: "Sangat Tinggi", badge: "bg-emerald-100 text-emerald-800 border-emerald-200" };
+      if (totalSkor > 37) return { label: "Tinggi", badge: "bg-blue-100 text-blue-800 border-blue-200" };
+      if (totalSkor > 28) return { label: "Sedang", badge: "bg-amber-100 text-amber-800 border-amber-200" };
+      if (totalSkor > 19) return { label: "Rendah", badge: "bg-orange-100 text-orange-800 border-orange-200" };
+      return { label: "Sangat Rendah", badge: "bg-red-100 text-red-800 border-red-200" };
+    }
+
+    function populateOpdSelect() {
+      const sel = document.getElementById("opd-select");
+      if (!sel) return;
+      sel.innerHTML = "";
+      DAFTAR_OPD_REMBANG.forEach((opd) => {
+        const opt = document.createElement("option");
+        opt.value = opd.id;
+        opt.textContent = `${opd.no}. ${opd.nama}`;
+        sel.appendChild(opt);
+      });
+    }
+
+    function selectOpd(opdId) {
+      appState.selectedOpdId = opdId;
+      const opd = DAFTAR_OPD_REMBANG.find((x) => x.id === opdId) || DAFTAR_OPD_REMBANG[0];
+      const rec = appState.records[opd.id];
+      const sel = document.getElementById("opd-select");
+      if (sel) sel.value = opd.id;
+      document.getElementById("active-folder-preview").textContent = `PENILAIAN KOD KAB. REMBANG 2026 / ${opd.folder}`;
+      document.getElementById("pic-nama").value = rec.picNama || "";
+      document.getElementById("pic-wa").value = rec.picWa || "";
+      saveStateToLocal();
+      renderVariabelList();
+      updateOpdSummary();
+    }
+
+    async function savePicInfo() {
+      const opdId = appState.selectedOpdId;
+      const rec = appState.records[opdId];
+      rec.picNama = document.getElementById("pic-nama").value.trim();
+      rec.picWa = document.getElementById("pic-wa").value.trim();
+      saveStateToLocal();
+      await syncSingleOpdToCloud(opdId);
+    }
+
+    function updateOpdSummary() {
+      const opdId = appState.selectedOpdId;
+      const rec = appState.records[opdId];
+      let totalFiles = 0;
+      let totalSkor = 0;
+      INSTRUMEN_KOD.forEach((v) => {
+        ["I", "II", "III", "IV", "V"].forEach((r) => {
+          totalFiles += (rec.variabel[v.no].filesByTingkat[r] || []).length;
+        });
+        totalSkor += getAutoSkorVariabel(opdId, v.no);
+      });
+      const predikat = getPredikatKOD(totalSkor);
+      document.getElementById("opd-total-files").textContent = `${totalFiles} File`;
+      document.getElementById("opd-skor-sementara").textContent = `${totalSkor} / 55 (${predikat.label})`;
+    }
+
+    function setVariabelViewMode(mode) {
+      appState.variabelViewMode = mode;
+      document.getElementById("variabel-table-view").classList.toggle("hidden", mode !== "table");
+      document.getElementById("variabel-grid-view").classList.toggle("hidden", mode !== "grid");
+      document.getElementById("btn-view-table").className = mode === "table"
+        ? "p-1.5 rounded-md bg-blue-50 text-blue-700 transition"
+        : "p-1.5 rounded-md text-slate-500 hover:text-blue-700 transition";
+      document.getElementById("btn-view-grid").className = mode === "grid"
+        ? "p-1.5 rounded-md bg-blue-50 text-blue-700 transition"
+        : "p-1.5 rounded-md text-slate-500 hover:text-blue-700 transition";
+    }
+
+    function renderVariabelList() {
+      const tbody = document.getElementById("variabel-tbody");
+      const grid = document.getElementById("variabel-grid-view");
+      if (!tbody || !grid) return;
+      tbody.innerHTML = "";
+      grid.innerHTML = "";
+
+      const opdId = appState.selectedOpdId;
+      const rec = appState.records[opdId];
+
+      INSTRUMEN_KOD.forEach((v) => {
+        let countFiles = 0;
+        ["I", "II", "III", "IV", "V"].forEach((r) => {
+          countFiles += (rec.variabel[v.no].filesByTingkat[r] || []).length;
+        });
+        const autoSkor = getAutoSkorVariabel(opdId, v.no);
+        const tingkatRomawi = ["I", "II", "III", "IV", "V"][autoSkor - 1];
+        const hasUpload = countFiles > 0;
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50/90 transition">
+            <td class="px-5 py-4 text-center font-semibold text-slate-600">${v.no}</td>
+            <td class="px-4 py-4">
+              <div class="font-semibold text-slate-800">${v.judul}</div>
+              <div class="text-xs text-slate-400 mt-0.5">${countFiles} dokumen eviden terunggah</div>
+            </td>
+            <td class="px-4 py-4 text-center">
+              <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${
+                hasUpload ? "bg-emerald-50 text-emerald-800 border-emerald-200" : "bg-slate-100 text-slate-600 border-slate-200"
+              }">Tingkat ${tingkatRomawi} (Skor ${autoSkor})</span>
+            </td>
+            <td class="px-5 py-4 text-right">
+              <button type="button" onclick="openOpdVariabelModal(${v.no})" class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-bold text-white shadow-sm transition ${
+                hasUpload ? "bg-indigo-700 hover:bg-indigo-800" : "bg-rose-800 hover:bg-rose-900"
+              }">Variabel ${v.no}</button>
+            </td>
+          </tr>`;
+
+        grid.innerHTML += `
+          <div class="p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-300 shadow-sm flex flex-col justify-between gap-4 transition">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 text-[11px] font-bold">No. ${v.no}</span>
+                <span class="text-xs font-bold ${hasUpload ? "text-emerald-700" : "text-slate-500"}">Tingkat ${tingkatRomawi} (Skor ${autoSkor})</span>
+              </div>
+              <h4 class="font-bold text-sm text-slate-800 mt-2 leading-snug">${v.judul}</h4>
+              <p class="text-xs text-slate-400 mt-1">${countFiles} dokumen eviden terunggah</p>
+            </div>
+            <button type="button" onclick="openOpdVariabelModal(${v.no})" class="w-full py-2 rounded-lg text-xs font-bold text-white shadow-sm transition ${
+              hasUpload ? "bg-indigo-700 hover:bg-indigo-800" : "bg-rose-800 hover:bg-rose-900"
+            }">Variabel ${v.no}</button>
+          </div>`;
+      });
+    }
+
+    // =========================================================================
+    // FLOATING MODAL DETAIL & PENGISIAN BERTINGKAT OPD
+    // =========================================================================
+    function openOpdVariabelModal(varNo) {
+      appState.activeModalVariabelNo = varNo;
+      appState.showPenjelasanBox = true;
+      const opd = DAFTAR_OPD_REMBANG.find((x) => x.id === appState.selectedOpdId);
+      const varObj = INSTRUMEN_KOD.find((x) => x.no === varNo);
+
+      document.getElementById("opd-modal-kode").textContent = `${varObj.kode} (${varObj.no} DARI 11)`;
+      document.getElementById("opd-modal-judul").textContent = varObj.judul;
+      document.getElementById("opd-modal-nama-opd").textContent = `${opd.no}. ${opd.nama}`;
+      document.getElementById("opd-modal-var-full").textContent = `${varObj.kode} — ${varObj.judul}`;
+
+      renderOpdModalBody();
+      document.getElementById("opd-variabel-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function closeOpdVariabelModal() {
+      if (appState.isSyncing) {
+        showToast("Mohon tunggu hingga proses unggah dokumen selesai.", true);
+        return;
+      }
+      document.getElementById("opd-variabel-modal").classList.add("hidden");
+      renderVariabelList();
+      updateOpdSummary();
+    }
+
+    function togglePenjelasanBox() {
+      appState.showPenjelasanBox = !appState.showPenjelasanBox;
+      const box = document.getElementById("opd-penjelasan-detail-box");
+      if (box) box.classList.toggle("hidden", !appState.showPenjelasanBox);
+    }
+
+    function renderOpdModalBody() {
+      const varNo = appState.activeModalVariabelNo;
+      const opdId = appState.selectedOpdId;
+      const varObj = INSTRUMEN_KOD.find((x) => x.no === varNo);
+      const varRec = appState.records[opdId].variabel[varNo];
+
+      let totalVarFiles = 0;
+      ["I", "II", "III", "IV", "V"].forEach((r) => {
+        totalVarFiles += (varRec.filesByTingkat[r] || []).length;
+      });
+      const autoSkor = getAutoSkorVariabel(opdId, varNo);
+      const tingkatRomawi = ["I", "II", "III", "IV", "V"][autoSkor - 1];
+
+      document.getElementById("opd-modal-capaian-badge").textContent = `Capaian Bertingkat: Tingkat ${tingkatRomawi} (Skor ${autoSkor})`;
+      document.getElementById("opd-modal-footer-info").textContent = `${totalVarFiles} Dokumen Terunggah pada ${varObj.kode}`;
+
+      const penjelasanAdmin = appState.adminPenjelasanVariabel[varNo] || `Variabel ${varNo} mengukur tingkat kematangan pada aspek ${varObj.judul.toLowerCase()}.`;
+      const checklistDokumenHtml = varObj.tingkatan
+        .map((t) => `<li class="text-xs text-slate-700"><strong>Tingkat ${t.romawi}:</strong> ${t.dataDukung}</li>`)
+        .join("");
+
+      const tingkatStatuses = getTingkatStatusList(opdId, varNo);
+      let tingkatCardsHtml = "";
+
+      tingkatStatuses.forEach((t) => {
+        const key = `${varNo}-${t.romawi}`;
+        const prevRomawi = t.idx > 0 ? tingkatStatuses[t.idx - 1].romawi : null;
+
+        if (!t.unlocked) {
+          tingkatCardsHtml += `
+            <div class="bg-slate-100/90 p-4 rounded-xl border border-slate-300 opacity-75">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="lock" class="w-4 h-4 text-slate-500"></i>
+                  <span class="font-bold text-sm text-slate-600">Tingkat ${t.romawi}</span>
+                  <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-600 text-[11px] font-bold">
+                    Terkunci — Penuhi Tingkat ${prevRomawi} Terlebih Dahulu
+                  </span>
+                </div>
+                <span class="text-xs text-slate-400 italic">${t.judul}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-2"><strong>Indikator:</strong> ${t.indikator}</p>
+              <div class="mt-2 p-2.5 rounded-lg bg-slate-200/70 border border-slate-300 text-xs text-slate-600">
+                <strong>Data Dukung Dipersyaratkan:</strong> ${t.dataDukung}
+              </div>
+            </div>`;
+          return;
+        }
+
+        let ownFilesHtml = "";
+        if (t.ownFiles.length > 0) {
+          ownFilesHtml = `
+            <div class="mt-2.5 rounded-xl border border-slate-200 bg-slate-50 overflow-hidden">
+              <div class="px-3 py-1.5 bg-slate-100 border-b border-slate-200 text-[11px] font-bold text-slate-600 uppercase">
+                Dokumen Khusus Tingkat ${t.romawi} (${t.ownFiles.length} File)
+              </div>
+              <ul class="divide-y divide-slate-200">
+                ${t.ownFiles.map((f) => `
+                  <li class="px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                    <div class="flex items-center gap-2 truncate">
+                      <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                      <span class="font-semibold text-slate-800 truncate">${f.name}</span>
+                      ${f.label ? `<span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">${f.label}</span>` : ""}
+                      <span class="text-slate-400 text-[11px]">(${f.time})</span>
+                    </div>
+                    <div class="flex items-center gap-3 shrink-0">
+                      <a href="${f.url}" target="_blank" class="text-blue-700 hover:underline font-semibold">Lihat Drive</a>
+                      <button type="button" onclick="deleteFile(${varNo}, '${t.romawi}', '${f.id}')" class="upload-lock-control text-red-600 hover:underline font-medium">Hapus</button>
+                    </div>
+                  </li>`).join("")}
+              </ul>
+            </div>`;
+        }
+
+        const inheritedFiles = t.accumulatedFiles.filter((f) => f.fromTingkat !== t.romawi);
+        let inheritedHtml = "";
+        if (inheritedFiles.length > 0) {
+          inheritedHtml = `
+            <div class="mt-2.5 rounded-xl border border-blue-200 bg-blue-50/50 p-3">
+              <div class="flex items-center gap-1.5 text-[11px] font-bold text-blue-900 uppercase mb-1.5">
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-blue-700"></i>
+                <span>Eviden Terakumulasi dari Tingkat Sebelumnya (${inheritedFiles.length} File Otomatis Terbawa)</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                ${inheritedFiles.map((f) => `
+                  <a href="${f.url}" target="_blank" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white border border-blue-200 text-[11px] text-blue-900 hover:bg-blue-100 transition">
+                    <span class="px-1.5 py-0.2 rounded bg-blue-800 text-white font-bold text-[10px]">T-${f.fromTingkat}</span>
+                    <span class="truncate max-w-[200px] font-medium">${f.name}</span>
+                  </a>`).join("")}
+              </div>
+            </div>`;
+        }
+
+        tingkatCardsHtml += `
+          <div class="bg-white p-4 rounded-xl border ${t.fulfilled ? "border-emerald-300 shadow-sm" : "border-blue-300 shadow-sm"}">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-full ${t.fulfilled ? "bg-emerald-100 text-emerald-800" : "bg-blue-100 text-blue-800"} flex items-center justify-center text-xs font-extrabold">
+                  ${t.fulfilled ? "✓" : t.romawi}
+                </span>
+                <span class="font-bold text-sm text-blue-950">Tingkat ${t.romawi}</span>
+                ${t.fulfilled
+                  ? `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">Terpenuhi (${t.accumulatedFiles.length} Total Eviden)</span>`
+                  : `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold">Terbuka — Silakan Unggah Eviden</span>`
+                }
+              </div>
+              <span class="text-xs text-slate-500 italic">${t.judul}</span>
+            </div>
+
+            <p class="text-xs text-slate-700 mt-2.5 leading-relaxed">
+              <strong>Indikator:</strong> ${t.indikator}
+            </p>
+
+            <div class="mt-2.5 p-2.5 rounded-lg bg-amber-50/90 border border-amber-200 text-xs text-amber-950">
+              <strong>Data Dukung Dipersyaratkan:</strong> ${t.dataDukung}
+              ${t.idx > 0 ? `<span class="block text-[11px] text-amber-800 mt-0.5">* Termasuk seluruh eviden dari Tingkat I s.d. Tingkat ${prevRomawi} (SDA).</span>` : ""}
+            </div>
+
+            ${inheritedHtml}
+
+            <div class="mt-3 space-y-2">
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="label-${key}" type="text" placeholder="Keterangan/Label dokumen tambahan Tingkat ${t.romawi}..." class="upload-lock-control flex-1 px-3 py-2 rounded-lg border border-slate-300 text-xs focus:ring-2 focus:ring-blue-600 outline-none disabled:bg-slate-100 disabled:text-slate-400" />
+                <button id="btn-upload-${key}" type="button" onclick="triggerFileInput('file-input-${key}')" class="upload-lock-control inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-blue-700 hover:bg-blue-800 disabled:bg-slate-400 disabled:cursor-not-allowed text-white text-xs font-semibold shadow-sm transition">
+                  <i data-lucide="file-plus" class="w-4 h-4"></i>
+                  <span>+ Unggah File Tingkat ${t.romawi} (Multi-File)</span>
+                </button>
+                <input id="file-input-${key}" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" onchange="handleUploadFiles(${varNo}, '${t.romawi}', this)" class="hidden" />
+              </div>
+              <div id="upload-progress-${key}" class="hidden items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-900 font-medium">
+                <svg class="animate-spin h-4 w-4 text-blue-700 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+                <span id="upload-progress-text-${key}">Menyiapkan unggahan...</span>
+              </div>
+              ${ownFilesHtml}
+            </div>
+          </div>`;
+      });
+
+      const body = document.getElementById("opd-modal-body");
+      body.innerHTML = `
+        <div id="opd-penjelasan-detail-box" class="${appState.showPenjelasanBox ? "" : "hidden"} bg-blue-50/70 p-4 rounded-xl border border-blue-200 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase text-blue-950">
+              <i data-lucide="book-open" class="w-4 h-4 text-blue-700"></i>
+              <span>Penjelasan Variabel & Daftar Bukti Dukung (Ditetapkan Bagian Organisasi)</span>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[10px] font-bold">Read-Only</span>
+          </div>
+          <p class="text-xs text-slate-700 leading-relaxed bg-white p-3 rounded-lg border border-blue-100">${penjelasanAdmin}</p>
+          <div class="bg-white p-3 rounded-lg border border-blue-100 space-y-1.5">
+            <p class="text-[11px] font-bold uppercase text-slate-600">Rincian Bukti Dukung yang Wajib Diunggah (Berjenjang Tingkat I s.d. V):</p>
+            <ul class="list-disc pl-5 space-y-1">${checklistDokumenHtml}</ul>
+          </div>
+        </div>
+        <div class="space-y-4">${tingkatCardsHtml}</div>`;
+      lucide.createIcons();
+    }
+
+    function triggerFileInput(inputId) {
+      if (appState.isSyncing) return;
+      const el = document.getElementById(inputId);
+      if (el) {
+        el.value = "";
+        el.click();
+      }
+    }
+
+    function setUploadLockState(locked, activeKey = "", progressText = "") {
+      appState.isSyncing = locked;
+      document.querySelectorAll(".upload-lock-control").forEach((el) => {
+        el.disabled = locked;
+      });
+      if (activeKey) {
+        const btn = document.getElementById(`btn-upload-${activeKey}`);
+        const progBox = document.getElementById(`upload-progress-${activeKey}`);
+        const progText = document.getElementById(`upload-progress-text-${activeKey}`);
+        if (btn) {
+          if (locked) {
+            btn.classList.remove("bg-blue-700", "hover:bg-blue-800");
+            btn.classList.add("bg-amber-600");
+            btn.innerHTML = `
+              <svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+              </svg>
+              <span>Mengunggah...</span>`;
+          }
+        }
+        if (progBox) {
+          progBox.classList.toggle("hidden", !locked);
+          progBox.classList.toggle("flex", locked);
+        }
+        if (progText && progressText) {
+          progText.textContent = progressText;
+        }
+      }
+    }
+
+    // =========================================================================
+    // AKSI UPLOAD & HAPUS MULTI-FILE BERTINGKAT DENGAN INDIKATOR LOADING
+    // =========================================================================
+    async function handleUploadFiles(varNo, romawi, inputEl) {
+      const fileList = inputEl && inputEl.files ? Array.from(inputEl.files) : [];
+      if (fileList.length === 0 || appState.isSyncing) return;
+
+      const opdId = appState.selectedOpdId;
+      const opd = DAFTAR_OPD_REMBANG.find((x) => x.id === opdId);
+      const varRec = appState.records[opdId].variabel[varNo];
+      const key = `${varNo}-${romawi}`;
+      const labelInput = document.getElementById(`label-${key}`);
+      const label = labelInput ? labelInput.value.trim() : "";
+
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      setUploadLockState(true, key, `Menyiapkan unggahan ${fileList.length} file ke Tingkat ${romawi}...`);
+      let successCount = 0;
+
+      try {
+        for (let idx = 0; idx < fileList.length; idx++) {
+          const file = fileList[idx];
+          const safeLabel = label ? label.replace(/[^a-zA-Z0-9 _-]/g, "").trim().replace(/\s+/g, "_") + "_" : "";
+          const finalName = `[Tingkat_${romawi}]_${safeLabel}${file.name}`;
+          const varObj = INSTRUMEN_KOD.find((x) => x.no === varNo);
+          const variabelFolderName = varObj ? `VARIABEL ${varObj.no} - ${varObj.judul}` : `VARIABEL ${varNo}`;
+
+          setUploadLockState(
+            true,
+            key,
+            `Mengunggah file ${idx + 1}/${fileList.length}: "${file.name}" ke Google Drive...`
+          );
+
+          if (isCloudConnected()) {
+            try {
+              const base64Data = await new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result.split(",")[1]);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+              });
+
+              const res = await fetch(GAS_WEB_APP_URL, {
+                method: "POST",
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
+                body: JSON.stringify({
+                  action: "upload",
+                  opdFolderName: opd.folder,
+                  variabelNo: varNo,
+                  variabelFolderName,
+                  tingkatRomawi: romawi,
+                  labelDokumen: label,
+                  originalName: file.name,
+                  mimeType: file.type,
+                  base64Data
+                })
+              });
+              const json = await res.json();
+              if (json.status === "success" && json.file) {
+                varRec.filesByTingkat[romawi].push(json.file);
+                successCount++;
+              } else {
+                showToast(`Gagal mengunggah "${file.name}": ${json.message || "Error server"}`, true);
+              }
+            } catch (err) {
+              showToast(`Koneksi ke Google Drive terganggu saat upload "${file.name}".`, true);
+            }
+          } else {
+            await new Promise((r) => setTimeout(r, 400));
+            const objectUrl = URL.createObjectURL(file);
+            varRec.filesByTingkat[romawi].push({
+              id: "doc-" + Math.random().toString(36).slice(2, 9),
+              name: finalName,
+              label,
+              url: objectUrl,
+              time: timeStr
+            });
+            successCount++;
+          }
+        }
+
+        if (successCount > 0) {
+          setUploadLockState(true, key, "Menyinkronkan catatan dokumen ke database...");
+          varRec.skorMandiri = getAutoSkorVariabel(opdId, varNo);
+          saveStateToLocal();
+          await syncSingleOpdToCloud(opdId);
+          showToast(`${successCount} file berhasil diunggah ke Tingkat ${romawi}.`);
+        }
+      } finally {
+        setUploadLockState(false, key);
+        if (inputEl) inputEl.value = "";
+        renderOpdModalBody();
+        renderVariabelList();
+        updateOpdSummary();
+      }
+    }
+
+    async function deleteFile(varNo, romawi, fileId) {
+      if (appState.isSyncing) return;
+      const opdId = appState.selectedOpdId;
+      const varRec = appState.records[opdId].variabel[varNo];
+      appState.isSyncing = true;
+      try {
+        if (isCloudConnected()) {
+          try {
+            await fetch(GAS_WEB_APP_URL, {
+              method: "POST",
+              headers: { "Content-Type": "text/plain;charset=utf-8" },
+              body: JSON.stringify({ action: "delete", fileId })
+            });
+          } catch (err) {
+            console.warn("Gagal menghapus di Drive:", err);
+          }
+        }
+        varRec.filesByTingkat[romawi] = (varRec.filesByTingkat[romawi] || []).filter((f) => f.id !== fileId);
+        varRec.skorMandiri = getAutoSkorVariabel(opdId, varNo);
+        saveStateToLocal();
+        await syncSingleOpdToCloud(opdId);
+        showToast("File dihapus. Status kematangan bertingkat diperbarui.");
+      } finally {
+        appState.isSyncing = false;
+        renderOpdModalBody();
+        renderVariabelList();
+        updateOpdSummary();
+      }
+    }
+
+    async function simpanRekapOPD() {
+      const opd = DAFTAR_OPD_REMBANG.find((x) => x.id === appState.selectedOpdId);
+      await savePicInfo();
+      showToast(`Progres bertingkat ${opd.nama} berhasil disimpan & disinkronkan.`);
+    }
+
+    // =========================================================================
+    // HALAMAN 2: MONITORING PUBLIK
+    // =========================================================================
+    function renderMonitoringTable() {
+      const searchInput = document.getElementById("monitoring-search");
+      const keyword = (searchInput ? searchInput.value : "").toLowerCase();
+      const tbody = document.getElementById("monitoring-tbody");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+
+      let sumTotal = 0;
+      let countDone = 0;
+
+      DAFTAR_OPD_REMBANG.forEach((opd) => {
+        if (keyword && !opd.nama.toLowerCase().includes(keyword)) return;
+        const rec = appState.records[opd.id];
+        let totalSkor = 0;
+        let totalDokumen = 0;
+        let varCellsHtml = "";
+
+        INSTRUMEN_KOD.forEach((v) => {
+          const skorVar = getSkorVariabel(opd.id, v.no);
+          totalSkor += skorVar;
+          ["I", "II", "III", "IV", "V"].forEach((r) => {
+            totalDokumen += (rec.variabel[v.no].filesByTingkat[r] || []).length;
+          });
+          varCellsHtml += `<td class="px-2 py-3 text-center font-semibold text-slate-700">${skorVar}</td>`;
+        });
+
+        sumTotal += totalSkor;
+        if (totalDokumen > 0) countDone++;
+        const predikat = getPredikatKOD(totalSkor);
+
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-3 py-3 text-center text-slate-500 font-medium">${opd.no}</td>
+            <td class="px-4 py-3 font-semibold text-slate-800 min-w-[260px] max-w-[340px] leading-snug">${opd.nama}</td>
+            ${varCellsHtml}
+            <td class="px-3 py-3 text-center font-extrabold text-blue-900 bg-blue-50/40">${totalSkor}</td>
+            <td class="px-3 py-3 text-center">
+              <span class="inline-block whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold border ${predikat.badge}">${predikat.label}</span>
+            </td>
+            <td class="px-3 py-3 text-center">
+              <span class="inline-block whitespace-nowrap px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 font-semibold text-xs">${totalDokumen} File</span>
+            </td>
+          </tr>`;
+      });
+
+      document.getElementById("stat-opd-selesai").textContent = `${countDone} / 40`;
+      const avgKab = sumTotal / DAFTAR_OPD_REMBANG.length;
+      document.getElementById("stat-rata-kod").textContent = avgKab.toFixed(2);
+      document.getElementById("stat-predikat-kab").textContent = `Predikat: ${getPredikatKOD(avgKab).label}`;
+    }
+
+    // =========================================================================
+    // HALAMAN 3: RUANG ADMIN BAGIAN ORGANISASI
+    // =========================================================================
+    function openAdminLoginModal() {
+      if (appState.adminUnlocked) {
+        switchTab("admin");
+        return;
+      }
+      const modal = document.getElementById("admin-login-modal");
+      const input = document.getElementById("admin-pin-input");
+      if (input) input.value = "";
+      if (modal) {
+        modal.classList.remove("hidden");
+        setTimeout(() => input && input.focus(), 50);
+      }
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById("admin-login-modal").classList.add("hidden");
+    }
+
+    function submitAdminLogin() {
+      const pin = document.getElementById("admin-pin-input").value;
+      if (pin === ADMIN_PIN_CODE) {
+        appState.adminUnlocked = true;
+        closeAdminLoginModal();
+        updateAdminAuthUI();
+        switchTab("admin");
+        switchAdminSubTab("verifikasi");
+        showToast("Berhasil masuk sebagai Admin Bagian Organisasi.");
+      } else {
+        showToast("PIN Admin Organisasi salah (Gunakan 1234).", true);
+      }
+    }
+
+    function logoutAdminOrganisasi() {
+      appState.adminUnlocked = false;
+      updateAdminAuthUI();
+      switchTab("opd");
+      showToast("Keluar dari mode Admin Bagian Organisasi.");
+    }
+
+    function updateAdminAuthUI() {
+      const isAuth = appState.adminUnlocked;
+      document.getElementById("sidebar-admin-login-btn").classList.toggle("hidden", isAuth);
+      document.getElementById("sidebar-admin-logout-btn").classList.toggle("hidden", !isAuth);
+      document.getElementById("admin-locked-card").classList.toggle("hidden", isAuth);
+      document.getElementById("admin-workspace").classList.toggle("hidden", !isAuth);
+    }
+
+    function switchAdminSubTab(subTab) {
+      appState.adminSubTab = subTab;
+      ["verifikasi", "master", "gdrive"].forEach((name) => {
+        const panel = document.getElementById(`admin-panel-${name}`);
+        const btn = document.getElementById(`admin-subtab-${name}`);
+        const active = name === subTab;
+        if (panel) panel.classList.toggle("hidden", !active);
+        if (btn) {
+          btn.className = active
+            ? "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-900 text-white text-xs sm:text-sm font-bold shadow-sm transition"
+            : "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition";
+        }
+      });
+      if (subTab === "verifikasi") renderAdminMatrix();
+      if (subTab === "master") renderAdminMasterCards();
+      if (subTab === "gdrive") loadGdriveConfigToForm();
+      lucide.createIcons();
+    }
+
+    function renderAdminMatrix() {
+      const tbody = document.getElementById("admin-matrix-tbody");
+      if (!tbody) return;
+      tbody.innerHTML = "";
+      let grandSum = 0;
+
+      DAFTAR_OPD_REMBANG.forEach((opd) => {
+        const rec = appState.records[opd.id];
+        let total = 0;
+        let colsHtml = "";
+        INSTRUMEN_KOD.forEach((v) => {
+          const skor = getSkorVariabel(opd.id, v.no);
+          total += skor;
+          const isVerified = rec.variabel[v.no].skorAdmin !== null;
+          colsHtml += `
+            <td class="px-1.5 py-2.5 text-center">
+              <span class="inline-block w-6 py-0.5 rounded text-xs font-bold ${
+                isVerified ? "bg-emerald-100 text-emerald-900" : "bg-slate-100 text-slate-700"
+              }">${skor}</span>
+            </td>`;
+        });
+        grandSum += total;
+        const predikat = getPredikatKOD(total);
+        tbody.innerHTML += `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-3 py-2.5 text-center text-slate-500 font-medium">${opd.no}</td>
+            <td class="px-3 py-2.5 font-semibold text-slate-800 min-w-[260px] max-w-[340px] leading-snug">${opd.nama}</td>
+            ${colsHtml}
+            <td class="px-3 py-2.5 text-center font-extrabold text-blue-950 bg-blue-50/40">${total}</td>
+            <td class="px-3 py-2.5 text-center">
+              <span class="inline-block whitespace-nowrap px-2.5 py-1 rounded-full text-[11px] font-bold border ${predikat.badge}">${predikat.label}</span>
+            </td>
+            <td class="px-3 py-2.5 text-center">
+              <button type="button" onclick="openVerifikasiModal('${opd.id}')" class="px-3 py-1.5 rounded-lg bg-blue-800 hover:bg-blue-900 text-white text-xs font-semibold transition">Verifikasi</button>
+            </td>
+          </tr>`;
+      });
+
+      document.getElementById("admin-total-all").textContent = grandSum;
+      const nilaiKodKab = grandSum / DAFTAR_OPD_REMBANG.length;
+      document.getElementById("admin-nilai-kod-kab").textContent = `${nilaiKodKab.toFixed(2)} (${getPredikatKOD(nilaiKodKab).label})`;
+    }
+
+    function openVerifikasiModal(opdId) {
+      appState.activeVerifikasiOpdId = opdId;
+      const opd = DAFTAR_OPD_REMBANG.find((x) => x.id === opdId);
+      const rec = appState.records[opdId];
+
+      document.getElementById("modal-opd-title").textContent = `${opd.no}. ${opd.nama}`;
+      document.getElementById("modal-opd-subtitle").textContent = `Folder Drive: ${opd.folder} • PIC: ${rec.picNama || "-"} (${rec.picWa || "-"})`;
+
+      const body = document.getElementById("modal-verifikasi-body");
+      body.innerHTML = "";
+
+      INSTRUMEN_KOD.forEach((v) => {
+        const autoSkor = getAutoSkorVariabel(opdId, v.no);
+        const currentSkor = getSkorVariabel(opdId, v.no);
+        let allFilesHtml = "";
+        ["I", "II", "III", "IV", "V"].forEach((r) => {
+          (rec.variabel[v.no].filesByTingkat[r] || []).forEach((f) => {
+            allFilesHtml += `
+              <a href="${f.url}" target="_blank" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-medium">
+                <i data-lucide="file-check" class="w-3.5 h-3.5"></i>
+                <span>${f.name}</span>
+              </a>`;
+          });
+        });
+
+        let radioButtonsHtml = "";
+        [1, 2, 3, 4, 5].forEach((val) => {
+          const isSelected = currentSkor === val;
+          radioButtonsHtml += `
+            <button type="button" onclick="setVerifiedSkor('${opdId}', ${v.no}, ${val})" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${
+              isSelected
+                ? "bg-emerald-700 text-white border-emerald-700 shadow-sm"
+                : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+            }">Tingkat ${["I", "II", "III", "IV", "V"][val - 1]} (${val})</button>`;
+        });
+
+        body.innerHTML += `
+          <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+              <div>
+                <span class="text-xs font-bold text-blue-800">${v.kode}</span>
+                <h4 class="font-bold text-sm text-slate-900">${v.judul}</h4>
+              </div>
+              <span class="text-xs font-semibold text-slate-500">Klaim Bertingkat OPD: Tingkat ${["I", "II", "III", "IV", "V"][autoSkor - 1]} (${autoSkor})</span>
+            </div>
+            <div class="flex flex-wrap gap-2">${allFilesHtml || '<span class="text-xs text-slate-400 italic">Belum ada file bukti dukung yang diunggah OPD.</span>'}</div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+              <span class="text-xs font-bold text-slate-700">Penetapan Skor Sah Bagian Organisasi:</span>
+              <div class="flex flex-wrap gap-1.5">${radioButtonsHtml}</div>
+            </div>
+          </div>`;
+      });
+
+      document.getElementById("verifikasi-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    async function setVerifiedSkor(opdId, varNo, skor) {
+      appState.records[opdId].variabel[varNo].skorAdmin = skor;
+      saveStateToLocal();
+      openVerifikasiModal(opdId);
+      renderAdminMatrix();
+      renderMonitoringTable();
+      await syncSingleOpdToCloud(opdId);
+      showToast(`Skor sah Variabel ${varNo} ditetapkan menjadi ${skor}.`);
+    }
+
+    function closeVerifikasiModal() {
+      document.getElementById("verifikasi-modal").classList.add("hidden");
+    }
+
+    function renderAdminMasterCards() {
+      const container = document.getElementById("admin-master-cards-container");
+      if (!container) return;
+      container.innerHTML = "";
+      INSTRUMEN_KOD.forEach((v) => {
+        const penjelasanTeks = appState.adminPenjelasanVariabel[v.no] || "";
+        const tingkatListHtml = v.tingkatan
+          .map((t) => `<div class="flex items-start gap-2 text-xs text-slate-600 py-1 border-b border-slate-100 last:border-b-0"><span class="font-bold text-blue-900 shrink-0 w-16">Tingkat ${t.romawi}</span><span class="flex-1">${t.dataDukung}</span></div>`)
+          .join("");
+        container.innerHTML += `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded bg-blue-100 text-blue-900 text-xs font-extrabold">${v.kode}</span>
+                <button type="button" onclick="openAdminPenjelasanModal(${v.no})" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit
+                </button>
+              </div>
+              <h4 class="text-sm font-extrabold text-slate-900">${v.judul}</h4>
+              <p class="text-xs text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200 leading-relaxed">${penjelasanTeks}</p>
+            </div>
+            <div class="bg-amber-50/40 rounded-xl p-3 border border-amber-100">
+              <p class="text-[11px] font-bold uppercase text-amber-900 mb-1.5">Rincian Bukti Dukung Wajib:</p>
+              ${tingkatListHtml}
+            </div>
+          </div>`;
+      });
+      lucide.createIcons();
+    }
+
+    function openAdminPenjelasanModal(defaultVarNo = 1) {
+      const sel = document.getElementById("admin-penjelasan-select");
+      sel.innerHTML = "";
+      INSTRUMEN_KOD.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.no;
+        opt.textContent = `${v.kode} — ${v.judul}`;
+        sel.appendChild(opt);
+      });
+      sel.value = defaultVarNo;
+      loadAdminPenjelasanEditor(defaultVarNo);
+      document.getElementById("admin-penjelasan-modal").classList.remove("hidden");
+      lucide.createIcons();
+    }
+
+    function loadAdminPenjelasanEditor(varNo) {
+      const varObj = INSTRUMEN_KOD.find((x) => x.no === varNo);
+      if (!varObj) return;
+      document.getElementById("admin-nama-variabel-input").value = varObj.judul;
+      document.getElementById("admin-penjelasan-textarea").value = appState.adminPenjelasanVariabel[varNo] || "";
+      const listContainer = document.getElementById("admin-tingkat-buktidukung-list");
+      listContainer.innerHTML = "";
+      varObj.tingkatan.forEach((t) => {
+        listContainer.innerHTML += `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-blue-950">Tingkat ${t.romawi}</span>
+              <label class="inline-flex items-center gap-1.5 text-xs text-slate-600 cursor-pointer">
+                <input id="admin-tanpa-dok-${t.romawi}" type="checkbox" ${t.tanpaDokumen ? "checked" : ""} class="rounded border-slate-300" />
+                <span>Tanpa syarat unggah dokumen</span>
+              </label>
+            </div>
+            <input id="admin-buktidukung-${t.romawi}" type="text" value="${t.dataDukung.replace(/"/g, "&quot;")}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-800 bg-white focus:ring-2 focus:ring-amber-600 outline-none" />
+          </div>`;
+      });
+    }
+
+    async function simpanAdminPenjelasan() {
+      const varNo = Number(document.getElementById("admin-penjelasan-select").value);
+      const varObj = INSTRUMEN_KOD.find((x) => x.no === varNo);
+      const newJudul = document.getElementById("admin-nama-variabel-input").value.trim();
+      const newPenjelasan = document.getElementById("admin-penjelasan-textarea").value.trim();
+      if (newJudul) varObj.judul = newJudul;
+      appState.adminPenjelasanVariabel[varNo] = newPenjelasan;
+      varObj.tingkatan.forEach((t) => {
+        const inputBukti = document.getElementById(`admin-buktidukung-${t.romawi}`);
+        const checkTanpa = document.getElementById(`admin-tanpa-dok-${t.romawi}`);
+        if (inputBukti && inputBukti.value.trim()) t.dataDukung = inputBukti.value.trim();
+        if (checkTanpa) t.tanpaDokumen = checkTanpa.checked;
+      });
+      saveStateToLocal();
+      renderVariabelList();
+      updateOpdSummary();
+      renderAdminMasterCards();
+      await syncMasterToCloud();
+      showToast(`Perubahan master ${varObj.kode} berhasil disimpan.`);
+    }
+
+    function closeAdminPenjelasanModal() {
+      document.getElementById("admin-penjelasan-modal").classList.add("hidden");
+    }
+
+    // =========================================================================
+    // SINKRONISASI CLOUD GOOGLE DRIVE & GOOGLE SHEETS
+    // =========================================================================
+    function getVariabelFolderPayload() {
+      return INSTRUMEN_KOD.map((v) => ({ no: v.no, folderName: `VARIABEL ${v.no} - ${v.judul}` }));
+    }
+
+    function loadGdriveConfigToForm() {
+      const input = document.getElementById("gdrive-gas-url-input");
+      if (input) input.value = GAS_WEB_APP_URL;
+      updateDriveSyncBadge();
+    }
+
+    function updateDriveSyncBadge(lastSyncLabel) {
+      const connected = isCloudConnected();
+      const sidebarStatus = document.getElementById("sidebar-drive-status");
+      const sidebarDot = document.getElementById("sidebar-drive-dot");
+      const sidebarLastSync = document.getElementById("sidebar-last-sync");
+      const gdriveStatusText = document.getElementById("gdrive-connection-status-text");
+
+      if (sidebarStatus) sidebarStatus.textContent = connected ? "Live Cloud Sync Aktif" : "Mode Simulasi Lokal";
+      if (sidebarDot) {
+        sidebarDot.className = connected
+          ? "w-2 h-2 rounded-full bg-emerald-400 animate-pulse"
+          : "w-2 h-2 rounded-full bg-amber-400 animate-pulse";
+      }
+      if (sidebarLastSync && lastSyncLabel) sidebarLastSync.textContent = lastSyncLabel;
+      if (gdriveStatusText) {
+        gdriveStatusText.textContent = connected
+          ? "Terhubung ke Google Apps Script Web App (/exec)"
+          : "Belum dikonfigurasi";
+      }
+    }
+
+    async function saveGdriveConfig() {
+      const url = document.getElementById("gdrive-gas-url-input").value.trim();
+      if (url && !url.startsWith("https://script.google.com/")) {
+        showToast("URL harus diawali https://script.google.com/...", true);
+        return;
+      }
+      GAS_WEB_APP_URL = url;
+      localStorage.setItem(STORAGE_KEY_GAS_URL, url);
+      updateDriveSyncBadge();
+      if (url) {
+        await manualPullFromGdrive();
+      } else {
+        showToast("URL dikosongkan.");
+      }
+    }
+
+    function copyShareableOpdLink() {
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = GAS_WEB_APP_URL ? `${baseUrl}?gas=${encodeURIComponent(GAS_WEB_APP_URL)}` : baseUrl;
+      const ta = document.createElement("textarea");
+      ta.value = shareUrl;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Tautan Portal OPD berhasil disalin ke clipboard.");
+      } catch (e) {
+        showToast("Gagal menyalin tautan otomatis.", true);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyGasTemplateCode() {
+      const codeEl = document.getElementById("gas-template-code");
+      if (!codeEl) return;
+      const ta = document.createElement("textarea");
+      ta.value = codeEl.textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Kode template Google Apps Script (Code.gs) berhasil disalin.");
+      } catch (e) {
+        showToast("Gagal menyalin kode otomatis.", true);
+      }
+      document.body.removeChild(ta);
     }
 
     async function syncSingleOpdToCloud(opdId) {
-      if (!isCloudConnected()) return;
-      const opd = DAFTAR_OPD_REMBANG.find((o) => o.id === opdId);
-      const record = appState.records[opdId];
+      if (!isCloudConnected() || !appState.records[opdId]) return;
+      const opd = DAFTAR_OPD_REMBANG.find((x) => x.id === opdId);
       try {
         await fetch(GAS_WEB_APP_URL, {
           method: "POST",
-          redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "saveOpdRecord",
             opdId,
-            opdFolderName: opd ? opd.folder : "",
+            opdFolderName: opd ? opd.folder : null,
             variabelList: getVariabelFolderPayload(),
-            record
+            record: appState.records[opdId]
           })
         });
       } catch (err) {
-        console.warn("Gagal sinkron OPD ke cloud:", err);
+        console.warn("Sinkronisasi record OPD gagal:", err);
       }
     }
 
@@ -1201,7 +2097,6 @@ function jsonOut(obj) {
       try {
         await fetch(GAS_WEB_APP_URL, {
           method: "POST",
-          redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "saveMaster",
@@ -1210,937 +2105,48 @@ function jsonOut(obj) {
               instrumenCustom: INSTRUMEN_KOD.map((v) => ({
                 no: v.no,
                 judul: v.judul,
-                tingkatan: v.tingkatan.map((t) => ({ romawi: t.romawi, dataDukung: t.dataDukung }))
+                tingkatan: v.tingkatan.map((t) => ({ romawi: t.romawi, dataDukung: t.dataDukung, tanpaDokumen: !!t.tanpaDokumen }))
               }))
             }
           })
         });
       } catch (err) {
-        console.warn("Gagal sinkron master ke cloud:", err);
+        console.warn("Sinkronisasi master gagal:", err);
       }
     }
 
-    async function syncStateToCloud(createFolders = false) {
-      if (!isCloudConnected()) return;
+    async function manualPushToGdrive() {
+      if (!isCloudConnected()) {
+        showToast("Masukkan URL Google Apps Script (/exec) terlebih dahulu.", true);
+        return;
+      }
+      showToast("Menyinkronkan data ke Google Drive & Google Sheets...");
       try {
         await fetch(GAS_WEB_APP_URL, {
           method: "POST",
-          redirect: "follow",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
             action: "saveState",
-            opdFolders: createFolders ? DAFTAR_OPD_REMBANG.map((o) => o.folder) : null,
-            variabelList: createFolders ? getVariabelFolderPayload() : null,
             state: {
               records: appState.records,
               adminPenjelasanVariabel: appState.adminPenjelasanVariabel,
               instrumenCustom: INSTRUMEN_KOD.map((v) => ({
                 no: v.no,
                 judul: v.judul,
-                tingkatan: v.tingkatan.map((t) => ({ romawi: t.romawi, dataDukung: t.dataDukung }))
+                tingkatan: v.tingkatan.map((t) => ({ romawi: t.romawi, dataDukung: t.dataDukung, tanpaDokumen: !!t.tanpaDokumen }))
               }))
             }
           })
         });
+        showToast("Sinkronisasi ke Google Drive berhasil.");
       } catch (err) {
-        console.warn("Gagal saveState ke cloud:", err);
+        showToast("Gagal menyinkronkan ke Google Drive.", true);
       }
-    }
-
-    function recalcOpdScores(opdId) {
-      const rec = appState.records[opdId];
-      if (!rec) return;
-      const romawiOrder = ["I", "II", "III", "IV", "V"];
-      INSTRUMEN_KOD.forEach((v) => {
-        const vd = rec.variabel[v.no];
-        let highest = 1;
-        for (let i = 0; i < romawiOrder.length; i++) {
-          const r = romawiOrder[i];
-          if ((vd.filesByTingkat[r] || []).length > 0) {
-            highest = i + 1;
-          } else {
-            break;
-          }
-        }
-        vd.skorMandiri = highest;
-      });
-    }
-
-    function getOpdEffectiveScore(opdId) {
-      const rec = appState.records[opdId];
-      let total = 0;
-      let totalFiles = 0;
-      INSTRUMEN_KOD.forEach((v) => {
-        const vd = rec.variabel[v.no];
-        const s = vd.skorAdmin !== null && vd.skorAdmin !== undefined ? Number(vd.skorAdmin) : Number(vd.skorMandiri || 1);
-        total += s;
-        ["I", "II", "III", "IV", "V"].forEach((r) => {
-          totalFiles += (vd.filesByTingkat[r] || []).length;
-        });
-      });
-      return { total, totalFiles };
-    }
-
-    function getPredikatKOD(skor) {
-      if (skor > 46) return { label: "Sangat Tinggi", badge: "bg-emerald-100 text-emerald-800" };
-      if (skor > 37) return { label: "Tinggi", badge: "bg-blue-100 text-blue-800" };
-      if (skor > 28) return { label: "Sedang", badge: "bg-amber-100 text-amber-800" };
-      if (skor > 19) return { label: "Rendah", badge: "bg-orange-100 text-orange-800" };
-      return { label: "Sangat Rendah", badge: "bg-red-100 text-red-800" };
-    }
-
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const res = String(reader.result || "");
-          const commaIdx = res.indexOf(",");
-          resolve(commaIdx >= 0 ? res.slice(commaIdx + 1) : res);
-        };
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-      });
-    }
-
-    let toastTimer = null;
-    function showToast(msg, isError = false) {
-      const toast = document.getElementById("toast");
-      const msgEl = document.getElementById("toast-msg");
-      if (!toast || !msgEl) return;
-      msgEl.textContent = msg;
-      toast.className = `fixed bottom-5 right-5 z-50 ${isError ? "bg-red-900 border border-red-700" : "bg-slate-900"} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2`;
-      toast.classList.remove("hidden");
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("hidden");
-      }, 4000);
-    }
-
-    // =========================================================================
-    // PROSES UNGGAH MULTI-FILE PER TINGKATAN
-    // =========================================================================
-    async function handleUploadFile(variabelNo, romawi, inputEl) {
-      const filesArray = Array.from(inputEl.files || []);
-      if (filesArray.length === 0) return;
-      inputEl.value = "";
-
-      const opdId = appState.selectedOpdId;
-      const opd = DAFTAR_OPD_REMBANG.find((x) => x.id === opdId);
-      const variabelObj = INSTRUMEN_KOD.find((x) => x.no === variabelNo);
-      const labelInput = document.getElementById(`label-input-${variabelNo}-${romawi}`);
-      const label = labelInput ? labelInput.value.trim() : "";
-
-      const now = new Date();
-      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-
-      // Kunci tombol & tampilkan indikator loading
-      appState.isSyncing = true;
-      const modalBody = document.getElementById("opd-modal-body");
-      const allUploadBtns = modalBody ? modalBody.querySelectorAll("button[id^='btn-upload-']") : [];
-      allUploadBtns.forEach((b) => { b.disabled = true; });
-      if (labelInput) labelInput.disabled = true;
-
-      const activeBtn = document.getElementById(`btn-upload-${variabelNo}-${romawi}`);
-      const progressBox = document.getElementById(`upload-progress-${variabelNo}-${romawi}`);
-      const progressText = document.getElementById(`upload-progress-text-${variabelNo}-${romawi}`);
-      if (activeBtn) {
-        activeBtn.innerHTML = `<svg class="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path></svg><span>Mengunggah (${filesArray.length} File)...</span>`;
-      }
-      if (progressBox) {
-        progressBox.classList.remove("hidden");
-        progressBox.classList.add("flex");
-      }
-
-      let uploadedCount = 0;
-      let lastErrorMsg = "";
-
-      try {
-        if (isCloudConnected()) {
-          if (progressText) progressText.textContent = "Menyelaraskan data terbaru dengan server...";
-          await loadStateFromCloud(opdId);
-        }
-
-        const currentRec = appState.records[opdId];
-        const currentVarData = currentRec.variabel[variabelNo];
-
-        for (let idx = 0; idx < filesArray.length; idx++) {
-          const file = filesArray[idx];
-          const safeLabel = label ? label.replace(/[^a-zA-Z0-9 _-]/g, "").trim().replace(/\s+/g, "_") + "_" : "";
-          const formattedName = `[Tingkat_${romawi}]_${safeLabel}${file.name}`;
-          if (progressText) {
-            progressText.textContent = `Mengunggah file ${idx + 1}/${filesArray.length}: "${file.name}" ke Google Drive...`;
-          }
-
-          if (isCloudConnected()) {
-            const base64Data = await fileToBase64(file);
-            const res = await fetch(GAS_WEB_APP_URL, {
-              method: "POST",
-              redirect: "follow",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({
-                action: "upload",
-                opdFolderName: opd.folder,
-                variabelNo,
-                variabelFolderName: `VARIABEL ${variabelNo} - ${variabelObj.judul}`,
-                tingkatRomawi: romawi,
-                originalName: safeLabel + file.name,
-                labelDokumen: label,
-                mimeType: file.type || "application/octet-stream",
-                base64Data
-              })
-            });
-
-            const rawText = await res.text();
-            let result;
-            try {
-              result = JSON.parse(rawText);
-            } catch (parseErr) {
-              throw new Error("Respon Google Apps Script tidak valid. Pastikan 'Who has access' diatur ke 'Anyone' dan sudah Deploy New Version.");
-            }
-
-            if (result.status === "success" && result.file) {
-              currentVarData.filesByTingkat[romawi].push(result.file);
-              uploadedCount++;
-            } else {
-              throw new Error(result.message || "Gagal menyimpan file ke Google Drive.");
-            }
-          } else {
-            const blobUrl = URL.createObjectURL(file);
-            currentVarData.filesByTingkat[romawi].push({
-              id: "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-              name: formattedName,
-              label,
-              url: blobUrl,
-              time: timeStr
-            });
-            uploadedCount++;
-          }
-        }
-
-        if (uploadedCount > 0) {
-          if (labelInput) labelInput.value = "";
-          recalcOpdScores(opdId);
-          saveStateToLocal();
-          if (isCloudConnected()) {
-            if (progressText) progressText.textContent = "Menyimpan catatan dokumen ke database...";
-            await syncSingleOpdToCloud(opdId);
-            updateSyncStatusUI(true);
-          }
-          renderOpdModalBody();
-          renderVariabelList();
-          updateOpdSummary();
-          renderMonitoringTable();
-          if (appState.adminUnlocked) renderAdminMatrix();
-          showToast(`${uploadedCount} file berhasil masuk ke Tingkat ${romawi}!`);
-        }
-      } catch (err) {
-        console.error("Upload error:", err);
-        lastErrorMsg = err.message || "Terjadi kesalahan saat mengunggah file.";
-        showToast(`Gagal unggah: ${lastErrorMsg}`, true);
-      } finally {
-        appState.isSyncing = false;
-        if (appState.activeModalVariabelNo) {
-          renderOpdModalBody();
-          lucide.createIcons();
-        }
-      }
-    }
-
-    // =========================================================================
-    // NAVIGASI & SIDEBAR
-    // =========================================================================
-    function toggleSidebar(forceState) {
-      const sidebar = document.getElementById("app-sidebar");
-      const backdrop = document.getElementById("sidebar-backdrop");
-      const isMobile = window.innerWidth < 1024;
-      if (isMobile) {
-        const shouldOpen = typeof forceState === "boolean" ? forceState : sidebar.classList.contains("-translate-x-full");
-        sidebar.classList.toggle("-translate-x-full", !shouldOpen);
-        backdrop.classList.toggle("hidden", !shouldOpen);
-      } else {
-        appState.sidebarCollapsed = typeof forceState === "boolean" ? !forceState : !appState.sidebarCollapsed;
-        sidebar.classList.toggle("w-64", !appState.sidebarCollapsed);
-        sidebar.classList.toggle("w-20", appState.sidebarCollapsed);
-        document.querySelectorAll(".sidebar-label").forEach((el) => {
-          el.classList.toggle("hidden", appState.sidebarCollapsed);
-        });
-      }
-    }
-
-    function switchTab(tab) {
-      appState.activeTab = tab;
-      ["opd", "monitoring", "admin"].forEach((t) => {
-        const viewEl = document.getElementById(`view-${t}`);
-        const btnEl = document.getElementById(`tab-${t}`);
-        if (viewEl) viewEl.classList.toggle("hidden", t !== tab);
-        if (btnEl) {
-          btnEl.className = t === tab
-            ? "w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold transition bg-blue-600 text-white shadow-sm"
-            : "w-full flex items-center gap-3 px-3 py-3 rounded-xl text-sm font-semibold transition text-slate-300 hover:bg-slate-900 hover:text-white";
-        }
-      });
-
-      if (tab === "monitoring") renderMonitoringTable();
-      if (tab === "admin") updateAdminWorkspaceVisibility();
-      if (window.innerWidth < 1024) toggleSidebar(false);
-    }
-
-    // =========================================================================
-    // HALAMAN 1: PORTAL OPD
-    // =========================================================================
-    function initOpdDropdown() {
-      const sel = document.getElementById("opd-select");
-      if (!sel) return;
-      sel.innerHTML = DAFTAR_OPD_REMBANG.map((o) => `<option value="${o.id}">${o.nama}</option>`).join("");
-      sel.value = appState.selectedOpdId;
-      selectOpd(appState.selectedOpdId, false);
-    }
-
-    async function selectOpd(opdId, fetchCloud = true) {
-      appState.selectedOpdId = opdId;
-      saveStateToLocal();
-      if (fetchCloud && isCloudConnected()) {
-        await loadStateFromCloud(opdId);
-      }
-      const opd = DAFTAR_OPD_REMBANG.find((o) => o.id === opdId);
-      const rec = appState.records[opdId];
-      recalcOpdScores(opdId);
-
-      const folderPreview = document.getElementById("active-folder-preview");
-      if (folderPreview && opd) folderPreview.textContent = `PENILAIAN KOD KAB. REMBANG 2026 / ${opd.folder}`;
-      const picNama = document.getElementById("pic-nama");
-      const picWa = document.getElementById("pic-wa");
-      if (picNama) picNama.value = rec.picNama || "";
-      if (picWa) picWa.value = rec.picWa || "";
-
-      updateOpdSummary();
-      renderVariabelList();
-    }
-
-    function savePicInfo() {
-      const rec = appState.records[appState.selectedOpdId];
-      rec.picNama = document.getElementById("pic-nama").value.trim();
-      rec.picWa = document.getElementById("pic-wa").value.trim();
-      saveStateToLocal();
-    }
-
-    function updateOpdSummary() {
-      const { total, totalFiles } = getOpdEffectiveScore(appState.selectedOpdId);
-      const pred = getPredikatKOD(total);
-      const filesEl = document.getElementById("opd-total-files");
-      const skorEl = document.getElementById("opd-skor-sementara");
-      if (filesEl) filesEl.textContent = `${totalFiles} File`;
-      if (skorEl) skorEl.textContent = `${total} / 55 (${pred.label})`;
-    }
-
-    async function simpanRekapOPD() {
-      savePicInfo();
-      const rec = appState.records[appState.selectedOpdId];
-      rec.updatedAt = new Date().toLocaleString("id-ID");
-      saveStateToLocal();
-      if (isCloudConnected()) {
-        showToast("Menyinkronkan data OPD & folder Google Drive...");
-        await syncSingleOpdToCloud(appState.selectedOpdId);
-        updateSyncStatusUI(true);
-        showToast("Data OPD berhasil disimpan & disinkronkan ke Google Drive!");
-      } else {
-        showToast("Data OPD tersimpan di browser lokal.");
-      }
-    }
-
-    function setVariabelViewMode(mode) {
-      appState.variabelViewMode = mode;
-      document.getElementById("variabel-table-view").classList.toggle("hidden", mode !== "table");
-      document.getElementById("variabel-grid-view").classList.toggle("hidden", mode !== "grid");
-      renderVariabelList();
-    }
-
-    function renderVariabelList() {
-      const rec = appState.records[appState.selectedOpdId];
-      const tbody = document.getElementById("variabel-tbody");
-      const grid = document.getElementById("variabel-grid-view");
-      const romawiMap = ["", "I", "II", "III", "IV", "V"];
-
-      if (tbody) {
-        tbody.innerHTML = INSTRUMEN_KOD.map((v) => {
-          const vd = rec.variabel[v.no];
-          const skor = vd.skorAdmin !== null ? vd.skorAdmin : vd.skorMandiri;
-          const fileCount = ["I", "II", "III", "IV", "V"].reduce((acc, r) => acc + (vd.filesByTingkat[r] || []).length, 0);
-          return `
-            <tr class="hover:bg-slate-50 transition">
-              <td class="px-5 py-3.5 text-center font-bold text-slate-500">${v.no}</td>
-              <td class="px-4 py-3.5">
-                <p class="font-bold text-slate-900">${v.judul}</p>
-                <p class="text-[11px] text-slate-500 mt-0.5">${fileCount} dokumen terunggah</p>
-              </td>
-              <td class="px-4 py-3.5 text-center">
-                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">
-                  Tingkat ${romawiMap[skor]} (Skor ${skor})
-                </span>
-              </td>
-              <td class="px-5 py-3.5 text-right">
-                <button type="button" onclick="openOpdVariabelModal(${v.no})" class="px-3.5 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold shadow-sm transition">
-                  Variabel ${v.no}
-                </button>
-              </td>
-            </tr>
-          `;
-        }).join("");
-      }
-
-      if (grid) {
-        grid.innerHTML = INSTRUMEN_KOD.map((v) => {
-          const vd = rec.variabel[v.no];
-          const skor = vd.skorAdmin !== null ? vd.skorAdmin : vd.skorMandiri;
-          const fileCount = ["I", "II", "III", "IV", "V"].reduce((acc, r) => acc + (vd.filesByTingkat[r] || []).length, 0);
-          return `
-            <div class="p-4 rounded-2xl border border-slate-200 bg-white hover:border-blue-300 shadow-sm flex flex-col justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span class="text-[11px] font-extrabold text-blue-700 uppercase">${v.kode}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-800">Skor ${skor}</span>
-                </div>
-                <h3 class="font-bold text-sm text-slate-900 mt-1">${v.judul}</h3>
-                <p class="text-xs text-slate-500 mt-1">${fileCount} dokumen terunggah</p>
-              </div>
-              <button type="button" onclick="openOpdVariabelModal(${v.no})" class="w-full py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold transition">
-                Buka Variabel ${v.no}
-              </button>
-            </div>
-          `;
-        }).join("");
-      }
-      lucide.createIcons();
-    }
-
-    // =========================================================================
-    // MODAL PENGISIAN BERTINGKAT OPD
-    // =========================================================================
-    function openOpdVariabelModal(variabelNo) {
-      appState.activeModalVariabelNo = variabelNo;
-      appState.showPenjelasanBox = false;
-      const v = INSTRUMEN_KOD.find((x) => x.no === variabelNo);
-      const opd = DAFTAR_OPD_REMBANG.find((x) => x.id === appState.selectedOpdId);
-
-      document.getElementById("opd-modal-kode").textContent = `${v.kode} (${v.no} DARI 11)`;
-      document.getElementById("opd-modal-judul").textContent = v.judul;
-      document.getElementById("opd-modal-nama-opd").textContent = opd ? opd.nama : "";
-      document.getElementById("opd-modal-var-full").textContent = `${v.kode} — ${v.judul}`;
-
-      renderOpdModalBody();
-      document.getElementById("opd-variabel-modal").classList.remove("hidden");
-      lucide.createIcons();
-    }
-
-    function closeOpdVariabelModal() {
-      document.getElementById("opd-variabel-modal").classList.add("hidden");
-      appState.activeModalVariabelNo = null;
-    }
-
-    function togglePenjelasanBox() {
-      appState.showPenjelasanBox = !appState.showPenjelasanBox;
-      renderOpdModalBody();
-      lucide.createIcons();
-    }
-
-    function renderOpdModalBody() {
-      const vNo = appState.activeModalVariabelNo;
-      if (!vNo) return;
-      const v = INSTRUMEN_KOD.find((x) => x.no === vNo);
-      const rec = appState.records[appState.selectedOpdId];
-      const vd = rec.variabel[vNo];
-      const romawiMap = ["", "I", "II", "III", "IV", "V"];
-      const skor = vd.skorAdmin !== null ? vd.skorAdmin : vd.skorMandiri;
-
-      document.getElementById("opd-modal-capaian-badge").textContent = `Capaian Bertingkat: Tingkat ${romawiMap[skor]} (Skor ${skor})`;
-
-      let totalDocs = 0;
-      ["I", "II", "III", "IV", "V"].forEach((r) => { totalDocs += (vd.filesByTingkat[r] || []).length; });
-      document.getElementById("opd-modal-footer-info").textContent = `${totalDocs} Dokumen Terunggah pada Variabel Ini`;
-
-      const penjelasanHtml = appState.showPenjelasanBox ? `
-        <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-950 space-y-1.5">
-          <p class="font-bold uppercase text-blue-800">Penjelasan Resmi ${v.kode}:</p>
-          <p class="leading-relaxed">${appState.adminPenjelasanVariabel[v.no] || "-"}</p>
-        </div>
-      ` : "";
-
-      const tingkatHtml = v.tingkatan.map((t, idx) => {
-        const files = vd.filesByTingkat[t.romawi] || [];
-        const prevRom = idx > 0 ? v.tingkatan[idx - 1].romawi : null;
-        const unlocked = idx === 0 || (vd.filesByTingkat[prevRom] || []).length > 0 || files.length > 0;
-        const inputId = `file-picker-${v.no}-${t.romawi}`;
-
-        const filesListHtml = files.length > 0 ? `
-          <div class="mt-3 space-y-1.5">
-            ${files.map((f, fIdx) => `
-              <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-emerald-50/80 border border-emerald-200 text-xs">
-                <a href="${f.url}" target="_blank" rel="noopener" class="font-semibold text-emerald-900 hover:underline truncate flex items-center gap-1.5">
-                  <i data-lucide="file-check" class="w-3.5 h-3.5 text-emerald-700 shrink-0"></i>
-                  <span class="truncate">${f.name}</span>
-                </a>
-                <button type="button" onclick="deleteUploadedFile(${v.no}, '${t.romawi}', ${fIdx})" class="px-2 py-1 rounded bg-red-100 hover:bg-red-200 text-red-700 font-bold text-[11px] shrink-0">
-                  Hapus
-                </button>
-              </div>
-            `).join("")}
-          </div>
-        ` : "";
-
-        return `
-          <div class="p-4 sm:p-5 rounded-2xl border ${unlocked ? "bg-white border-slate-200 shadow-sm" : "bg-slate-100/80 border-slate-200 opacity-75"} space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2">
-                <span class="w-7 h-7 rounded-full ${unlocked ? "bg-blue-100 text-blue-900" : "bg-slate-200 text-slate-600"} font-extrabold text-xs flex items-center justify-center">
-                  ${t.romawi}
-                </span>
-                <span class="font-extrabold text-sm text-slate-900">Tingkat ${t.romawi}</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${
-                  files.length > 0
-                    ? "bg-emerald-100 text-emerald-800"
-                    : unlocked
-                      ? "bg-amber-100 text-amber-800"
-                      : "bg-slate-200 text-slate-600"
-                }">
-                  ${files.length > 0 ? `Terpenuhi (${files.length} File)` : unlocked ? "Terbuka — Silakan Unggah Eviden" : `Terkunci — Penuhi Tingkat ${prevRom} Terlebih Dahulu`}
-                </span>
-              </div>
-              <span class="text-xs italic text-slate-500">${t.judul}</span>
-            </div>
-
-            <p class="text-xs text-slate-700"><strong>Indikator:</strong> ${t.indikator}</p>
-
-            <div class="px-3.5 py-2.5 rounded-xl ${unlocked ? "bg-amber-50 border border-amber-200 text-amber-950" : "bg-slate-200/70 text-slate-600"} text-xs">
-              <strong>Data Dukung Dipersyaratkan:</strong> ${t.dataDukung}
-            </div>
-
-            ${unlocked ? `
-              <div class="flex flex-col sm:flex-row gap-2 pt-1">
-                <input id="label-input-${v.no}-${t.romawi}" type="text" placeholder="Keterangan/Label dokumen tambahan Tingkat ${t.romawi}..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-blue-300 text-xs focus:ring-2 focus:ring-blue-600 outline-none" />
-                <input id="${inputId}" type="file" multiple class="hidden" onchange="handleUploadFile(${v.no}, '${t.romawi}', this)" />
-                <button id="btn-upload-${v.no}-${t.romawi}" type="button" onclick="document.getElementById('${inputId}').click()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 disabled:bg-slate-400 disabled:cursor-not-allowed text-white text-xs font-bold shadow-sm transition shrink-0">
-                  <i data-lucide="file-plus" class="w-4 h-4"></i>
-                  <span>+ Unggah File Tingkat ${t.romawi} (Multi-File)</span>
-                </button>
-              </div>
-              <div id="upload-progress-${v.no}-${t.romawi}" class="hidden items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 font-semibold">
-                <svg class="animate-spin h-4 w-4 text-blue-700 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
-                </svg>
-                <span id="upload-progress-text-${v.no}-${t.romawi}">Sedang mengunggah file ke Google Drive...</span>
-              </div>
-            ` : ""}
-
-            ${filesListHtml}
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("opd-modal-body").innerHTML = penjelasanHtml + tingkatHtml;
-    }
-
-    async function deleteUploadedFile(variabelNo, romawi, fileIndex) {
-      const opdId = appState.selectedOpdId;
-      const rec = appState.records[opdId];
-      const files = rec.variabel[variabelNo].filesByTingkat[romawi] || [];
-      const targetFile = files[fileIndex];
-      if (!targetFile) return;
-
-      files.splice(fileIndex, 1);
-      recalcOpdScores(opdId);
-      saveStateToLocal();
-      renderOpdModalBody();
-      renderVariabelList();
-      updateOpdSummary();
-      renderMonitoringTable();
-      lucide.createIcons();
-
-      if (isCloudConnected()) {
-        try {
-          if (targetFile.id && !String(targetFile.id).startsWith("local_")) {
-            await fetch(GAS_WEB_APP_URL, {
-              method: "POST",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify({ action: "delete", fileId: targetFile.id })
-            });
-          }
-          await syncSingleOpdToCloud(opdId);
-        } catch (err) {
-          console.warn("Gagal menghapus file di Drive:", err);
-        }
-      }
-      showToast("Dokumen berhasil dihapus.");
-    }
-
-    // =========================================================================
-    // HALAMAN 2: MONITORING PUBLIK
-    // =========================================================================
-    function renderMonitoringTable() {
-      const tbody = document.getElementById("monitoring-tbody");
-      const searchEl = document.getElementById("monitoring-search");
-      const keyword = searchEl ? searchEl.value.trim().toLowerCase() : "";
-
-      let opdWithFiles = 0;
-      let sumAllOpd = 0;
-
-      DAFTAR_OPD_REMBANG.forEach((opd) => {
-        const { total, totalFiles } = getOpdEffectiveScore(opd.id);
-        sumAllOpd += total;
-        if (totalFiles > 0) opdWithFiles++;
-      });
-
-      const rataKab = (sumAllOpd / DAFTAR_OPD_REMBANG.length).toFixed(2);
-      const predKab = getPredikatKOD(Number(rataKab));
-
-      const statSelesai = document.getElementById("stat-opd-selesai");
-      const statRata = document.getElementById("stat-rata-kod");
-      const statPred = document.getElementById("stat-predikat-kab");
-      if (statSelesai) statSelesai.textContent = `${opdWithFiles} / ${DAFTAR_OPD_REMBANG.length}`;
-      if (statRata) statRata.textContent = rataKab;
-      if (statPred) statPred.textContent = `Predikat: ${predKab.label}`;
-
-      if (!tbody) return;
-      const filtered = DAFTAR_OPD_REMBANG.filter((opd) => opd.nama.toLowerCase().includes(keyword));
-
-      tbody.innerHTML = filtered.map((opd, idx) => {
-        const rec = appState.records[opd.id];
-        const { total, totalFiles } = getOpdEffectiveScore(opd.id);
-        const pred = getPredikatKOD(total);
-
-        const cells = INSTRUMEN_KOD.map((v) => {
-          const vd = rec.variabel[v.no];
-          const s = vd.skorAdmin !== null ? vd.skorAdmin : vd.skorMandiri;
-          return `<td class="px-2 py-2.5 text-center font-bold text-slate-700">${s}</td>`;
-        }).join("");
-
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="px-3 py-2.5 text-center text-slate-500">${idx + 1}</td>
-            <td class="px-4 py-2.5 font-semibold text-slate-900">${opd.nama}</td>
-            ${cells}
-            <td class="px-3 py-2.5 text-center font-extrabold text-blue-950">${total}</td>
-            <td class="px-3 py-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${pred.badge}">${pred.label}</span></td>
-            <td class="px-3 py-2.5 text-center font-semibold text-slate-600">${totalFiles} File</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    // =========================================================================
-    // LOGIN & LOGOUT ADMIN BAGIAN ORGANISASI
-    // =========================================================================
-    function openAdminLoginModal() {
-      const modal = document.getElementById("admin-login-modal");
-      const inp = document.getElementById("admin-pin-input");
-      if (inp) inp.value = "";
-      if (modal) modal.classList.remove("hidden");
-      setTimeout(() => { if (inp) inp.focus(); }, 50);
-    }
-
-    function closeAdminLoginModal() {
-      const modal = document.getElementById("admin-login-modal");
-      if (modal) modal.classList.add("hidden");
-    }
-
-    function submitAdminLogin() {
-      const inp = document.getElementById("admin-pin-input");
-      const pin = inp ? inp.value.trim() : "";
-      if (pin !== ADMIN_PIN_CODE) {
-        showToast("PIN Admin Bagian Organisasi salah!", true);
-        return;
-      }
-      appState.adminUnlocked = true;
-      closeAdminLoginModal();
-      switchTab("admin");
-      updateAdminWorkspaceVisibility();
-      showToast("Berhasil masuk sebagai Admin Bagian Organisasi.");
-    }
-
-    function logoutAdminOrganisasi() {
-      appState.adminUnlocked = false;
-      updateAdminWorkspaceVisibility();
-      showToast("Keluar dari Mode Admin Bagian Organisasi.");
-    }
-
-    function updateAdminWorkspaceVisibility() {
-      const lockedCard = document.getElementById("admin-locked-card");
-      const workspace = document.getElementById("admin-workspace");
-      const loginBtn = document.getElementById("sidebar-admin-login-btn");
-      const logoutBtn = document.getElementById("sidebar-admin-logout-btn");
-
-      if (lockedCard) lockedCard.classList.toggle("hidden", appState.adminUnlocked);
-      if (workspace) workspace.classList.toggle("hidden", !appState.adminUnlocked);
-      if (loginBtn) loginBtn.classList.toggle("hidden", appState.adminUnlocked);
-      if (logoutBtn) logoutBtn.classList.toggle("hidden", !appState.adminUnlocked);
-
-      if (appState.adminUnlocked) {
-        switchAdminSubTab(appState.adminSubTab || "verifikasi");
-      }
-      lucide.createIcons();
-    }
-
-    function switchAdminSubTab(sub) {
-      appState.adminSubTab = sub;
-      ["verifikasi", "master", "gdrive"].forEach((s) => {
-        const panel = document.getElementById(`admin-panel-${s}`);
-        const btn = document.getElementById(`admin-subtab-${s}`);
-        if (panel) panel.classList.toggle("hidden", s !== sub);
-        if (btn) {
-          btn.className = s === sub
-            ? "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-900 text-white text-xs sm:text-sm font-bold shadow-sm transition"
-            : "inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-slate-600 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition";
-        }
-      });
-
-      if (sub === "verifikasi") renderAdminMatrix();
-      if (sub === "master") renderAdminMasterCards();
-      if (sub === "gdrive") {
-        const inp = document.getElementById("gdrive-gas-url-input");
-        if (inp) inp.value = GAS_WEB_APP_URL;
-        updateSyncStatusUI(false);
-      }
-      lucide.createIcons();
-    }
-
-    function renderAdminMatrix() {
-      const tbody = document.getElementById("admin-matrix-tbody");
-      if (!tbody) return;
-      let totalAll = 0;
-
-      tbody.innerHTML = DAFTAR_OPD_REMBANG.map((opd, idx) => {
-        const rec = appState.records[opd.id];
-        const { total } = getOpdEffectiveScore(opd.id);
-        totalAll += total;
-        const pred = getPredikatKOD(total);
-
-        const cells = INSTRUMEN_KOD.map((v) => {
-          const vd = rec.variabel[v.no];
-          const isVerified = vd.skorAdmin !== null && vd.skorAdmin !== undefined;
-          const s = isVerified ? vd.skorAdmin : vd.skorMandiri;
-          return `<td class="px-1.5 py-2.5 text-center font-bold ${isVerified ? "text-emerald-700 bg-emerald-50/60" : "text-slate-700"}">${s}</td>`;
-        }).join("");
-
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="px-3 py-2.5 text-center text-slate-500">${idx + 1}</td>
-            <td class="px-3 py-2.5 font-semibold text-slate-900">${opd.nama}</td>
-            ${cells}
-            <td class="px-3 py-2.5 text-center font-extrabold text-blue-950">${total}</td>
-            <td class="px-3 py-2.5 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${pred.badge}">${pred.label}</span></td>
-            <td class="px-3 py-2.5 text-center">
-              <button type="button" onclick="openVerifikasiModal('${opd.id}')" class="px-3 py-1.5 rounded-lg bg-blue-900 hover:bg-blue-950 text-white text-[11px] font-bold transition">
-                Verifikasi
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      const rataKab = (totalAll / DAFTAR_OPD_REMBANG.length).toFixed(2);
-      const predKab = getPredikatKOD(Number(rataKab));
-      const totalAllEl = document.getElementById("admin-total-all");
-      const nilaiKabEl = document.getElementById("admin-nilai-kod-kab");
-      if (totalAllEl) totalAllEl.textContent = totalAll;
-      if (nilaiKabEl) nilaiKabEl.textContent = `${rataKab} (${predKab.label})`;
-    }
-
-    function openVerifikasiModal(opdId) {
-      appState.activeVerifikasiOpdId = opdId;
-      const opd = DAFTAR_OPD_REMBANG.find((o) => o.id === opdId);
-      const rec = appState.records[opdId];
-      document.getElementById("modal-opd-title").textContent = `Verifikasi: ${opd.nama}`;
-      document.getElementById("modal-opd-subtitle").textContent = `PIC: ${rec.picNama || "-"} • WA: ${rec.picWa || "-"}`;
-
-      const body = document.getElementById("modal-verifikasi-body");
-      body.innerHTML = INSTRUMEN_KOD.map((v) => {
-        const vd = rec.variabel[v.no];
-        const activeScore = vd.skorAdmin !== null && vd.skorAdmin !== undefined ? vd.skorAdmin : vd.skorMandiri;
-        const filesSummary = ["I", "II", "III", "IV", "V"].map((r) => {
-          const list = vd.filesByTingkat[r] || [];
-          if (list.length === 0) return "";
-          return `
-            <div class="mt-1">
-              <span class="text-[11px] font-bold text-blue-800">Tingkat ${r}:</span>
-              ${list.map((f) => `<a href="${f.url}" target="_blank" rel="noopener" class="inline-block ml-1.5 px-2 py-0.5 rounded bg-blue-50 text-blue-700 hover:underline text-[11px] font-medium">${f.name}</a>`).join("")}
-            </div>
-          `;
-        }).join("") || `<p class="text-[11px] text-slate-400 italic mt-1">Belum ada dokumen diunggah.</p>`;
-
-        return `
-          <div class="p-4 rounded-xl bg-white border border-slate-200 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-            <div class="space-y-1 flex-1">
-              <p class="text-xs font-extrabold text-blue-900">${v.kode} — ${v.judul}</p>
-              <p class="text-[11px] text-slate-500">Skor Mandiri OPD: <strong>${vd.skorMandiri}</strong></p>
-              ${filesSummary}
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <label class="text-xs font-bold text-slate-700">Skor Sah:</label>
-              <select onchange="setAdminScore('${opdId}', ${v.no}, Number(this.value))" class="px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold bg-slate-50">
-                ${[1, 2, 3, 4, 5].map((s) => `<option value="${s}" ${Number(activeScore) === s ? "selected" : ""}>Tingkat ${s} (Skor ${s})</option>`).join("")}
-              </select>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      document.getElementById("verifikasi-modal").classList.remove("hidden");
-    }
-
-    function closeVerifikasiModal() {
-      document.getElementById("verifikasi-modal").classList.add("hidden");
-      appState.activeVerifikasiOpdId = null;
-    }
-
-    async function setAdminScore(opdId, variabelNo, skor) {
-      appState.records[opdId].variabel[variabelNo].skorAdmin = skor;
-      saveStateToLocal();
-      renderAdminMatrix();
-      renderMonitoringTable();
-      if (opdId === appState.selectedOpdId) {
-        updateOpdSummary();
-        renderVariabelList();
-      }
-      if (isCloudConnected()) {
-        await syncSingleOpdToCloud(opdId);
-        updateSyncStatusUI(true);
-      }
-      showToast(`Skor sah Variabel ${variabelNo} diperbarui ke ${skor}.`);
-    }
-
-    // =========================================================================
-    // ADMIN: KELOLA MASTER VARIABEL & BUKTI DUKUNG
-    // =========================================================================
-    function renderAdminMasterCards() {
-      const container = document.getElementById("admin-master-cards-container");
-      if (!container) return;
-      container.innerHTML = INSTRUMEN_KOD.map((v) => `
-        <div class="p-4 rounded-2xl bg-white border border-slate-200 shadow-sm flex flex-col justify-between gap-3">
-          <div>
-            <span class="text-[11px] font-extrabold text-amber-700 uppercase">${v.kode}</span>
-            <h3 class="font-bold text-sm text-slate-900 mt-0.5">${v.judul}</h3>
-            <p class="text-xs text-slate-500 mt-1 line-clamp-2">${appState.adminPenjelasanVariabel[v.no] || ""}</p>
-          </div>
-          <button type="button" onclick="openAdminPenjelasanModal(${v.no})" class="self-start px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold transition">
-            Edit Variabel & Bukti Dukung
-          </button>
-        </div>
-      `).join("");
-    }
-
-    function openAdminPenjelasanModal(variabelNo = 1) {
-      const sel = document.getElementById("admin-penjelasan-select");
-      if (sel) {
-        sel.innerHTML = INSTRUMEN_KOD.map((v) => `<option value="${v.no}">${v.kode} — ${v.judul}</option>`).join("");
-        sel.value = String(variabelNo);
-      }
-      loadAdminPenjelasanEditor(variabelNo);
-      document.getElementById("admin-penjelasan-modal").classList.remove("hidden");
-    }
-
-    function closeAdminPenjelasanModal() {
-      document.getElementById("admin-penjelasan-modal").classList.add("hidden");
-    }
-
-    function loadAdminPenjelasanEditor(variabelNo) {
-      const v = INSTRUMEN_KOD.find((x) => x.no === variabelNo);
-      if (!v) return;
-      document.getElementById("admin-nama-variabel-input").value = v.judul;
-      document.getElementById("admin-penjelasan-textarea").value = appState.adminPenjelasanVariabel[v.no] || "";
-      const listEl = document.getElementById("admin-tingkat-buktidukung-list");
-      listEl.innerHTML = v.tingkatan.map((t) => `
-        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-          <label class="block text-xs font-bold text-slate-800">Tingkat ${t.romawi} (${t.judul})</label>
-          <input id="admin-buktidukung-${t.romawi}" type="text" value="${t.dataDukung.replace(/"/g, "&quot;")}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs bg-white focus:ring-2 focus:ring-amber-600 outline-none" />
-        </div>
-      `).join("");
-    }
-
-    async function simpanAdminPenjelasan() {
-      const vNo = Number(document.getElementById("admin-penjelasan-select").value);
-      const v = INSTRUMEN_KOD.find((x) => x.no === vNo);
-      if (!v) return;
-      v.judul = document.getElementById("admin-nama-variabel-input").value.trim() || v.judul;
-      appState.adminPenjelasanVariabel[vNo] = document.getElementById("admin-penjelasan-textarea").value.trim();
-      v.tingkatan.forEach((t) => {
-        const inp = document.getElementById(`admin-buktidukung-${t.romawi}`);
-        if (inp) t.dataDukung = inp.value.trim();
-      });
-
-      saveStateToLocal();
-      renderAdminMasterCards();
-      renderVariabelList();
-      if (isCloudConnected()) {
-        await syncMasterToCloud();
-        updateSyncStatusUI(true);
-      }
-      closeAdminPenjelasanModal();
-      showToast("Master instrumen & bukti dukung berhasil diperbarui!");
-    }
-
-    // =========================================================================
-    // ADMIN: SINKRONISASI GOOGLE DRIVE & EXPORT EXCEL
-    // =========================================================================
-    async function saveGdriveConfig() {
-      const inp = document.getElementById("gdrive-gas-url-input");
-      const val = inp ? inp.value.trim() : "";
-      if (val && !val.startsWith("https://script.google.com/")) {
-        showToast("URL Web App harus diawali https://script.google.com/", true);
-        return;
-      }
-      GAS_WEB_APP_URL = val;
-      localStorage.setItem(STORAGE_KEY_GAS_URL, val);
-      updateSyncStatusUI(false);
-      if (isCloudConnected()) {
-        showToast("Menghubungkan ke Google Drive & Sheets...");
-        await loadStateFromCloud();
-        renderAdminMatrix();
-        renderMonitoringTable();
-        renderVariabelList();
-        showToast("Berhasil terhubung ke Google Drive & Sheets!");
-      } else {
-        showToast("URL koneksi dikosongkan (Mode Simulasi Lokal).");
-      }
-    }
-
-    function copyShareableOpdLink() {
-      const baseUrl = window.location.origin + window.location.pathname;
-      const shareUrl = isCloudConnected() ? `${baseUrl}?gas=${encodeURIComponent(GAS_WEB_APP_URL)}` : baseUrl;
-      const temp = document.createElement("textarea");
-      temp.value = shareUrl;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand("copy");
-      document.body.removeChild(temp);
-      showToast("Tautan portal OPD berhasil disalin ke clipboard!");
-    }
-
-    function copyGasTemplateCode() {
-      const pre = document.getElementById("gas-template-code");
-      if (!pre) return;
-      const temp = document.createElement("textarea");
-      temp.value = pre.textContent;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand("copy");
-      document.body.removeChild(temp);
-      showToast("Kode template Code.gs berhasil disalin!");
-    }
-
-    async function manualPushToGdrive() {
-      if (!isCloudConnected()) {
-        showToast("Masukkan & simpan URL Web App /exec terlebih dahulu.", true);
-        return;
-      }
-      showToast("Mengirim data penilaian ke Google Sheets...");
-      await syncStateToCloud(false);
-      updateSyncStatusUI(true);
-      showToast("Sinkronisasi data ke Google Sheets selesai!");
     }
 
     async function initAllDriveFolders() {
       if (!isCloudConnected()) {
-        showToast("Masukkan & simpan URL Web App /exec terlebih dahulu.", true);
+        showToast("Masukkan URL Google Apps Script (/exec) terlebih dahulu.", true);
         return;
       }
       showToast("Membuat struktur folder 40 OPD di Google Drive (mohon tunggu)...");
@@ -2156,74 +2162,122 @@ function jsonOut(obj) {
         });
         const json = await res.json();
         if (json.status === "success") {
-          updateSyncStatusUI(true);
-          showToast(`Berhasil menginisialisasi folder untuk ${json.totalOpd || 40} OPD!`);
+          showToast(`Berhasil membuat folder untuk ${json.totalOpd} OPD di Google Drive!`);
         } else {
-          showToast(`Gagal membuat folder: ${json.message || "Error"}`, true);
+          showToast(`Gagal: ${json.message}`, true);
         }
       } catch (err) {
-        showToast("Gagal menghubungi Google Apps Script.", true);
+        showToast("Koneksi gagal saat inisialisasi folder.", true);
+      }
+    }
+
+    async function loadStateFromCloud() {
+      if (!isCloudConnected()) return;
+      const res = await fetch(GAS_WEB_APP_URL + "?t=" + Date.now());
+      const json = await res.json();
+      if (json.status === "success" && json.data) {
+        if (json.data.records) {
+          Object.keys(json.data.records).forEach((opdId) => {
+            if (appState.records[opdId]) {
+              appState.records[opdId] = json.data.records[opdId];
+            }
+          });
+          ensureAllRecordsStructure();
+        }
+        if (json.data.adminPenjelasanVariabel) {
+          appState.adminPenjelasanVariabel = { ...appState.adminPenjelasanVariabel, ...json.data.adminPenjelasanVariabel };
+        }
+        if (Array.isArray(json.data.instrumenCustom)) {
+          json.data.instrumenCustom.forEach((savedVar) => {
+            const target = INSTRUMEN_KOD.find((x) => x.no === savedVar.no);
+            if (target) {
+              if (savedVar.judul) target.judul = savedVar.judul;
+              if (Array.isArray(savedVar.tingkatan)) {
+                savedVar.tingkatan.forEach((st) => {
+                  const tt = target.tingkatan.find((x) => x.romawi === st.romawi);
+                  if (tt) {
+                    tt.dataDukung = st.dataDukung;
+                    tt.tanpaDokumen = !!st.tanpaDokumen;
+                  }
+                });
+              }
+            }
+          });
+        }
+        saveStateToLocal();
+      }
+    }
+
+    async function manualPullFromGdrive(silent = false) {
+      if (!isCloudConnected() || appState.isSyncing) return;
+      try {
+        await loadStateFromCloud();
+        selectOpd(appState.selectedOpdId);
+        renderMonitoringTable();
+        if (appState.adminUnlocked) {
+          renderAdminMatrix();
+          renderAdminMasterCards();
+        }
+        const now = new Date();
+        const jam = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        updateDriveSyncBadge(`Tersinkron pukul ${jam}`);
+        if (!silent) showToast("Data berhasil diperbarui dari Google Drive.");
+      } catch (err) {
+        if (!silent) showToast("Gagal menarik data dari Google Apps Script.", true);
       }
     }
 
     function exportTemplateExcel() {
       if (typeof XLSX === "undefined") {
-        showToast("Library Excel sedang dimuat, silakan coba lagi.", true);
+        showToast("Pustaka Excel sedang dimuat, coba lagi.", true);
         return;
       }
-      const rows = DAFTAR_OPD_REMBANG.map((opd, idx) => {
-        const rec = appState.records[opd.id];
-        const { total, totalFiles } = getOpdEffectiveScore(opd.id);
-        const pred = getPredikatKOD(total);
-        const rowObj = {
-          No: idx + 1,
-          "Perangkat Daerah": opd.nama,
-          "Nama PIC": rec.picNama || "-",
-          "No. WA PIC": rec.picWa || "-"
-        };
-        INSTRUMEN_KOD.forEach((v) => {
-          const vd = rec.variabel[v.no];
-          rowObj[`V${v.no}`] = vd.skorAdmin !== null ? vd.skorAdmin : vd.skorMandiri;
-        });
-        rowObj["Total Skor"] = total;
-        rowObj["Predikat KOD"] = pred.label;
-        rowObj["Jumlah Eviden"] = totalFiles;
-        return rowObj;
+      const wsData = [
+        ["REKAPITULASI NILAI KEMATANGAN ORGANISASI PERANGKAT DAERAH"],
+        ["KABUPATEN REMBANG - TAHUN 2026"],
+        [],
+        ["NO", "PERANGKAT DAERAH", "V1", "V2", "V3", "V4", "V5", "V6", "V7", "V8", "V9", "V10", "V11", "JUMLAH", "KETERANGAN"]
+      ];
+      DAFTAR_OPD_REMBANG.forEach((opd) => {
+        const skorPerVar = INSTRUMEN_KOD.map((v) => getSkorVariabel(opd.id, v.no));
+        const total = skorPerVar.reduce((a, b) => a + b, 0);
+        wsData.push([opd.no, opd.nama, ...skorPerVar, total, getPredikatKOD(total).label]);
       });
-
-      const ws = XLSX.utils.json_to_sheet(rows);
+      const ws = XLSX.utils.aoa_to_sheet(wsData);
       const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, "Rekap_KOD_Rembang_2026");
-      XLSX.writeFile(wb, "Rekap_Penilaian_KOD_Kab_Rembang_2026.xlsx");
-      showToast("File Excel rekap penilaian KOD berhasil diunduh!");
+      XLSX.utils.book_append_sheet(wb, ws, "Rekap KOD 2026");
+      XLSX.writeFile(wb, "REKAP_NILAI_KOD_KAB_REMBANG_2026.xlsx");
+      showToast("File Excel berhasil diunduh.");
     }
 
-    // =========================================================================
-    // INISIALISASI APLIKASI & AUTO-POLLING REAL-TIME
-    // =========================================================================
+    function showToast(msg, isError = false) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-msg");
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 transition ${
+        isError ? "bg-red-900 text-white" : "bg-slate-900 text-white"
+      }`;
+      toast.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add("hidden"), 3500);
+    }
+
     window.onload = async function () {
       loadStateFromLocal();
-      initOpdDropdown();
-      updateSyncStatusUI(false);
+      populateOpdSelect();
+      updateAdminAuthUI();
+      updateDriveSyncBadge();
+      if (isCloudConnected()) {
+        await manualPullFromGdrive(true);
+      }
+      selectOpd(appState.selectedOpdId || "opd-01");
+      renderMonitoringTable();
       lucide.createIcons();
 
-      if (isCloudConnected()) {
-        await loadStateFromCloud();
-        selectOpd(appState.selectedOpdId, false);
-        renderMonitoringTable();
-      }
-
-      setInterval(async () => {
-        if (isCloudConnected() && !appState.isSyncing) {
-          await loadStateFromCloud();
-          if (appState.activeTab === "monitoring") renderMonitoringTable();
-          if (appState.activeTab === "admin" && appState.adminUnlocked && appState.adminSubTab === "verifikasi") {
-            renderAdminMatrix();
-          }
-          if (!appState.activeModalVariabelNo) {
-            renderVariabelList();
-            updateOpdSummary();
-          }
+      setInterval(() => {
+        if (isCloudConnected() && !document.hidden && !appState.isSyncing) {
+          manualPullFromGdrive(true);
         }
       }, 15000);
     };
