@@ -120,6 +120,14 @@
             </h1>
           </div>
         </div>
+        <!-- Badge OPD Aktif di Header Kanan (Selalu Terlihat Saat Scroll) -->
+        <div class="hidden md:flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl bg-blue-950 text-white border border-blue-800 shadow-sm max-w-sm lg:max-w-md shrink-0">
+          <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+          <div class="min-w-0">
+            <span class="text-[9px] font-bold uppercase tracking-widest text-amber-300 block leading-none">OPD Aktif Mengisi</span>
+            <p id="header-active-opd-name" class="text-xs font-extrabold truncate mt-0.5">1. Dinas Pendidikan, Pemuda dan Olahraga...</p>
+          </div>
+        </div>
       </header>
 
       <!-- AREA KONTEN UTAMA -->
@@ -128,44 +136,77 @@
         <!-- HALAMAN 1: PORTAL PENGISIAN & UPLOAD OPD                        -->
         <!-- =============================================================== -->
         <main id="view-opd" class="max-w-7xl mx-auto px-4 sm:px-6 mt-6 pb-10 space-y-6">
-          <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5">
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <!-- BANNER HERO IDENTITAS PERANGKAT DAERAH AKTIF (SANGAT JELAS & TEGAS) -->
+          <section class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-950 text-white shadow-lg border border-blue-800/80 p-5 sm:p-7">
+            <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+              <div class="flex items-start sm:items-center gap-4">
+                <div id="hero-opd-number" class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-amber-400 text-slate-950 font-black text-xl sm:text-2xl flex items-center justify-center shrink-0 shadow-md border-2 border-amber-200">
+                  01
+                </div>
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[11px] font-extrabold uppercase tracking-wider">
+                      <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                      Perangkat Daerah Aktif Saat Ini
+                    </span>
+                    <span class="text-xs text-blue-200 font-medium">Pastikan nama OPD di bawah sesuai instansi Anda</span>
+                  </div>
+                  <h2 id="hero-opd-title" class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-white leading-snug">
+                    Dinas Pendidikan, Pemuda dan Olahraga Kabupaten Rembang
+                  </h2>
+                  <div class="flex flex-wrap items-center gap-2 pt-1 text-xs text-blue-200">
+                    <i data-lucide="folder-check" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                    <span>Folder Penyimpanan Drive:</span>
+                    <code id="active-folder-preview" class="px-2 py-0.5 rounded bg-white/10 font-mono text-amber-200 font-semibold text-[11px]">
+                      PENILAIAN KOD KAB. REMBANG 2026 / ...
+                    </code>
+                  </div>
+                </div>
+              </div>
+
+              <div class="shrink-0 flex sm:items-center">
+                <button type="button" onclick="focusOpdSelector()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/25 text-xs sm:text-sm font-bold backdrop-blur-sm transition shadow-sm">
+                  <i data-lucide="repeat" class="w-4 h-4 text-amber-300"></i>
+                  <span>Ganti Perangkat Daerah</span>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section id="identitas-form-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-5 transition-all">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
                 <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2">
                   <span class="w-6 h-6 rounded-full bg-blue-900 text-white text-xs flex items-center justify-center">1</span>
-                  Identitas Perangkat Daerah & PIC Pengisi
+                  Pilih Perangkat Daerah & Lengkapi Data PIC Pengisi
                 </h2>
                 <p class="text-xs text-slate-500 mt-0.5">
-                  Pilih Perangkat Daerah Anda. Pengisian dokumen dilakukan secara bertingkat mulai dari Tingkat I hingga Tingkat V.
+                  Pilih Perangkat Daerah Anda pada kolom di bawah, lalu isi nama dan nomor WhatsApp operator pengisi.
                 </p>
-              </div>
-              <div class="flex items-center gap-2 px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900">
-                <i data-lucide="folder-tree" class="w-4 h-4 text-blue-700 shrink-0"></i>
-                <div>
-                  <span class="font-semibold block">Target Folder Google Drive:</span>
-                  <code id="active-folder-preview" class="text-[11px] font-mono text-blue-800">PENILAIAN KOD KAB. REMBANG 2026 / ...</code>
-                </div>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
               <div class="md:col-span-6">
-                <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
-                  Nama Perangkat Daerah (40 OPD Kab. Rembang) *
+                <label for="opd-select" class="flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-blue-950 mb-1.5">
+                  <span>Pilih Nama Perangkat Daerah (40 OPD Kab. Rembang) *</span>
+                  <span class="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">Wajib Dicek</span>
                 </label>
-                <select id="opd-select" onchange="selectOpd(this.value)" class="w-full p-2.5 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-blue-600 outline-none"></select>
+                <div class="relative">
+                  <select id="opd-select" onchange="selectOpd(this.value)" class="w-full p-3.5 rounded-xl border-2 border-blue-600 bg-blue-50/60 hover:bg-blue-50 text-base font-extrabold text-blue-950 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-800 outline-none shadow-sm transition cursor-pointer"></select>
+                </div>
               </div>
               <div class="md:col-span-3">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                   Nama Operator / PIC *
                 </label>
-                <input id="pic-nama" type="text" placeholder="Nama lengkap PIC" onchange="savePicInfo()" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 outline-none" />
+                <input id="pic-nama" type="text" placeholder="Nama lengkap PIC" onchange="savePicInfo()" class="w-full p-3.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-blue-600 outline-none" />
               </div>
               <div class="md:col-span-3">
                 <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">
                   No. WhatsApp PIC *
                 </label>
-                <input id="pic-wa" type="tel" placeholder="0812xxxxxxxx" onchange="savePicInfo()" class="w-full p-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-blue-600 outline-none" />
+                <input id="pic-wa" type="tel" placeholder="0812xxxxxxxx" onchange="savePicInfo()" class="w-full p-3.5 rounded-xl border border-slate-300 text-sm font-medium focus:ring-2 focus:ring-blue-600 outline-none" />
               </div>
             </div>
 
@@ -522,6 +563,7 @@ function doPost(e) {
     if (payload.action === "saveOpdRecord") {
       const opdSheet = ss.getSheetByName(SHEET_OPD) || ss.insertSheet(SHEET_OPD);
       upsertOpdRow(opdSheet, payload.opdId, JSON.stringify(payload.record));
+      SpreadsheetApp.flush();
       if (payload.opdFolderName && Array.isArray(payload.variabelList)) {
         const root = DriveApp.getFolderById(ROOT_FOLDER_ID);
         ensureOpdTree(root, payload.opdFolderName, payload.variabelList);
@@ -542,6 +584,7 @@ function doPost(e) {
     if (payload.action === "saveMaster") {
       const masterSheet = ss.getSheetByName(SHEET_MASTER) || ss.insertSheet(SHEET_MASTER);
       masterSheet.getRange("A1").setValue(JSON.stringify(payload.master));
+      SpreadsheetApp.flush();
       return jsonOut({ status: "success" });
     }
 
@@ -557,6 +600,7 @@ function doPost(e) {
         adminPenjelasanVariabel: payload.state.adminPenjelasanVariabel,
         instrumenCustom: payload.state.instrumenCustom
       }));
+      SpreadsheetApp.flush();
       if (Array.isArray(payload.opdFolders) && Array.isArray(payload.variabelList)) {
         const root = DriveApp.getFolderById(ROOT_FOLDER_ID);
         payload.opdFolders.forEach((opdFolderName) => {
@@ -1191,12 +1235,34 @@ function jsonOut(obj) {
       const rec = appState.records[opd.id];
       const sel = document.getElementById("opd-select");
       if (sel) sel.value = opd.id;
+
+      // Perbarui Banner Hero OPD & Header Badge agar langsung terlihat jelas
+      const heroNum = document.getElementById("hero-opd-number");
+      const heroTitle = document.getElementById("hero-opd-title");
+      const headerOpdName = document.getElementById("header-active-opd-name");
+      if (heroNum) heroNum.textContent = String(opd.no).padStart(2, "0");
+      if (heroTitle) heroTitle.textContent = opd.nama;
+      if (headerOpdName) headerOpdName.textContent = `${opd.no}. ${opd.nama}`;
+
       document.getElementById("active-folder-preview").textContent = `PENILAIAN KOD KAB. REMBANG 2026 / ${opd.folder}`;
       document.getElementById("pic-nama").value = rec.picNama || "";
       document.getElementById("pic-wa").value = rec.picWa || "";
       saveStateToLocal();
       renderVariabelList();
       updateOpdSummary();
+    }
+
+    function focusOpdSelector() {
+      const sel = document.getElementById("opd-select");
+      const card = document.getElementById("identitas-form-card");
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("ring-4", "ring-amber-400/60");
+        setTimeout(() => card.classList.remove("ring-4", "ring-amber-400/60"), 1600);
+      }
+      if (sel) {
+        setTimeout(() => sel.focus(), 250);
+      }
     }
 
     async function savePicInfo() {
@@ -2076,7 +2142,7 @@ function jsonOut(obj) {
       if (!isCloudConnected() || !appState.records[opdId]) return;
       const opd = DAFTAR_OPD_REMBANG.find((x) => x.id === opdId);
       try {
-        await fetch(GAS_WEB_APP_URL, {
+        const res = await fetch(GAS_WEB_APP_URL, {
           method: "POST",
           headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify({
@@ -2087,6 +2153,10 @@ function jsonOut(obj) {
             record: appState.records[opdId]
           })
         });
+        const json = await res.json();
+        if (json.status !== "success") {
+          console.warn("Server mengembalikan error saat simpan:", json.message);
+        }
       } catch (err) {
         console.warn("Sinkronisasi record OPD gagal:", err);
       }
@@ -2173,7 +2243,11 @@ function jsonOut(obj) {
 
     async function loadStateFromCloud() {
       if (!isCloudConnected()) return;
-      const res = await fetch(GAS_WEB_APP_URL + "?t=" + Date.now());
+      const cacheBuster = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+      const res = await fetch(`${GAS_WEB_APP_URL}?t=${cacheBuster}`, {
+        method: "GET",
+        cache: "no-store"
+      });
       const json = await res.json();
       if (json.status === "success" && json.data) {
         if (json.data.records) {
@@ -2214,6 +2288,10 @@ function jsonOut(obj) {
         await loadStateFromCloud();
         selectOpd(appState.selectedOpdId);
         renderMonitoringTable();
+        const opdModal = document.getElementById("opd-variabel-modal");
+        if (opdModal && !opdModal.classList.contains("hidden") && appState.activeModalVariabelNo) {
+          renderOpdModalBody();
+        }
         if (appState.adminUnlocked) {
           renderAdminMatrix();
           renderAdminMasterCards();
@@ -2279,7 +2357,7 @@ function jsonOut(obj) {
         if (isCloudConnected() && !document.hidden && !appState.isSyncing) {
           manualPullFromGdrive(true);
         }
-      }, 15000);
+      }, 8000);
     };
   </script>
 </body>
